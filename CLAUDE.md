@@ -48,11 +48,47 @@ Vor jedem Commit müssen `npm run typecheck && npm test` grün sein.
 - Zahlen in der UI über `src/ui/format.ts` (de-AT).
 - Keine zusätzlichen Runtime-Dependencies ohne guten Grund (Bundle derzeit ~17 kB gzip).
 
+## Fahrzeugdaten beschaffen (`src/data/vehicles.json`)
+
+Stand der Erfahrungen vom 30.11.2026.
+
+**Grundregeln**
+- Nur österreichische **Listenpreise** inkl. NoVA und USt aus der Preisliste des Herstellers. Keine „ab“-Aktionspreise von der Website.
+  Die Website-Preise weichen teils ab, z. B. iX1: Website 48.588 €, Preisliste 46.788 €.
+- Für Preis, WLTP, CO₂ und Gewicht immer die Preisliste mit dem Technik-Teil hinten nehmen. Den Preisstand übernimmst du als `date`.
+- Spannen als `[min, max]` eintragen. In der Preistabelle steht oft nur der günstigste Wert, die Spanne steht im Technik-Teil.
+- **Verbrenner-kW = Verbrennungsmotor**, nicht die Systemleistung. Bei Mildhybriden zeigt die Preistabelle teils die Systemleistung,
+  z. B. 520i 153 kW. Maßgeblich ist „Nennleistung“ unter „Verbrennungsmotor“ im Technik-Teil, beim 520i 140 kW.
+- **E-Auto: 30-Minuten-Leistung** steht bei Stellantis, Hyundai, Ford und Volvo in der österreichischen Preisliste, bei BMW nicht.
+  Fallback ist der ADAC-Autokatalog, Feld „Nennleistung in kW“, unter `adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/<marke>/…`.
+  Fehlt sie überall (z. B. iX5: BMW nennt „425/–“), das Modell weglassen statt die Spitzenleistung einzutragen.
+- Gewicht: „Leergewicht EG/EU“ enthält 75 kg Fahrer. Ist das unklar (Hyundai „Eigengewicht“, Fiat „Masse minimal“), in `note` vermerken.
+
+**Abruf: was funktioniert hat**
+- **curl/WebFetch werden blockiert** bei bmw.at (Timeout), citroen.at, fiat.at, peugeot.at, opel.at und jeep.at (403).
+- **bmw.at klappt mit echtem Chrome im Headless-Modus:** `playwright-core` (nur im Scratchpad installieren, keine Projekt-Dependency) mit
+  `chromium.launch({ channel: 'chrome' })`. Zuerst die Seite laden, dann `context.request.get(pdfUrl)`.
+  Die aktuellen PDF-Links mit Asset-Suffix stehen auf https://www.bmw.at/de/topics/details/pricelist-brochure-download.html
+  (`a[href*="pricelists"]`). Die URLs ändern sich mit jeder Preisliste.
+- **Stellantis-Marken:** Preislisten-PDFs über die Wayback Machine (`web.archive.org/web/<timestamp>/<original-url>`).
+  Sie sind oft Monate alt. Im Zweifel den Nutzer bitten, die aktuelle PDF-URL aus dem Browser zu kopieren.
+- **Direkt abrufbar:** Hyundai (`hyundai.azureedge.net/media/...pdf`), Ford (`ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/...pdf`),
+  Volvo (`pricelists.volvocars.com/austria/<modell>/`).
+- Nicht gefunden: aktuelle AT-Preise für Peugeot 208, Opel Corsa, Fiat 500, Mercedes (403), Kia Niro (keine Liste).
+
+**PDFs auswerten**
+- Kein poppler/pypdf vorhanden. Text mit `pdfjs-dist` (legacy build) in Node extrahieren und Textstücke nach y-Koordinate zu Zeilen gruppieren.
+- Manche BMW-Preistabellen (i4, X5, iX4) nutzen eine Symbolschrift, die Zahlen kommen als Müll heraus. Dann die Seite mit pdf.js in Chrome
+  auf ein Canvas rendern, einen Screenshot machen und das Bild lesen. Mehrspaltige Technik-Tabellen immer gegen die Spaltenköpfe prüfen.
+- Nach dem Eintragen die Steuer für ein Modell von Hand nachrechnen und alle Vergleiche auf Plausibilität durchsehen (Vorteil, Break-even).
+
 ## Offene Punkte / bekannte Lücken
 
 - Erster echter Lauf von `update-data.yml` steht aus: Format der E-Control-Sprit-API ist nur aus Fremd-Doku übernommen
   (`/regions?includeCities=false`, `/search/gas-stations/by-region?code=&type=PB&fuelType=DIE|SUP`).
 - Artikel-Szenario „100 % öffentlich“: 4.750 € laut Artikel, nachrechenbar nur ohne THG-Prämie (sonst 5.762 €).
+- Fahrzeugkatalog: iX5 fehlt (keine 30-Minuten-Leistung), Fiat-/Jeep-Preise aus Listen von 2025, Abweichung iX1 Website vs. Preisliste ungeklärt.
+  Versicherung/Wartung/Restwert in den Modellvergleichen sind nicht modellabhängig (AustriaTech-Basis).
 - Nicht modelliert: Plug-in-Hybride, Erstzulassung vor 10/2020, Finanzierung/Leasing, NoVA-Berechnung (Kaufpreis wird inkl. NoVA eingegeben).
 
 ## Nächste Schritte (Reihenfolge)
