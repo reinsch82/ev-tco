@@ -1,5 +1,4 @@
 import { Fragment } from 'preact';
-import { useState } from 'preact/hooks';
 import { useEvTypes } from '../data/evTypes';
 import type { FuelPriceData } from '../data/fuelPrices';
 import { effectiveInsurance, EV_LIABILITY, ICE_LIABILITY, INSURANCE_SOURCES, KASKO_LABELS, KASKO_PCT_OF_PRICE } from '../model/insurance';
@@ -146,7 +145,6 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
     <Section title={kind === 'ice' ? 'Verbrenner' : 'E-Auto'}>
       <div class={`vehicle vehicle-${kind}`}>
         <CatalogPicker kind={kind} name={v.name} update={update} />
-        {kind === 'ev' && <EvTypePicker name={v.name} update={update} />}
         <TextField label="Modell" value={v.name} onChange={(t) => set((d) => void (d.name = t))} />
         {v.kind === 'ice' && (
           <label class="field">
@@ -289,25 +287,51 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
   );
 }
 
-/** Modell aus dem Katalog übernehmen – Herstellerdaten ersetzen, Nutzungsannahmen bleiben. */
+/**
+ * Modell wählen: Katalog mit Listenpreis (Herstellerdaten) und – beim E-Auto – alle Typen aus der
+ * Schweizer Typengenehmigung (nur Steuerdaten, Preis und Verbrauch selbst eintragen).
+ */
 function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: string; update: Update }) {
   const options = CATALOG.vehicles.filter((x) => x.kind === kind).sort((a, b) => vehicleName(a).localeCompare(vehicleName(b), 'de'));
   const current = options.find((x) => vehicleName(x) === name);
+  // Hook immer aufrufen; für Verbrenner gibt es keine Typenliste
+  const evData = useEvTypes();
+  const evTypes = kind === 'ev' && evData && evData !== 'error' ? evData.types : [];
+  const currentType = current ? undefined : evTypes.find((t) => evTypeName(t) === name);
+  const makes = [...new Set(evTypes.map((t) => t.make))];
+
   return (
     <label class="field">
       <span class="field-label">Modell aus Liste</span>
       <select
-        value={current?.id ?? ''}
+        value={current?.id ?? (currentType ? `astra:${currentType.id}` : '')}
         onChange={(e) => {
-          const x = options.find((o) => o.id === (e.target as HTMLSelectElement).value);
-          if (x) update((d) => Object.assign(d, applyVehicle(d, x)));
+          const value = (e.target as HTMLSelectElement).value;
+          const x = options.find((o) => o.id === value);
+          if (x) return update((d) => Object.assign(d, applyVehicle(d, x)));
+          const t = evTypes.find((o) => `astra:${o.id}` === value);
+          if (t) update((d) => Object.assign(d, applyEvType(d, t)));
         }}
       >
         <option value="">eigene Eingabe …</option>
-        {options.map((x) => (
-          <option key={x.id} value={x.id}>
-            {vehicleName(x)} ({fmtEur(x.priceEur)})
-          </option>
+        <optgroup label="Mit Listenpreis (Herstellerangaben)">
+          {options.map((x) => (
+            <option key={x.id} value={x.id}>
+              {vehicleName(x)} ({fmtEur(x.priceEur)})
+            </option>
+          ))}
+        </optgroup>
+        {kind === 'ev' && !evData && <option disabled>Typengenehmigungen werden geladen …</option>}
+        {makes.map((m) => (
+          <optgroup key={m} label={`${m} – Typengenehmigung, ohne Preis`}>
+            {evTypes
+              .filter((t) => t.make === m)
+              .map((t) => (
+                <option key={t.id} value={`astra:${t.id}`}>
+                  {m} {t.name} – {fmtNum(t.maxPowerKw)} kW
+                </option>
+              ))}
+          </optgroup>
         ))}
       </select>
       <span class="hint">
@@ -325,9 +349,30 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
             ))}
             {current.note && <> · {current.note}</>}
           </>
+        ) : currentType && evData && evData !== 'error' ? (
+          <>
+            30-Minuten-Leistung {fmtNum(currentType.ratedPowerKw)} kW{currentType.ratedSummed && ' (Summe der Motoren)'}, Masse{' '}
+            {fmtNum(currentType.massEuKg[0], 0)}–{fmtNum(currentType.massEuKg[1], 0)} kg inkl. Fahrer laut{' '}
+            <a href={evData.source.url} target="_blank" rel="noopener">
+              {evData.source.title}
+            </a>{' '}
+            (Stand {fmtDay(evData.updatedAt)}). <strong>Kaufpreis und WLTP-Verbrauch laut Hersteller selbst eintragen.</strong>
+            {currentType.consumptionWltp && (
+              <>
+                {' '}
+                Verbrauch laut Typengenehmigung {fmtNum(mid(currentType.consumptionWltp))} kWh/100 km, meist über der Herstellerangabe:{' '}
+                <button type="button" class="link" onClick={() => update((d) => Object.assign(d, applyEvType(d, currentType, true)))}>
+                  trotzdem übernehmen
+                </button>
+              </>
+            )}
+          </>
         ) : (
           <>
-            Übernimmt Preis, WLTP-Verbrauch und Steuerdaten. Modell fehlt?{' '}
+            {kind === 'ev'
+              ? `${options.length} Modelle mit Listenpreis, dazu ${evTypes.length || 'alle'} E-Autos aus der Schweizer Typengenehmigung (nur Steuerdaten).`
+              : 'Übernimmt Preis, WLTP-Verbrauch und Steuerdaten.'}{' '}
+            Modell fehlt?{' '}
             <a href={`${REPO_URL}#fahrzeugdaten-ergänzen`} target="_blank" rel="noopener">
               Auf GitHub ergänzen
             </a>
@@ -335,76 +380,6 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
         )}
       </span>
     </label>
-  );
-}
-
-/**
- * Suche in allen E-Autos der Schweizer Typengenehmigung: übernimmt 30-Minuten-Leistung
- * und Eigengewicht für die Steuer. Preis und Verbrauch muss man selbst eintragen.
- */
-function EvTypePicker({ name, update }: { name: string; update: Update }) {
-  const data = useEvTypes();
-  const types = data && data !== 'error' ? data.types : [];
-  const current = types.find((t) => evTypeName(t) === name);
-  const [make, setMake] = useState('');
-  const shownMake = make || current?.make || '';
-  const makes = [...new Set(types.map((t) => t.make))];
-  const models = types.filter((t) => t.make === shownMake);
-  const status = data === 'error' ? 'Liste nicht verfügbar' : data ? null : 'Liste wird geladen …';
-
-  return (
-    <div class="field">
-      <span class="field-label">… oder aus der Typengenehmigung (ohne Preis)</span>
-      <div class="pair">
-        <select aria-label="Marke" value={shownMake} disabled={!!status} onChange={(e) => setMake((e.target as HTMLSelectElement).value)}>
-          <option value="">{status ?? `Marke (${makes.length}) …`}</option>
-          {makes.map((m) => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Modell"
-          value={current?.id ?? ''}
-          disabled={!shownMake}
-          onChange={(e) => {
-            const t = types.find((x) => x.id === (e.target as HTMLSelectElement).value);
-            if (t) update((d) => Object.assign(d, applyEvType(d, t)));
-          }}
-        >
-          <option value="">{shownMake ? `Modell (${models.length}) …` : 'zuerst Marke'}</option>
-          {models.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name} – {fmtNum(t.maxPowerKw)} kW
-            </option>
-          ))}
-        </select>
-      </div>
-      <span class="hint">
-        {current && data && data !== 'error' ? (
-          <>
-            30-Minuten-Leistung {fmtNum(current.ratedPowerKw)} kW{current.ratedSummed && ' (Summe der Motoren)'}, Masse{' '}
-            {fmtNum(current.massEuKg[0], 0)}–{fmtNum(current.massEuKg[1], 0)} kg inkl. Fahrer laut{' '}
-            <a href={data.source.url} target="_blank" rel="noopener">
-              {data.source.title}
-            </a>{' '}
-            (Stand {fmtDay(data.updatedAt)}). <strong>Kaufpreis und WLTP-Verbrauch laut Hersteller selbst eintragen.</strong>
-            {current.consumptionWltp && (
-              <>
-                {' '}
-                Verbrauch laut Typengenehmigung {fmtNum(mid(current.consumptionWltp))} kWh/100 km, meist über der Herstellerangabe:{' '}
-                <button type="button" class="link" onClick={() => update((d) => Object.assign(d, applyEvType(d, current, true)))}>
-                  trotzdem übernehmen
-                </button>
-              </>
-            )}
-          </>
-        ) : (
-          'Alle E-Autos mit Schweizer Typengenehmigung seit 2021: übernimmt die Steuerdaten (30-Minuten-Leistung, Gewicht)'
-        )}
-      </span>
-    </div>
   );
 }
 

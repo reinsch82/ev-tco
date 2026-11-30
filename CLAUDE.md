@@ -30,8 +30,8 @@ Grundsätze:
 - `scripts/`: Datenupdates für GitHub Actions. Reine Logik in eigener Datei mit Tests (`fuelPrices.ts`), Netzwerk-Code dünn halten.
   Bei unplausiblen Ergebnissen abbrechen statt alte Daten zu überschreiben.
 - `public/data/`: von Actions erzeugte Daten (JSON + CSV-Historie). Nicht von Hand editieren.
-  - `ev-types.json`: alle E-Pkw aus ASTRA-Typengenehmigungen seit 2021 (samstags, `update-ev-types.ts`). Wird in der UI erst bei Fokus
-    geladen. Übernimmt nur 30-min-Leistung und Gewicht; der ASTRA-WLTP-Verbrauch liegt meist 5–20 % über der Herstellerangabe
+  - `ev-types.json`: alle E-Pkw aus ASTRA-Typengenehmigungen seit 2021 (samstags, `update-ev-types.ts`). Wird nach dem ersten Rendern im
+    Hintergrund geladen und erscheint beim E-Auto in „Modell aus Liste“ (je Marke eine Gruppe, ohne Preis). Übernimmt nur 30-min-Leistung und Gewicht; der ASTRA-WLTP-Verbrauch liegt meist 5–20 % über der Herstellerangabe
     (Wert einer bestimmten Ausführung) und wird nur auf Klick übernommen – sonst wäre der Vergleich nicht symmetrisch.
 
 ## Befehle
