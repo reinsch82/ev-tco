@@ -328,7 +328,7 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
               .filter((t) => t.make === m)
               .map((t) => (
                 <option key={t.id} value={`astra:${t.id}`}>
-                  {m} {t.name} – {fmtNum(t.maxPowerKw)} kW
+                  {m} {t.name} – {fmtNum(t.maxPowerKw)} kW, 30 min {fmtNum(t.ratedPowerKw)} kW
                 </option>
               ))}
           </optgroup>
@@ -361,7 +361,9 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
             <a href={evData.source.url} target="_blank" rel="noopener">
               {evData.source.title}
             </a>{' '}
-            (Stand {fmtDay(evData.updatedAt)}). <strong>Kaufpreis und WLTP-Verbrauch laut Hersteller selbst eintragen.</strong>
+            (Stand {fmtDay(evData.updatedAt)}, {currentType.approvals.length} Genehmigung{currentType.approvals.length === 1 ? '' : 'en'}). Ausführungen mit
+            gleichem Namen können abweichen (Werk, Batterie, Motor) – maßgeblich ist die Nenndauerleistung im Zulassungsschein.{' '}
+            <strong>Kaufpreis und WLTP-Verbrauch laut Hersteller selbst eintragen.</strong>
             {currentType.consumptionWltp && (
               <>
                 {' '}

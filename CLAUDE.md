@@ -71,6 +71,9 @@ Stand der Erfahrungen vom 30.11.2026.
   sondern als Freitext in `chRemarks` unter „28)“ („Dreissig-Minuten-Leistung …“), das parst `scripts/vehicle-data/astra.ts`.
   `maximumNetPower` ist bei E-Autos die Spitzenleistung. Ganz neue Modelle fehlen dort oft (Stand 11/2026: i3/iX3 Neue Klasse, iX5, Puma Gen-E).
   Danach: österreichische Preisliste (Stellantis, Hyundai, Ford, Volvo; BMW nicht), dann ADAC-Autokatalog, Feld „Nennleistung in kW“.
+  ASTRA enthält nur die in der Schweiz genehmigten Ausführungen: Bei gleichem Handelsnamen und gleicher Spitzenleistung kann die
+  30-min-Leistung in AT abweichen (z. B. Model Y RWD: ASTRA 88 kW, ein Nutzer hat ~80 kW im Zulassungsschein; ÖAMTC nennt für
+  „Standard“ 2026 114 kW). In der UI deshalb immer auf den Zulassungsschein verweisen.
   Weichen Quellen ab, in `note` vermerken. Fehlt sie überall (iX5: BMW nennt „425/–“), Modell weglassen statt Spitzenleistung einzutragen.
 - Gewicht: „Leergewicht EG/EU“ enthält 75 kg Fahrer. Ist das unklar (Hyundai „Eigengewicht“, Fiat „Masse minimal“), in `note` vermerken.
 
