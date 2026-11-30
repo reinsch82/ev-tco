@@ -21,6 +21,7 @@ Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“),
 - Verlauf im `localStorage`: Jede Änderung wird nach 2 Sekunden Pause als Snapshot gespeichert (max. 50, angeheftete Einträge bleiben)
 - Teilbarer Link: das gesamte Szenario steckt im URL-Fragment, es wird nichts an einen Server geschickt
 - Tägliche Spritpreise aus dem E-Control-Spritpreisrechner per GitHub Action
+- Besucherzähler im Fuß der Seite mit [GoatCounter](https://ev-tco.goatcounter.com): ohne Cookies, erfasst nur den Pfad (nicht das Szenario im `#`-Fragment)
 - Fahrzeugkatalog mit Listenpreisen; beim E-Auto zusätzlich alle Modelle der Schweizer Typengenehmigung (30-Minuten-Leistung und Gewicht für die Steuer, Preis selbst eintragen)
 
 ## Rechenmodell

@@ -10,6 +10,7 @@ import { decodeScenarioHash, encodeScenarioHash } from '../state/url';
 import { Form } from './Form';
 import { History } from './History';
 import { Results } from './Results';
+import { VisitorCounter } from './VisitorCounter';
 
 const SNAPSHOT_DELAY_MS = 2000;
 
@@ -152,6 +153,7 @@ export function App() {
           fehlende Modelle. Modelle mit Preis bitte immer mit Quelle (Preisliste des Herstellers mit Stand),{' '}
           <a href={`${REPO_URL}#fahrzeugdaten-ergänzen`}>so geht's</a>.
         </p>
+        <VisitorCounter />
       </footer>
     </div>
   );
