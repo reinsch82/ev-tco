@@ -6,20 +6,23 @@
       "brand": "BMW",
       "model": "iX1",
       "variant": "eDrive20",
-      "priceEur": 46248,
-      "consumptionWltp": 15.4,
+      "priceEur": 46788,
+      "consumptionWltp": [
+        14.2,
+        16.0
+      ],
       "maxPowerKw": 150,
       "ratedPowerKw": 68,
       "massEuKg": 1940,
-      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen. Verbrauch laut dieser Liste; seit Modellpflege 03/2026 laut ADAC 14,3 kWh.",
+      "note": "bmw.at nennt im Modellvergleich „ab 48.588 €“ (Stand 30.11.2026), Abweichung zur Preisliste ungeklärt. 30-Minuten-Leistung nicht in der Preisliste, 68 kW laut ADAC („Nennleistung“).",
       "sources": [
         {
-          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 01/2025)",
-          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-die-neue-bmw-x1-reihe",
-          "date": "2025-01-01"
+          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
+          "date": "2026-11-01"
         },
         {
-          "title": "ADAC Autokatalog iX1 eDrive20",
+          "title": "ADAC Autokatalog iX1 eDrive20 (ab 03/26)",
           "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix1/u11/348796/",
           "date": "2026-11-30"
         }
@@ -32,22 +35,22 @@
       "model": "X1",
       "variant": "sDrive18i",
       "fuel": "super",
-      "priceEur": 46190,
-      "consumptionWltp": 6.4,
-      "co2GPerKm": 144,
+      "priceEur": 49102.5,
+      "consumptionWltp": [
+        6.4,
+        6.8
+      ],
+      "co2GPerKm": [
+        144,
+        154
+      ],
       "powerKw": 100,
       "massEuKg": 1575,
-      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen.",
       "sources": [
         {
-          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 01/2025)",
-          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-die-neue-bmw-x1-reihe",
-          "date": "2025-01-01"
-        },
-        {
-          "title": "ADAC Autokatalog X1 sDrive18i",
-          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/340924/",
-          "date": "2026-11-30"
+          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
+          "date": "2026-11-01"
         }
       ]
     },
@@ -58,22 +61,131 @@
       "model": "X1",
       "variant": "sDrive18d",
       "fuel": "diesel",
-      "priceEur": 49646.8,
-      "consumptionWltp": 5.0,
-      "co2GPerKm": 132,
+      "priceEur": 52142.8,
+      "consumptionWltp": [
+        5.0,
+        5.3
+      ],
+      "co2GPerKm": [
+        132,
+        140
+      ],
       "powerKw": 110,
       "massEuKg": 1650,
-      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen.",
       "sources": [
         {
-          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 01/2025)",
-          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-die-neue-bmw-x1-reihe",
-          "date": "2025-01-01"
+          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
+          "date": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "bmw-ix2-edrive20",
+      "kind": "ev",
+      "brand": "BMW",
+      "model": "iX2",
+      "variant": "eDrive20",
+      "priceEur": 48300,
+      "consumptionWltp": [
+        14.2,
+        15.6
+      ],
+      "maxPowerKw": 150,
+      "ratedPowerKw": 68,
+      "massEuKg": 1960,
+      "note": "30-Minuten-Leistung nicht in der Preisliste, 68 kW laut ADAC („Nennleistung“).",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X2/iX2 (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X2.pdf.asset.1793785532222.pdf",
+          "date": "2026-11-01"
         },
         {
-          "title": "ADAC Autokatalog X1 sDrive18d",
-          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/340928/",
+          "title": "ADAC Autokatalog iX2 eDrive20 (ab 03/26)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix2/u10/348804/",
           "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "bmw-x2-sdrive20i",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "X2",
+      "variant": "sDrive20i",
+      "fuel": "super",
+      "priceEur": 50627.8,
+      "consumptionWltp": [
+        5.7,
+        6.2
+      ],
+      "co2GPerKm": [
+        128,
+        139
+      ],
+      "powerKw": 125,
+      "massEuKg": 1645,
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X2/iX2 (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X2.pdf.asset.1793785532222.pdf",
+          "date": "2026-11-01"
+        }
+      ],
+      "note": "Mildhybrid (48 V)."
+    },
+    {
+      "id": "bmw-i3-40-xdrive",
+      "kind": "ev",
+      "brand": "BMW",
+      "model": "i3",
+      "variant": "40 xDrive",
+      "priceEur": 59900,
+      "consumptionWltp": [
+        14.3,
+        17.9
+      ],
+      "maxPowerKw": 275,
+      "ratedPowerKw": 170,
+      "massEuKg": 2165,
+      "note": "Allrad (320: Heckantrieb). 30-Minuten-Leistung nicht in der Preisliste, 170 kW laut ADAC („Nennleistung“).",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste i3 (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_i3.pdf.asset.1793785620401.pdf",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "ADAC Autokatalog i3 40 xDrive (ab 09/26)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i3/na0-za0/352889/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "bmw-320",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "3er Limousine",
+      "variant": "320",
+      "fuel": "super",
+      "priceEur": 60370,
+      "consumptionWltp": [
+        6.5,
+        7.5
+      ],
+      "co2GPerKm": [
+        148,
+        169
+      ],
+      "powerKw": 155,
+      "massEuKg": 1755,
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste 3er Limousine (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_3er_Limousine.pdf.asset.1793785381470.pdf",
+          "date": "2026-11-01"
         }
       ]
     },
@@ -84,19 +196,22 @@
       "model": "i4",
       "variant": "eDrive35",
       "priceEur": 52992,
-      "consumptionWltp": 15.4,
+      "consumptionWltp": [
+        14.6,
+        17.6
+      ],
       "maxPowerKw": 210,
       "ratedPowerKw": 85,
       "massEuKg": 2070,
-      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen. Verbrauch laut dieser Liste; ab 07/2025 laut ADAC 14,7 kWh.",
+      "note": "30-Minuten-Leistung nicht in der Preisliste, 85 kW laut ADAC („Nennleistung“).",
       "sources": [
         {
-          "title": "BMW Austria Preisliste i4 (Preisstand 01/2025)",
-          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-den-bmw-i4",
-          "date": "2025-01-01"
+          "title": "BMW Austria Preisliste i4 (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_i4.pdf.asset.1793785486620.pdf",
+          "date": "2026-11-01"
         },
         {
-          "title": "ADAC Autokatalog i4 eDrive35",
+          "title": "ADAC Autokatalog i4 eDrive35 (ab 07/25)",
           "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340341/",
           "date": "2026-11-30"
         }
@@ -109,24 +224,269 @@
       "model": "4er Gran Coupé",
       "variant": "420i",
       "fuel": "super",
-      "priceEur": 57617.5,
-      "consumptionWltp": 6.6,
-      "co2GPerKm": 151,
+      "priceEur": 59710,
+      "consumptionWltp": [
+        6.6,
+        7.3
+      ],
+      "co2GPerKm": [
+        150,
+        166
+      ],
       "powerKw": 135,
       "massEuKg": 1695,
-      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen.",
       "sources": [
         {
-          "title": "BMW Austria Preisliste 4er Gran Coupé (Preisstand 01/2025)",
-          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-die-bmw-4er-reihe",
-          "date": "2025-01-01"
+          "title": "BMW Austria Preisliste 4er Gran Coupé (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_4er_Gran_Coupe.pdf.asset.1793785619706.pdf",
+          "date": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "id": "bmw-i5-edrive40",
+      "kind": "ev",
+      "brand": "BMW",
+      "model": "i5 Limousine",
+      "variant": "eDrive40",
+      "priceEur": 67860,
+      "consumptionWltp": [
+        14.7,
+        17.9
+      ],
+      "maxPowerKw": 250,
+      "ratedPowerKw": 105,
+      "massEuKg": 2195,
+      "note": "30-Minuten-Leistung nicht in der Preisliste, 105 kW laut ADAC („Nennleistung“).",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste 5er Limousine (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf.asset.1793785620143.pdf",
+          "date": "2026-11-01"
         },
         {
-          "title": "ADAC Autokatalog 420i Gran Coupé",
-          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340351/",
+          "title": "ADAC Autokatalog i5 eDrive40 Limousine",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i5/g60-g61/328670/",
           "date": "2026-11-30"
         }
       ]
+    },
+    {
+      "id": "bmw-520i",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "5er Limousine",
+      "variant": "520i",
+      "fuel": "super",
+      "priceEur": 65851.6,
+      "consumptionWltp": [
+        5.8,
+        6.3
+      ],
+      "co2GPerKm": [
+        130,
+        143
+      ],
+      "powerKw": 140,
+      "massEuKg": 1800,
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste 5er Limousine (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf.asset.1793785620143.pdf",
+          "date": "2026-11-01"
+        }
+      ],
+      "note": "Mildhybrid (48 V); 140 kW Verbrennungsmotor, 153 kW Systemleistung."
+    },
+    {
+      "id": "bmw-i7-50-xdrive",
+      "kind": "ev",
+      "brand": "BMW",
+      "model": "i7",
+      "variant": "50 xDrive",
+      "priceEur": 119950.8,
+      "consumptionWltp": [
+        17.6,
+        20.4
+      ],
+      "maxPowerKw": 335,
+      "ratedPowerKw": 172,
+      "massEuKg": 2770,
+      "note": "30-Minuten-Leistung nicht in der Preisliste, 172 kW laut ADAC („Nennleistung“).",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste 7er Limousine (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf.asset.1793785532149.pdf",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "ADAC Autokatalog i7 50 xDrive (ab 07/26)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/350831/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "bmw-740d-xdrive",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "7er Limousine",
+      "variant": "740d xDrive",
+      "fuel": "diesel",
+      "priceEur": 138550,
+      "consumptionWltp": [
+        6.5,
+        7.1
+      ],
+      "co2GPerKm": [
+        170,
+        185
+      ],
+      "powerKw": 230,
+      "massEuKg": 2300,
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste 7er Limousine (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf.asset.1793785532149.pdf",
+          "date": "2026-11-01"
+        }
+      ],
+      "note": "Mildhybrid (48 V)."
+    },
+    {
+      "id": "bmw-ix3-40-xdrive",
+      "kind": "ev",
+      "brand": "BMW",
+      "model": "iX3",
+      "variant": "40 xDrive",
+      "priceEur": 65900,
+      "consumptionWltp": [
+        16.3,
+        18.3
+      ],
+      "maxPowerKw": 275,
+      "ratedPowerKw": 170,
+      "massEuKg": 2240,
+      "note": "30-Minuten-Leistung nicht in der Preisliste, 170 kW laut ADAC („Nennleistung“).",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste iX3 (Preisstand 11/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf.asset.1793785381451.pdf",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "ADAC Autokatalog iX3 40 xDrive",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/352907/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "bmw-x3-20-xdrive",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "X3",
+      "variant": "20 xDrive",
+      "fuel": "super",
+      "priceEur": 70646.8,
+      "consumptionWltp": [
+        7.5,
+        8.2
+      ],
+      "co2GPerKm": [
+        169,
+        186
+      ],
+      "powerKw": 155,
+      "massEuKg": 1905,
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X3 (Preisstand 12/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X3.pdf.asset.1793785619634.pdf",
+          "date": "2026-12-01"
+        }
+      ],
+      "note": "Mildhybrid (48 V)."
+    },
+    {
+      "id": "bmw-x3-20d-xdrive",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "X3",
+      "variant": "20d xDrive",
+      "fuel": "diesel",
+      "priceEur": 69887.3,
+      "consumptionWltp": [
+        5.9,
+        6.5
+      ],
+      "co2GPerKm": [
+        154,
+        171
+      ],
+      "powerKw": 145,
+      "massEuKg": 1965,
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X3 (Preisstand 12/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X3.pdf.asset.1793785619634.pdf",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "bmw-x5-40-xdrive",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "X5",
+      "variant": "40 xDrive",
+      "fuel": "super",
+      "priceEur": 121238.5,
+      "consumptionWltp": [
+        8.6,
+        9.1
+      ],
+      "co2GPerKm": [
+        196,
+        206
+      ],
+      "powerKw": 294,
+      "massEuKg": 2365,
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X5/iX5 (Preisstand 12/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X5.pdf.asset.1793785687087.pdf",
+          "date": "2026-12-01"
+        }
+      ],
+      "note": "Mildhybrid (48 V)."
+    },
+    {
+      "id": "bmw-x5-40d-xdrive",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "X5",
+      "variant": "40d xDrive",
+      "fuel": "diesel",
+      "priceEur": 113806,
+      "consumptionWltp": [
+        7.0,
+        7.4
+      ],
+      "co2GPerKm": [
+        184,
+        194
+      ],
+      "powerKw": 230,
+      "massEuKg": 2430,
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X5/iX5 (Preisstand 12/2026)",
+          "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X5.pdf.asset.1793785687087.pdf",
+          "date": "2026-12-01"
+        }
+      ],
+      "note": "Mildhybrid (48 V)."
     },
     {
       "id": "hyundai-kona-electric-48",
@@ -671,14 +1031,49 @@
       "label": "BMW X1: iX1 eDrive20 vs. sDrive18i",
       "ice": "bmw-x1-sdrive18i",
       "ev": "bmw-ix1-edrive20",
-      "note": "Gleiche Karosserie, beide Frontantrieb, nahezu gleicher Listenpreis. Preisstand 01/2025."
+      "note": "Gleiche Karosserie, Frontantrieb."
+    },
+    {
+      "id": "bmw-x2",
+      "label": "BMW X2: iX2 eDrive20 vs. sDrive20i",
+      "ice": "bmw-x2-sdrive20i",
+      "ev": "bmw-ix2-edrive20",
+      "note": "Gleiche Karosserie, Frontantrieb."
+    },
+    {
+      "id": "bmw-3er",
+      "label": "BMW 3er: i3 40 xDrive vs. 320",
+      "ice": "bmw-320",
+      "ev": "bmw-i3-40-xdrive",
+      "note": "Neue Generation; i3 nur mit Allrad, 320 mit Heckantrieb."
     },
     {
       "id": "bmw-4er-gran-coupe",
       "label": "BMW 4er Gran Coupé: i4 eDrive35 vs. 420i",
       "ice": "bmw-420i-gran-coupe",
       "ev": "bmw-i4-edrive35",
-      "note": "Gleiche Karosserie, Heckantrieb. Preisstand 01/2025."
+      "note": "Gleiche Karosserie, Heckantrieb."
+    },
+    {
+      "id": "bmw-5er",
+      "label": "BMW 5er: i5 eDrive40 vs. 520i",
+      "ice": "bmw-520i",
+      "ev": "bmw-i5-edrive40",
+      "note": "Gleiche Karosserie, Heckantrieb; i5 deutlich stärker."
+    },
+    {
+      "id": "bmw-7er",
+      "label": "BMW 7er: i7 50 xDrive vs. 740d xDrive",
+      "ice": "bmw-740d-xdrive",
+      "ev": "bmw-i7-50-xdrive",
+      "note": "Gleiche Karosserie, Allrad. Einziger 7er ohne Stecker ist der Diesel."
+    },
+    {
+      "id": "bmw-x3",
+      "label": "BMW X3: iX3 40 xDrive vs. X3 20 xDrive",
+      "ice": "bmw-x3-20-xdrive",
+      "ev": "bmw-ix3-40-xdrive",
+      "note": "Allrad; iX3 ist Neue Klasse, keine identische Karosserie."
     },
     {
       "id": "hyundai-kona",
