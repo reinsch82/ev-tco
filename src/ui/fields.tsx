@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 
 interface NumFieldProps {
-  label: string;
+  label: ComponentChildren;
   value: number;
   onChange(v: number): void;
   unit?: string;
@@ -57,5 +57,35 @@ export function Section({ title, children, open = true }: { title: string; child
       <summary>{title}</summary>
       <div class="section-body">{children}</div>
     </details>
+  );
+}
+
+/**
+ * ⓘ-Symbol, das eine Erklärung auf- und zuklappt. Funktioniert auch innerhalb von <label>,
+ * ohne das Eingabefeld zu fokussieren.
+ */
+export function Info({ title, children }: { title: string; children: ComponentChildren }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        class="info"
+        aria-expanded={open}
+        aria-label={`${open ? 'Erklärung schließen' : 'Erklärung'}: ${title}`}
+        title={title}
+        onClick={(e) => {
+          e.preventDefault();
+          setOpen(!open);
+        }}
+      >
+        i
+      </button>
+      {open && (
+        <span class="info-panel" role="note">
+          {children}
+        </span>
+      )}
+    </>
   );
 }

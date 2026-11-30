@@ -45,6 +45,19 @@ export const YEAR_RATE = {
   ev: { pessimistic: 0.23, base: 0.164, optimistic: 0.135 } satisfies Record<EvResidualOutlook, number>,
 };
 
+export const RESIDUAL_SOURCES = {
+  oeamtc: { title: 'ÖAMTC TCO-Berechnung 2026 (Eurotax-Prognose)', url: 'https://www.oeamtc.at/TCO+Berechnung.pdf/86.399.418' },
+  roberson: { title: 'Roberson et al. 2024 (Environ. Res. Lett.)', url: 'https://doi.org/10.1088/1748-9326/ad3fce' },
+  autovista: {
+    title: 'Autovista24, Gebrauchtwagenmarkt Oktober 2025',
+    url: 'https://autovista24.autovistagroup.com/news/mmu-which-trends-defined-european-used-car-markets-in-october',
+  },
+  te: {
+    title: 'T&E 2026, Restwerte gebrauchter E-Autos',
+    url: 'https://www.transportenvironment.org/articles/second-hand-evs-retain-their-value-better-than-industry-claims-study',
+  },
+};
+
 export const EV_OUTLOOK_LABELS: Record<EvResidualOutlook, string> = {
   pessimistic: 'pessimistisch (Marktdaten AT 2025)',
   base: 'mittel (Eurotax-Prognose AT 2026)',

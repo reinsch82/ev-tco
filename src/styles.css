@@ -51,12 +51,14 @@ a { color: var(--accent); }
 .app { max-width: 1320px; margin: 0 auto; padding: 1.25rem; }
 .top { display: flex; gap: 1rem; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.25rem; }
 .top p { margin: 0; max-width: 60ch; }
-.toolbar { display: flex; gap: 0.5rem; align-items: flex-end; }
+.toolbar { display: flex; gap: 0.5rem; align-items: flex-end; flex-wrap: wrap; max-width: 100%; }
+.toolbar .field { min-width: 0; flex: 1 1 14rem; }
+.toolbar select { width: 100%; }
 
 .layout { display: grid; grid-template-columns: minmax(340px, 5fr) 7fr; gap: 1.25rem; align-items: start; }
 .col-results { position: sticky; top: 1rem; }
 @media (max-width: 960px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
   .col-results { position: static; }
 }
 
@@ -76,13 +78,15 @@ select { background: var(--surface-1); border: 1px solid var(--border); border-r
 .vehicles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
 .vehicle select { width: 100%; min-width: 0; }
 .vehicles .section { margin-bottom: 0.75rem; }
-@media (max-width: 520px) { .vehicles { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .vehicles { grid-template-columns: minmax(0, 1fr); } }
 .vehicles .section > summary::after { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 0.5rem; }
 .vehicles .section:first-child > summary::after { background: var(--series-ice); }
 .vehicles .section:last-child > summary::after { background: var(--series-ev); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
 .vehicle { display: grid; gap: 0.6rem; }
+.vehicle > *, .field { min-width: 0; }
+.hint, .info-panel { overflow-wrap: anywhere; }
 .field { display: flex; flex-direction: column; gap: 0.15rem; }
 .field.inline { gap: 0.1rem; }
 .field-label { font-size: 0.82rem; color: var(--text-secondary); }
@@ -93,6 +97,18 @@ select { background: var(--surface-1); border: 1px solid var(--border); border-r
 .hint { font-size: 0.75rem; color: var(--text-secondary); }
 fieldset.tax { border: 1px dashed var(--border); border-radius: 8px; padding: 0.5rem 0.75rem 0.75rem; display: grid; gap: 0.5rem; }
 fieldset.tax legend { font-size: 0.82rem; color: var(--text-secondary); padding: 0 0.25rem; }
+button.info {
+  display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; margin-left: 0.35rem; padding: 0;
+  border: 1px solid var(--text-secondary); border-radius: 50%; background: none; color: var(--text-secondary);
+  font: italic 600 0.72rem/1 Georgia, serif; vertical-align: text-bottom; cursor: pointer;
+}
+button.info[aria-expanded='true'], button.info:hover { border-color: var(--accent); color: var(--accent); }
+.info-panel {
+  display: block; margin-top: 0.35rem; padding: 0.6rem 0.75rem; border-left: 3px solid var(--accent);
+  background: var(--surface-1); border-radius: 0 6px 6px 0; font-size: 0.8rem; color: var(--text-primary, inherit); font-weight: normal;
+}
+.info-panel table { border-collapse: collapse; margin: 0.4rem 0; font-size: 0.78rem; width: 100%; table-layout: auto; }
+.info-panel td, .info-panel th { padding: 0.15rem 0.5rem 0.15rem 0; text-align: left; vertical-align: top; }
 .residual { display: grid; gap: 0.5rem; }
 .computed { font-variant-numeric: tabular-nums; font-weight: 600; padding: 0.35rem 0; }
 .radio { display: inline-flex; gap: 0.3rem; align-items: center; margin-right: 1rem; font-size: 0.9rem; }
@@ -150,6 +166,12 @@ table { border-collapse: collapse; width: 100%; }
 .data-table th, .data-table td { padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--grid); text-align: left; }
 .data-table th { font-weight: 600; color: var(--text-secondary); font-size: 0.8rem; }
 .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  .data-table { font-size: 0.8rem; }
+  .data-table th, .data-table td { padding: 0.3rem 0.25rem; }
+}
+/* falls eine Tabelle trotzdem zu breit ist: nur sie scrollt, nicht die Seite */
+.col-results { min-width: 0; overflow-x: auto; }
 .data-table tfoot td { font-weight: 700; border-top: 2px solid var(--border); border-bottom: none; }
 
 .history { list-style: none; margin: 0 0 0.5rem; padding: 0; max-height: 360px; overflow: auto; }

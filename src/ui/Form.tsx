@@ -3,11 +3,11 @@ import { useState } from 'preact/hooks';
 import { useEvTypes } from '../data/evTypes';
 import type { FuelPriceData } from '../data/fuelPrices';
 import { evMotorTax, iceMotorTax } from '../model/motorTax';
-import { effectiveResidualPct, EV_OUTLOOK_LABELS, MAX_DATA_YEARS } from '../model/residual';
+import { effectiveResidualPct, EV_OUTLOOK_LABELS, FIRST_DROP, KM_RATE, MAX_DATA_YEARS, RESIDUAL_SOURCES, YEAR_RATE } from '../model/residual';
 import { CATALOG } from '../model/presets';
 import { applyEvType, applyVehicle, evTypeName, mid, vehicleName } from '../model/vehicles';
 import type { ChargingSourceId, EvResidualOutlook, EvVehicle, IceVehicle, Scenario, VehicleBase } from '../model/types';
-import { NumField, Section, TextField } from './fields';
+import { Info, NumField, Section, TextField } from './fields';
 import { REPO_URL } from './links';
 import { fmtDate, fmtDay, fmtEur, fmtEur2, fmtNum } from './format';
 
@@ -158,7 +158,14 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
         <NumField label="Kaufpreis inkl. NoVA" unit="€" step={100} value={v.purchasePrice} onChange={(x) => set((d) => void (d.purchasePrice = x))} hint="Listenpreis abzüglich Rabatt" />
         {s.residual.mode === 'manual' ? (
           <NumField
-            label="Restwert am Ende"
+            label={
+              <>
+                Restwert am Ende
+                <Info title="Restwert">
+                  <ResidualExplainer />
+                </Info>
+              </>
+            }
             unit="% vom Kaufpreis"
             value={v.residualValuePct}
             onChange={(x) => set((d) => void (d.residualValuePct = Math.min(x, 100)))}
@@ -166,7 +173,12 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
           />
         ) : (
           <div class="field">
-            <span class="field-label">Restwert am Ende</span>
+            <span class="field-label">
+              Restwert am Ende
+              <Info title="So wird der Restwert berechnet">
+                <ResidualExplainer />
+              </Info>
+            </span>
             <span class="computed">
               {fmtNum(effectiveResidualPct(s, kind), 0)} % = {fmtEur((v.purchasePrice * effectiveResidualPct(s, kind)) / 100)}
             </span>
@@ -405,17 +417,81 @@ function ResidualSection({ s, update }: { s: Scenario; update: Update }) {
               {years > MAX_DATA_YEARS && <strong> Über {MAX_DATA_YEARS} Jahre gibt es keine Marktdaten – das ist eine Fortschreibung.</strong>}
             </p>
             <p class="small muted">
-              Kurve kalibriert auf die Eurotax-Prognose im{' '}
-              <a href="https://www.oeamtc.at/TCO+Berechnung.pdf/86.399.418" target="_blank" rel="noopener">
-                ÖAMTC-Kostenvergleich
-              </a>{' '}
-              (5 Jahre, 75.000 km), Einfluss der km nach Roberson et al. 2024. Beim E-Auto gehen die Daten weit auseinander: Ein Teil des
-              Abstands kommt von sinkenden Neupreisen und Förderungen, nicht vom Verschleiß. Händler zahlen beim Ankauf weniger, privat
-              verkauft man meist besser.
+              Wie wird gerechnet?
+              <Info title="So wird der Restwert berechnet">
+                <ResidualExplainer />
+              </Info>
             </p>
           </>
         )}
       </div>
     </Section>
+  );
+}
+
+const pct = (x: number) => `${fmtNum(x * 100, 1)} %`;
+const perYear = (k: number) => `≈ ${fmtNum((1 - Math.exp(-k)) * 100, 0)} % pro Jahr`;
+
+function SourceLink({ src }: { src: { title: string; url: string } }) {
+  return (
+    <a href={src.url} target="_blank" rel="noopener">
+      {src.title}
+    </a>
+  );
+}
+
+/** Erklärung zum Restwert-Modell; Zahlen kommen direkt aus residual.ts. */
+function ResidualExplainer() {
+  return (
+    <>
+      <strong>Restwert = {pct(FIRST_DROP)} × e^(−k × Jahre) × e^(−{fmtNum(KM_RATE, 3)} × km / 10.000)</strong>
+      <br />
+      Ein Abschlag bei der Zulassung, dann ein gleichmäßiger Wertverlust pro Jahr und pro gefahrenem Kilometer. Diese Form verwenden auch
+      Studien zum Wertverlust. Abschlag und km-Einfluss sind für beide Antriebe gleich, nach <SourceLink src={RESIDUAL_SOURCES.roberson} />.
+      <table>
+        <thead>
+          <tr>
+            <th />
+            <th>k</th>
+            <th>kalibriert auf</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Verbrenner</td>
+            <td>{fmtNum(YEAR_RATE.ice, 3)}</td>
+            <td>
+              {perYear(YEAR_RATE.ice)}; Ø 39 % nach 5 Jahren / 75.000 km laut <SourceLink src={RESIDUAL_SOURCES.oeamtc} />
+            </td>
+          </tr>
+          <tr>
+            <td>E-Auto mittel</td>
+            <td>{fmtNum(YEAR_RATE.ev.base, 3)}</td>
+            <td>{perYear(YEAR_RATE.ev.base)}; Ø 31 %, gleiche Quelle (iX1, Kona, ID.3, e-208)</td>
+          </tr>
+          <tr>
+            <td>E-Auto pessimistisch</td>
+            <td>{fmtNum(YEAR_RATE.ev.pessimistic, 3)}</td>
+            <td>
+              {perYear(YEAR_RATE.ev.pessimistic)}; 36,7 % nach 3 Jahren / 60.000 km in Österreich laut <SourceLink src={RESIDUAL_SOURCES.autovista} />
+            </td>
+          </tr>
+          <tr>
+            <td>E-Auto optimistisch</td>
+            <td>{fmtNum(YEAR_RATE.ev.optimistic, 3)}</td>
+            <td>
+              {perYear(YEAR_RATE.ev.optimistic)}; nur 2,6 Prozentpunkte unter dem Benziner nach 3 Jahren laut <SourceLink src={RESIDUAL_SOURCES.te} />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <strong>Grenzen:</strong> Marktdaten gibt es bis {MAX_DATA_YEARS} Jahre, längere Haltedauern sind Fortschreibung. Die Quellen beziehen sich auf
+      den Listenpreis und auf Händlerwerte; privat verkauft man oft besser. Beim E-Auto kommt ein Teil des Wertverlusts von sinkenden
+      Neupreisen und Förderungen, nicht vom Verschleiß. Ein eigenes Modell aus Gebrauchtwageninseraten ist nicht möglich, weil die Börsen das
+      Auswerten verbieten.{' '}
+      <a href={`${REPO_URL}#restwert`} target="_blank" rel="noopener">
+        Details
+      </a>
+    </>
   );
 }
