@@ -1068,6 +1068,942 @@
           "date": "2026-10-29"
         }
       ]
+    },
+    {
+      "id": "byd-atto-2-comfort",
+      "kind": "ev",
+      "brand": "BYD",
+      "model": "Atto 2",
+      "variant": "Comfort 64,8 kWh",
+      "priceEur": 38990,
+      "consumptionWltp": 17.4,
+      "maxPowerKw": 150,
+      "ratedPowerKw": 65,
+      "massEuKg": [
+        1795,
+        1815
+      ],
+      "note": "Listenpreis vor Boni; zzgl. Ö-Paket 690 € (Unterbodenversiegelung, Ladekabel). Masse fahrbereit laut ASTRA ABJ228 (Preisliste: 1.720 kg ohne Fahrer).",
+      "sources": [
+        {
+          "title": "BYD Austria Preisliste ATTO 2 Comfort (Stand 30.09.2026)",
+          "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe093532f0e6aafb54a01d_BYD_Preisliste_ATTO%202%20Comfort.pdf",
+          "date": "2026-09-30"
+        },
+        {
+          "title": "ASTRA Typengenehmigung ABJ228 (ATTO 2)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "byd-atto-3-evo-design",
+      "kind": "ev",
+      "brand": "BYD",
+      "model": "Atto 3 Evo",
+      "variant": "Design",
+      "priceEur": 42990,
+      "consumptionWltp": 16.4,
+      "maxPowerKw": 230,
+      "ratedPowerKw": 70,
+      "massEuKg": [
+        1955,
+        2015
+      ],
+      "note": "Listenpreis vor Boni; zzgl. Ö-Paket 690 €. Masse fahrbereit laut ASTRA (Preisliste: 1.880 kg ohne Fahrer). Statistik Austria fasst Atto 2 und Atto 3 als „ATTO“ zusammen.",
+      "sources": [
+        {
+          "title": "BYD Austria Preisliste ATTO 3 EVO (Stand 30.09.2026)",
+          "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe0878ce8dcb60d8ecedab_BYD_Preisliste_ATTO%203%20EVO.pdf",
+          "date": "2026-09-30"
+        },
+        {
+          "title": "ASTRA Typengenehmigung AXB651 (ATTO 3 Evo)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "byd-sealion-7-comfort",
+      "kind": "ev",
+      "brand": "BYD",
+      "model": "Sealion 7",
+      "variant": "Comfort RWD",
+      "priceEur": 49990,
+      "consumptionWltp": 19.9,
+      "maxPowerKw": 230,
+      "ratedPowerKw": 70,
+      "massEuKg": [
+        2300,
+        2315
+      ],
+      "note": "Listenpreis vor Boni; zzgl. Ö-Paket 690 €. Masse fahrbereit laut ASTRA ABJ205 (Preisliste: 2.225 kg ohne Fahrer).",
+      "sources": [
+        {
+          "title": "BYD Austria Preisliste SEALION 7 (Stand 30.09.2026)",
+          "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe094b0723d054baad2ec5_BYD_Preisliste_SEALION%207.pdf",
+          "date": "2026-09-30"
+        },
+        {
+          "title": "ASTRA Typengenehmigung ABJ205 (SEALION 7)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "leapmotor-b10-life-pro",
+      "kind": "ev",
+      "brand": "Leapmotor",
+      "model": "B10",
+      "variant": "Life Pro 56,2 kWh",
+      "priceEur": 29990,
+      "consumptionWltp": 16.6,
+      "maxPowerKw": 160,
+      "ratedPowerKw": 70,
+      "massEuKg": [
+        1855,
+        1875
+      ],
+      "note": "Listenpreis; Aktion 28.990 € bis 31.12.2026. Nenndauerleistung laut Preisliste und ASTRA. Masse fahrbereit laut ASTRA 1LE708 (Preisliste: 1.780 kg ohne Fahrer).",
+      "sources": [
+        {
+          "title": "Leapmotor Austria Preisliste B10 (Stand 12.10.2026)",
+          "url": "https://www.leapmotor.net/docs/lpmiwebsitedeatlibraries/b10/pl_b10_12-10-2026.pdf?sfvrsn=754a2159_1",
+          "date": "2026-10-12"
+        },
+        {
+          "title": "ASTRA Typengenehmigung 1LE708 (B10)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "vw-id7-pure",
+      "kind": "ev",
+      "brand": "VW",
+      "model": "ID.7",
+      "variant": "Pure 150 kW (59 kWh)",
+      "priceEur": 52490,
+      "consumptionWltp": [
+        14.2,
+        18.9
+      ],
+      "maxPowerKw": 150,
+      "ratedPowerKw": 70,
+      "massEuKg": 2102,
+      "note": "VW Österreich hat keine Preisliste mit Preisstand; Online-Preisliste (Richtpreis inkl. NoVA/USt), Datum = Abruf. Gewicht = Leergewicht inkl. Fahrer laut Verkaufsunterlage (Website „Tatsächliche Masse“ 2.071 kg).",
+      "sources": [
+        {
+          "title": "VW Österreich, ID.7 Preisliste (online)",
+          "url": "https://www.volkswagen.at/id7/id7/preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "VW Österreich, ID.7 Pure Technische Daten",
+          "url": "https://www.volkswagen.at/id7/id7/technische-daten/pure",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "vw-id7-tourer-pure-business",
+      "kind": "ev",
+      "brand": "VW",
+      "model": "ID.7 Tourer",
+      "variant": "Pure Business 150 kW (59 kWh)",
+      "priceEur": 55690,
+      "consumptionWltp": [
+        14.7,
+        18.9
+      ],
+      "maxPowerKw": 150,
+      "ratedPowerKw": 70,
+      "massEuKg": 2112,
+      "note": "Online-Preisliste, Datum = Abruf. Gewicht = Leergewicht Pure laut Verkaufsunterlage (Website Pure Business 2.099 kg).",
+      "sources": [
+        {
+          "title": "VW Österreich, ID.7 Tourer Preisliste (online)",
+          "url": "https://www.volkswagen.at/id7-tourer/id7-tourer/preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "VW Österreich, ID.7 Tourer Technische Daten",
+          "url": "https://www.volkswagen.at/id7-tourer/id7-tourer/technische-daten/alle-varianten",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "vw-passat-variant-business-tdi-90",
+      "kind": "ice",
+      "brand": "VW",
+      "model": "Passat Variant",
+      "variant": "Business 2.0 TDI 90 kW DSG",
+      "fuel": "diesel",
+      "priceEur": 55390,
+      "consumptionWltp": [
+        5.0,
+        5.7
+      ],
+      "co2GPerKm": [
+        130,
+        148
+      ],
+      "powerKw": 90,
+      "massEuKg": 1672,
+      "note": "In der österreichischen Preisliste gibt es den Passat ohne Stecker nur als Diesel. Online-Preisliste, Datum = Abruf. Gewicht laut Verkaufsunterlage (Website 1.710 kg).",
+      "sources": [
+        {
+          "title": "VW Österreich, Passat Preisliste (online)",
+          "url": "https://www.volkswagen.at/passat/passat/preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "VW Österreich, Passat Business Technische Daten",
+          "url": "https://www.volkswagen.at/passat/passat/technische-daten/business",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "vw-id-tiguan-life-140",
+      "kind": "ev",
+      "brand": "VW",
+      "model": "ID. Tiguan",
+      "variant": "Life 140 kW (58 kWh)",
+      "priceEur": 46290,
+      "consumptionWltp": [
+        14.9,
+        19.6
+      ],
+      "maxPowerKw": 140,
+      "ratedPowerKw": 70,
+      "massEuKg": 2073,
+      "note": "Nachfolger des ID.4 (in Österreich nicht mehr gelistet). Online-Preisliste, Datum = Abruf. Gewicht laut Verkaufsunterlage (Website 2.086 kg). Einstieg Trend 140 kW 44.490 €.",
+      "sources": [
+        {
+          "title": "VW Österreich, ID. Tiguan Preisliste (online)",
+          "url": "https://www.volkswagen.at/id-tiguan/id-tiguan/preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "VW Österreich, ID. Tiguan Technische Daten",
+          "url": "https://www.volkswagen.at/id-tiguan/id-tiguan/technische-daten/alle-varianten",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "vw-tiguan-life-etsi-96",
+      "kind": "ice",
+      "brand": "VW",
+      "model": "Tiguan",
+      "variant": "Life 1.5 eTSI 96 kW DSG",
+      "fuel": "super",
+      "priceEur": 43990,
+      "consumptionWltp": [
+        5.8,
+        6.9
+      ],
+      "co2GPerKm": [
+        133,
+        156
+      ],
+      "powerKw": 96,
+      "massEuKg": 1599,
+      "note": "Mildhybrid (48 V); 96 kW Verbrennungsmotor. Online-Preisliste, Datum = Abruf. Gewicht laut Verkaufsunterlage (Website 1.638 kg).",
+      "sources": [
+        {
+          "title": "VW Österreich, Tiguan Preisliste (online)",
+          "url": "https://www.volkswagen.at/tiguan/tiguan/preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "VW Österreich, Tiguan Life Technische Daten",
+          "url": "https://www.volkswagen.at/tiguan/tiguan/technische-daten/life",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "vw-id3-neo-life-125",
+      "kind": "ev",
+      "brand": "VW",
+      "model": "ID.3 Neo",
+      "variant": "Life 125 kW (50 kWh)",
+      "priceEur": 36690,
+      "consumptionWltp": [
+        14.0,
+        18.8
+      ],
+      "maxPowerKw": 125,
+      "ratedPowerKw": 70,
+      "massEuKg": 1885,
+      "note": "Online-Preisliste, Datum = Abruf. Gewicht laut Verkaufsunterlage 10/2026 (Website 1.891 kg). Einstieg Trend 125 kW 34.490 €.",
+      "sources": [
+        {
+          "title": "VW Österreich, ID.3 Neo Preisliste (online)",
+          "url": "https://www.volkswagen.at/id3/id3/preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "VW Österreich, ID.3 Neo Life Technische Daten",
+          "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/life",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "vw-golf-life-tsi-85",
+      "kind": "ice",
+      "brand": "VW",
+      "model": "Golf",
+      "variant": "Life 1.5 TSI 85 kW (Schaltgetriebe)",
+      "fuel": "super",
+      "priceEur": 30890,
+      "consumptionWltp": [
+        5.3,
+        6.5
+      ],
+      "co2GPerKm": [
+        120,
+        148
+      ],
+      "powerKw": 85,
+      "massEuKg": 1306,
+      "note": "Online-Preisliste, Datum = Abruf. Gewicht laut Verkaufsunterlage (Website 1.342 kg).",
+      "sources": [
+        {
+          "title": "VW Österreich, Golf Preisliste (online)",
+          "url": "https://www.volkswagen.at/golf/golf/preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "VW Österreich, Golf Life Technische Daten",
+          "url": "https://www.volkswagen.at/golf/golf/technische-daten/life",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "vw-golf-life-etsi-85-dsg",
+      "kind": "ice",
+      "brand": "VW",
+      "model": "Golf",
+      "variant": "Life 1.5 eTSI 85 kW DSG",
+      "fuel": "super",
+      "priceEur": 34690,
+      "consumptionWltp": [
+        5.2,
+        6.2
+      ],
+      "co2GPerKm": [
+        118,
+        142
+      ],
+      "powerKw": 85,
+      "massEuKg": 1324,
+      "note": "Mildhybrid mit Automatik. Online-Preisliste, Datum = Abruf. Gewicht laut Verkaufsunterlage (Website 1.360 kg).",
+      "sources": [
+        {
+          "title": "VW Österreich, Golf Preisliste (online)",
+          "url": "https://www.volkswagen.at/golf/golf/preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "VW Österreich, Golf Life Technische Daten",
+          "url": "https://www.volkswagen.at/golf/golf/technische-daten/life",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "audi-q4-e-tron",
+      "kind": "ev",
+      "brand": "Audi",
+      "model": "Q4 SUV e-tron",
+      "variant": "e-tron 150 kW (59 kWh)",
+      "priceEur": 48676,
+      "consumptionWltp": [
+        15.3,
+        18.0
+      ],
+      "maxPowerKw": 150,
+      "ratedPowerKw": 70,
+      "massEuKg": 2040,
+      "note": "30-Minuten-Leistung nicht in der Preisliste; 70 kW laut ASTRA (Q4 40 e-tron, 150 kW) und VW für denselben Motor im ID.7 Pure.",
+      "sources": [
+        {
+          "title": "Audi Österreich Preisliste Q4 e-tron (Stand 17.11.2026)",
+          "url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/a74dea57-7402-4117-977c-597f9c530e3e.pdf",
+          "date": "2026-11-17"
+        },
+        {
+          "title": "ASTRA Typengenehmigung 1AP811 (Q4 40 e-tron)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "audi-q3-tfsi-118",
+      "kind": "ice",
+      "brand": "Audi",
+      "model": "Q3 SUV",
+      "variant": "TFSI 118 kW S tronic",
+      "fuel": "super",
+      "priceEur": 49730,
+      "consumptionWltp": [
+        6.0,
+        6.6
+      ],
+      "co2GPerKm": [
+        137,
+        151
+      ],
+      "powerKw": 118,
+      "massEuKg": 1635,
+      "note": "Mildhybrid 1.5 TFSI. Preistabelle nennt 110 kW, Technik-Teil und ADAC 118 kW Verbrennungsmotor.",
+      "sources": [
+        {
+          "title": "Audi Österreich Preisliste Q3 (Stand 17.11.2026)",
+          "url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/42162c9e-d1ca-4542-ac81-8e95737b1b7c.pdf",
+          "date": "2026-11-17"
+        },
+        {
+          "title": "ADAC Autokatalog Audi Q3 1.5 TFSI S tronic (ab 10/26)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q3/fj/353601/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "skoda-enyaq-60",
+      "kind": "ev",
+      "brand": "Škoda",
+      "model": "Enyaq",
+      "variant": "60",
+      "priceEur": 43980,
+      "consumptionWltp": [
+        15.0,
+        18.9
+      ],
+      "maxPowerKw": 140,
+      "ratedPowerKw": 70,
+      "massEuKg": 2064,
+      "note": "Nenndauerleistung laut AT-Preisliste. skoda.at nennt am 30.11.2026 bereits 44.780 € (alle Enyaq-Varianten ca. 700–800 € über der Preisliste 07/2026). Basisversion ohne Ausstattungslinie.",
+      "sources": [
+        {
+          "title": "Škoda Austria Preisliste Enyaq (Preisstand 07/2026)",
+          "url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "id": "skoda-kodiaq-15-tsi-mhev",
+      "kind": "ice",
+      "brand": "Škoda",
+      "model": "Kodiaq",
+      "variant": "Selection 1.5 TSI mHEV DSG",
+      "fuel": "super",
+      "priceEur": 54350,
+      "consumptionWltp": 6.3,
+      "co2GPerKm": 143,
+      "powerKw": 118,
+      "massEuKg": 1670,
+      "note": "Keine AT-Preisliste verfügbar („Preisliste in Bearbeitung“): Preis aus der Preisübersicht auf skoda.at. Mildhybrid, seit 10/2026 118 kW. WLTP, CO₂ und Masse aus ADAC (DE), nur Einzelwerte.",
+      "sources": [
+        {
+          "title": "Škoda Austria Kodiaq Preise & technische Daten (Website)",
+          "url": "https://www.skoda.at/kodiaq/kodiaq/overlay-kodiaq-preise-technische-daten",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "ADAC Autokatalog Kodiaq 1.5 TSI mHEV Selection DSG (ab 10/26)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/kodiaq/2generation/353529/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "skoda-elroq-60-selection",
+      "kind": "ev",
+      "brand": "Škoda",
+      "model": "Elroq",
+      "variant": "Selection 60",
+      "priceEur": 42660,
+      "consumptionWltp": 15.3,
+      "maxPowerKw": 140,
+      "ratedPowerKw": 70,
+      "massEuKg": 2056,
+      "note": "Keine AT-Preisliste verfügbar: Preis aus der Preisübersicht auf skoda.at. Dauerleistung 70 kW laut skoda.at (95 PS) und ADAC. WLTP und Masse aus ADAC (DE); skoda.at nennt für die Reihe 15,1–20,7 kWh. Günstigere Linie Essence 60: 37.820 €.",
+      "sources": [
+        {
+          "title": "Škoda Austria Elroq Preisliste (Website)",
+          "url": "https://www.skoda.at/elroq/elroq/overlay-elroq-preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "ADAC Autokatalog Elroq 60 Selection (ab 04/26)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/350848/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "skoda-karoq-10-tsi",
+      "kind": "ice",
+      "brand": "Škoda",
+      "model": "Karoq",
+      "variant": "Selection 1.0 TSI",
+      "fuel": "super",
+      "priceEur": 35790,
+      "consumptionWltp": [
+        5.9,
+        6.9
+      ],
+      "co2GPerKm": [
+        134,
+        157
+      ],
+      "powerKw": 85,
+      "massEuKg": 1339,
+      "note": "Einstiegsbenziner (115 PS, 6-Gang). Preis auf skoda.at am 30.11.2026 unverändert.",
+      "sources": [
+        {
+          "title": "Škoda Austria Preisliste Karoq (Preisstand 01/2026)",
+          "url": "https://www.skoda.at/dam/files/eafe586e5dc8eda72d7ac59a85dffd81e290b07c/a2166d43a22f0445cbf09b55f5bf493e/96a2b0af-58f7-415c-95bb-55dfb4e858f4/Karoq_Preisliste.pdf",
+          "date": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "id": "skoda-karoq-15-tsi",
+      "kind": "ice",
+      "brand": "Škoda",
+      "model": "Karoq",
+      "variant": "Selection 1.5 TSI ACT",
+      "fuel": "super",
+      "priceEur": 37750,
+      "consumptionWltp": [
+        6.0,
+        7.1
+      ],
+      "co2GPerKm": [
+        136,
+        163
+      ],
+      "powerKw": 110,
+      "massEuKg": 1402,
+      "note": "150 PS, 6-Gang. Preis auf skoda.at am 30.11.2026 unverändert.",
+      "sources": [
+        {
+          "title": "Škoda Austria Preisliste Karoq (Preisstand 01/2026)",
+          "url": "https://www.skoda.at/dam/files/eafe586e5dc8eda72d7ac59a85dffd81e290b07c/a2166d43a22f0445cbf09b55f5bf493e/96a2b0af-58f7-415c-95bb-55dfb4e858f4/Karoq_Preisliste.pdf",
+          "date": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "id": "cupra-born-plus",
+      "kind": "ev",
+      "brand": "Cupra",
+      "model": "Born",
+      "variant": "PLUS 58 kWh",
+      "priceEur": 39900,
+      "consumptionWltp": [
+        14.2,
+        18.6
+      ],
+      "maxPowerKw": 140,
+      "ratedPowerKw": 70,
+      "massEuKg": 1899,
+      "note": "Dauerleistung laut AT-Preisliste (70 kW) und ADAC. Masse aus ADAC (DE), die AT-Preisliste hat keine Technikdaten.",
+      "sources": [
+        {
+          "title": "CUPRA Austria Preisliste 11/2026",
+          "url": "https://www.cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "ADAC Autokatalog CUPRA Born (58 kWh) Plus (ab 06/26)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/born/1generation-facelift/350014/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "cupra-leon-15-tsi",
+      "kind": "ice",
+      "brand": "Cupra",
+      "model": "Leon",
+      "variant": "1.5 TSI",
+      "fuel": "super",
+      "priceEur": 36611,
+      "consumptionWltp": [
+        5.8,
+        6.6
+      ],
+      "co2GPerKm": [
+        131,
+        149
+      ],
+      "powerKw": 110,
+      "massEuKg": 1371,
+      "note": "150 PS, 6-Gang, ohne Mildhybrid. Verbrauch und CO₂ von der Preisseite auf cupraofficial.at, Masse aus ADAC (DE).",
+      "sources": [
+        {
+          "title": "CUPRA Austria Preisliste 11/2026",
+          "url": "https://www.cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "CUPRA Austria Leon Preisliste (Website)",
+          "url": "https://www.cupraofficial.at/angebote/cupra-preise-kataloge/leon-preisliste",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "ADAC Autokatalog CUPRA Leon 1.5 TSI (ab 02/25)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/leon/1generation-facelift/339439/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "cupra-raval-plus",
+      "kind": "ev",
+      "brand": "Cupra",
+      "model": "Raval",
+      "variant": "PLUS 37 kWh",
+      "priceEur": 30900,
+      "consumptionWltp": [
+        13.7,
+        19.9
+      ],
+      "maxPowerKw": 99,
+      "ratedPowerKw": 45,
+      "massEuKg": 1589,
+      "note": "Dauerleistung laut AT-Preisliste (45 kW) und ADAC. Masse aus ADAC (DE). Noch nicht in den ASTRA-Daten.",
+      "sources": [
+        {
+          "title": "CUPRA Austria Preisliste 11/2026",
+          "url": "https://www.cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "ADAC Autokatalog CUPRA Raval (37 kWh) Plus (ab 09/26)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/raval/1generation/350704/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "seat-ibiza-fr-10-tsi-115",
+      "kind": "ice",
+      "brand": "Seat",
+      "model": "Ibiza",
+      "variant": "FR 1.0 TSI 115 PS",
+      "fuel": "super",
+      "priceEur": 27190,
+      "consumptionWltp": 5.1,
+      "co2GPerKm": 115,
+      "powerKw": 85,
+      "massEuKg": 1168,
+      "note": "Gegenstück zum Raval (andere Marke, gleiche Größenklasse). WLTP, CO₂ und Masse aus ADAC (DE), nur Einzelwerte.",
+      "sources": [
+        {
+          "title": "SEAT Austria Preisliste 11/2026",
+          "url": "https://www.seat.at/dam/files/00cadc71464c96760ab23f3ca16498e54638f286/3b64a8c5a37faf4cd70c9eba3a8f4b17/0081ff69-19e0-435a-9feb-56d794ce3711/SEAT-Preisliste_11_2026.pdf",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "ADAC Autokatalog SEAT Ibiza 1.0 TSI FR (ab 11/25)",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/seat/ibiza/kj-facelift-2/346451/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "opel-frontera-electric-44",
+      "kind": "ev",
+      "brand": "Opel",
+      "model": "Frontera Electric",
+      "variant": "44 kWh Start",
+      "priceEur": 28890,
+      "consumptionWltp": [
+        17.3,
+        20.3
+      ],
+      "maxPowerKw": 83,
+      "ratedPowerKw": 53,
+      "massEuKg": 1589,
+      "note": "Preisliste nennt „Leergewicht inkl. Fahrer“ 1.514 kg, ASTRA 1OE553 fahrbereit 1.589 kg (= +75 kg) – ASTRA-Wert angesetzt. Opel-Bonus nicht abgezogen.",
+      "sources": [
+        {
+          "title": "Opel Austria Preisliste Frontera (Stand 1.10.2026)",
+          "url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_FRONTERA_Preisliste_MYD0-01_01102026.pdf",
+          "date": "2026-10-01"
+        },
+        {
+          "title": "ASTRA Typengenehmigung 1OE553 (Frontera Electric)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "opel-frontera-hybrid-110",
+      "kind": "ice",
+      "brand": "Opel",
+      "model": "Frontera",
+      "variant": "Hybrid 1.2 Turbo 110 PS e-DCT6 Start",
+      "fuel": "super",
+      "priceEur": 24690,
+      "consumptionWltp": [
+        4.9,
+        6.0
+      ],
+      "co2GPerKm": [
+        111,
+        135
+      ],
+      "powerKw": 74,
+      "massEuKg": 1394,
+      "note": "Mildhybrid (48 V), Systemleistung 81 kW. Gewicht: Preisliste 1.319 kg, ASTRA 1OE565 fahrbereit 1.394 kg (= +75 kg) – ASTRA-Wert angesetzt.",
+      "sources": [
+        {
+          "title": "Opel Austria Preisliste Frontera (Stand 1.10.2026)",
+          "url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_FRONTERA_Preisliste_MYD0-01_01102026.pdf",
+          "date": "2026-10-01"
+        },
+        {
+          "title": "ASTRA Typengenehmigung 1OE565 (Frontera 1.2 MHEV)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "renault-5-urban-range",
+      "kind": "ev",
+      "brand": "Renault",
+      "model": "5 E-Tech electric",
+      "variant": "120 PS urban range (40 kWh) Evolution",
+      "priceEur": 27590,
+      "consumptionWltp": 14.1,
+      "maxPowerKw": 90,
+      "ratedPowerKw": 78,
+      "massEuKg": [
+        1447,
+        1487
+      ],
+      "note": "Zzgl. 350 € netto Auslieferungspauschale (auch beim Clio). Wärmepumpe serienmäßig. Dauerleistung 78 kW laut Preisliste und ASTRA 1RH255.",
+      "sources": [
+        {
+          "title": "Renault Österreich Preisliste Renault 5 E-Tech Electric (Datenstand 04.11.2026)",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf.asset.pdf/1793784761205.pdf",
+          "date": "2026-11-04"
+        },
+        {
+          "title": "ASTRA Typengenehmigung 1RH255 (5 E-Tech 90 kW)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "renault-clio-tce-115",
+      "kind": "ice",
+      "brand": "Renault",
+      "model": "Clio",
+      "variant": "TCe 115 6MT Evolution",
+      "fuel": "super",
+      "priceEur": 19990,
+      "consumptionWltp": [
+        5.0,
+        5.1
+      ],
+      "co2GPerKm": [
+        114,
+        115
+      ],
+      "powerKw": 84,
+      "massEuKg": [
+        1230,
+        1277
+      ],
+      "note": "Neuer Clio (6. Generation). Zzgl. 350 € netto Auslieferungspauschale. Gewicht: Preisliste 1.155 kg „inkl. Fahrer“, ASTRA 1RH298 fahrbereit 1.230–1.277 kg (= +75 kg) – ASTRA-Werte angesetzt.",
+      "sources": [
+        {
+          "title": "Renault Österreich Preisliste Clio (Datenstand 02.11.2026)",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio/clio-preisliste.pdf.asset.pdf/1793710503654.pdf",
+          "date": "2026-11-02"
+        },
+        {
+          "title": "ASTRA Typengenehmigung 1RH298 (Clio 84 kW)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "kia-ev3-standard-range",
+      "kind": "ev",
+      "brand": "Kia",
+      "model": "EV3",
+      "variant": "58,3 kWh Air",
+      "priceEur": 37490,
+      "consumptionWltp": [
+        14.9,
+        15.8
+      ],
+      "maxPowerKw": 150,
+      "ratedPowerKw": 50,
+      "massEuKg": [
+        1800,
+        1920
+      ],
+      "note": "Wärmepumpe Aufpreis (+1.200 €). Gewicht: Preisliste 1.725–1.845 kg, ASTRA 1KA884 fahrbereit 1.800–1.920 kg (= +75 kg) – ASTRA-Werte. Befristeter Preisvorteil auf kia.com/at nicht berücksichtigt. Nenndauerleistung 50 kW laut Preisliste und ASTRA.",
+      "sources": [
+        {
+          "title": "Kia Austria Preisliste EV3 (März 2026, MY27)",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "date": "2026-03-01"
+        },
+        {
+          "title": "ASTRA Typengenehmigung 1KA884 (EV3 150 kW)",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "id": "kia-xceed-10-tgdi",
+      "kind": "ice",
+      "brand": "Kia",
+      "model": "XCeed",
+      "variant": "1.0 T-GDI 6MT Titan",
+      "fuel": "super",
+      "priceEur": 28990,
+      "consumptionWltp": [
+        6.0,
+        6.4
+      ],
+      "co2GPerKm": [
+        136,
+        144
+      ],
+      "powerKw": 84.6,
+      "massEuKg": [
+        1355,
+        1485
+      ],
+      "note": "Gewicht: Preisliste 1.280–1.410 kg; bei Kia liegen die Listenwerte 75 kg unter ASTRA (EV3, Stonic), daher +75 kg angesetzt (kein ASTRA-Eintrag für diese Variante).",
+      "sources": [
+        {
+          "title": "Kia Austria Preisliste XCeed (Oktober 2026, MY27)",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-XCeed-Pricelist-MY27.pdf",
+          "date": "2026-10-01"
+        }
+      ]
+    },
+    {
+      "id": "kia-stonic-10-tgdi",
+      "kind": "ice",
+      "brand": "Kia",
+      "model": "Stonic",
+      "variant": "1.0 T-GDI 100 PS 6MT Titan",
+      "fuel": "super",
+      "priceEur": 23740,
+      "consumptionWltp": [
+        5.6,
+        5.9
+      ],
+      "co2GPerKm": [
+        126,
+        133
+      ],
+      "powerKw": 73.6,
+      "massEuKg": [
+        1205,
+        1298
+      ],
+      "note": "Gewicht: Preisliste 1.130–1.223 kg, ASTRA 1KA866 1.205–1.298 kg (= +75 kg) – ASTRA-Werte.",
+      "sources": [
+        {
+          "title": "Kia Austria Preisliste Stonic (Jänner 2026)",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-Stonic.pdf",
+          "date": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-inster-42",
+      "kind": "ev",
+      "brand": "Hyundai",
+      "model": "Inster",
+      "variant": "42 kWh Smart Line (4-Sitzer)",
+      "priceEur": 26990,
+      "consumptionWltp": 14.3,
+      "maxPowerKw": 71.1,
+      "ratedPowerKw": 23.7,
+      "massEuKg": [
+        1378,
+        1450
+      ],
+      "note": "Wärmepumpe Aufpreis (+990 €). Gewicht: Datenblatt „Eigengewicht“ 1.303–1.375 kg, ASTRA 1HC632 fahrbereit 1.380–1.450 kg (≈ +75 kg) – +75 kg angesetzt. Nenndauerleistung 23,7 kW laut Datenblatt und ASTRA.",
+      "sources": [
+        {
+          "title": "Hyundai Preisliste Inster (Juli 2026)",
+          "url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "date": "2026-07-01"
+        },
+        {
+          "title": "Hyundai Inster technische Daten",
+          "url": "https://hyundai.azureedge.net/media/fteprwr5/inster-technische-daten-202505.pdf",
+          "date": "2025-05-01"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-i20-10-tgdi",
+      "kind": "ice",
+      "brand": "Hyundai",
+      "model": "i20",
+      "variant": "1.0 T-GDI 90 PS 6MT Smart Line",
+      "fuel": "super",
+      "priceEur": 21490,
+      "consumptionWltp": [
+        5.6,
+        6.2
+      ],
+      "co2GPerKm": [
+        127,
+        139
+      ],
+      "powerKw": 66.2,
+      "massEuKg": [
+        1145,
+        1260
+      ],
+      "note": "i10 in Österreich nicht mehr angeboten; i20 ist größer als der Inster. Gewicht: Datenblatt 1.070–1.185 kg, ASTRA 1HC665 1.145–1.260 kg (= +75 kg) – ASTRA-Werte.",
+      "sources": [
+        {
+          "title": "Hyundai Preisliste i20 MY27 (Juli 2026)",
+          "url": "https://hyundai.azureedge.net/media/1zlj5pm2/hyundai-i20-my27-preisblatt-202607.pdf",
+          "date": "2026-07-01"
+        },
+        {
+          "title": "Hyundai i20 technische Daten MY26",
+          "url": "https://hyundai.azureedge.net/media/zvoha3ln/hyundai-i20-my26-technische-daten-202601.pdf",
+          "date": "2026-01-01"
+        }
+      ]
     }
   ],
   "comparisons": [
@@ -1175,6 +2111,90 @@
       "ice": "jeep-compass-e-hybrid",
       "ev": "jeep-compass-elektro-74",
       "note": "Gleiche Karosserie, aber E-Auto mit deutlich mehr Leistung und großer Batterie – kein Basis-gegen-Basis-Vergleich. Preisliste 10/2025."
+    },
+    {
+      "id": "skoda-enyaq-kodiaq",
+      "label": "Škoda Enyaq 60 vs. Kodiaq 1.5 TSI",
+      "ice": "skoda-kodiaq-15-tsi-mhev",
+      "ev": "skoda-enyaq-60",
+      "note": "Ähnliche Größe (SUV), aber unterschiedliche Karosserie; Enyaq Basis, Kodiaq Selection. Kodiaq-Preis von skoda.at 11/2026, Enyaq aus Preisliste 07/2026."
+    },
+    {
+      "id": "skoda-elroq-karoq",
+      "label": "Škoda Elroq 60 vs. Karoq 1.0 TSI",
+      "ice": "skoda-karoq-10-tsi",
+      "ev": "skoda-elroq-60-selection",
+      "note": "Kompakt-SUV, gleiche Ausstattungslinie (Selection)."
+    },
+    {
+      "id": "cupra-born-leon",
+      "label": "Cupra Born vs. Leon 1.5 TSI",
+      "ice": "cupra-leon-15-tsi",
+      "ev": "cupra-born-plus",
+      "note": "Kompaktklasse, jeweils Einstieg."
+    },
+    {
+      "id": "cupra-raval-ibiza",
+      "label": "Cupra Raval vs. Seat Ibiza 1.0 TSI",
+      "ice": "seat-ibiza-fr-10-tsi-115",
+      "ev": "cupra-raval-plus",
+      "note": "Kleinwagen derselben Plattform-Familie, andere Marke."
+    },
+    {
+      "id": "vw-id7-passat",
+      "label": "VW ID.7 Tourer vs. Passat Variant TDI",
+      "ice": "vw-passat-variant-business-tdi-90",
+      "ev": "vw-id7-tourer-pure-business",
+      "note": "Kombi, gleiche Ausstattung (Business). Passat ohne Stecker nur als Diesel."
+    },
+    {
+      "id": "vw-id-tiguan",
+      "label": "VW ID. Tiguan vs. Tiguan eTSI",
+      "ice": "vw-tiguan-life-etsi-96",
+      "ev": "vw-id-tiguan-life-140",
+      "note": "Gleiche Ausstattungslinie (Life)."
+    },
+    {
+      "id": "vw-id3-golf",
+      "label": "VW ID.3 Neo vs. Golf eTSI DSG",
+      "ice": "vw-golf-life-etsi-85-dsg",
+      "ev": "vw-id3-neo-life-125",
+      "note": "Kompaktklasse, gleiche Linie (Life), beide Automatik."
+    },
+    {
+      "id": "audi-q4-q3",
+      "label": "Audi Q4 e-tron vs. Q3 TFSI",
+      "ice": "audi-q3-tfsi-118",
+      "ev": "audi-q4-e-tron",
+      "note": "SUV, Q4 eine Klasse größer; jeweils Einstieg."
+    },
+    {
+      "id": "opel-frontera",
+      "label": "Opel Frontera: Electric 44 kWh vs. Hybrid 110",
+      "ice": "opel-frontera-hybrid-110",
+      "ev": "opel-frontera-electric-44",
+      "note": "Gleiche Karosserie und Ausstattung (Start)."
+    },
+    {
+      "id": "renault-5-clio",
+      "label": "Renault 5 E-Tech vs. Clio TCe 115",
+      "ice": "renault-clio-tce-115",
+      "ev": "renault-5-urban-range",
+      "note": "Beide Kleinwagen, aber unterschiedliche Karosserie; gleiche Ausstattungslinie (Evolution)."
+    },
+    {
+      "id": "kia-ev3-xceed",
+      "label": "Kia EV3 58,3 kWh vs. XCeed 1.0 T-GDI",
+      "ice": "kia-xceed-10-tgdi",
+      "ev": "kia-ev3-standard-range",
+      "note": "Unterschiedliche Karosserie, ähnliche Größe (Crossover); jeweils Basisausstattung."
+    },
+    {
+      "id": "hyundai-inster-i20",
+      "label": "Hyundai Inster 42 kWh vs. i20 1.0 T-GDI",
+      "ice": "hyundai-i20-10-tgdi",
+      "ev": "hyundai-inster-42",
+      "note": "Unterschiedliche Karosserie, i20 größer; gleiche Ausstattungslinie (Smart Line)."
     }
   ]
 }

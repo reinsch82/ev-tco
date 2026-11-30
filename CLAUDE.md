@@ -92,11 +92,21 @@ npm run vehicle:astra -- BMW "^iX1"            # ASTRA: kW max, 30-min-Leistung,
 - **bmw.at klappt mit echtem Chrome im Headless-Modus** (`vehicle:fetch`): Zuerst eine Seite der Domain laden, dann
   `context.request.get(pdfUrl)`. Die aktuellen PDF-Links mit Asset-Suffix stehen auf https://www.bmw.at/de/topics/details/pricelist-brochure-download.html
   (`a[href*="pricelists"]`). Die URLs ändern sich mit jeder Preisliste.
-- **Stellantis-Marken:** Preislisten-PDFs über die Wayback Machine (`web.archive.org/web/<timestamp>/<original-url>`).
-  Sie sind oft Monate alt. Im Zweifel den Nutzer bitten, die aktuelle PDF-URL aus dem Browser zu kopieren.
+- **Opel:** mit `vehicle:fetch` (Chrome) direkt von opel.at; alle aktuellen Preislisten unter https://www.opel.at/info/kataloge.html.
+  Andere Stellantis-Marken (Citroën, Fiat, Jeep, Peugeot) bisher nur über die Wayback Machine, oft Monate alt.
+- **VW:** keine PDF mit Preisstand, die Online-Preisliste `volkswagen.at/<modell>/<modell>/preisliste` ist die offizielle (Datum = Abruf);
+  Technik inkl. 30-min-Leistung unter `/technische-daten/...`, Gewicht inkl. Fahrer in der „Verkaufsunterlage“ (PDF).
+- **Audi:** PDF unter `gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/<uuid>.pdf`, verlinkt von `audi.at/<modell>/.../preisliste`.
+- **Škoda:** PDFs unter skoda.at (`/dam/files/...Preisliste.pdf`); bei „Preisliste in Bearbeitung“ die Preisübersicht der Website nehmen.
+- **Cupra/Seat:** Gesamt-Preisliste `CUPRA-Preisliste_MM_JJJJ.pdf` bzw. `SEAT-Preisliste_...` ohne Technik-Teil (Masse aus ADAC), 30-min-Leistung steht in der Spalte Motor.
+- **Kia:** `kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/`; **Renault:** https://www.renault.at/downloadcenter.html;
+  **BYD:** Preislisten auf bydauto.at (Listenpreis vor Boni, zzgl. „Ö-Paket“ 690 €); **Leapmotor:** leapmotor.net/de-at.
+- **Tesla:** keine Preisliste, tesla.com/de_at blockt auch Chrome (Akamai) – nicht umgehen, den Nutzer bitten, Preise im Browser nachzusehen.
+- **Gewicht prüfen:** Mehrere Preislisten (Opel, Kia, Hyundai i20/Inster, Renault Clio) nennen das Gewicht *ohne* Fahrer, teils trotz
+  „inkl. Fahrer“. Immer gegen ASTRA „Masse fahrbereit“ (`vehicle:astra`) prüfen; liegt die Liste genau 75 kg darunter, ASTRA nehmen.
 - **Direkt abrufbar:** Hyundai (`hyundai.azureedge.net/media/...pdf`), Ford (`ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/...pdf`),
   Volvo (`pricelists.volvocars.com/austria/<modell>/`).
-- Nicht gefunden: aktuelle AT-Preise für Peugeot 208, Opel Corsa, Fiat 500, Mercedes (403), Kia Niro (keine Liste).
+- Nicht gefunden: aktuelle AT-Preise für Peugeot 208, Fiat 500, Mercedes (403), Kia Niro (keine Liste), Tesla (siehe oben).
 
 **PDFs auswerten**
 - `vehicle:text` (pdf.js, Zeilen nach y-Koordinate gruppiert, Logik getestet in `pdfRows.ts`).
