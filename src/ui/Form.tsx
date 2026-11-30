@@ -1,0 +1,226 @@
+import type { FuelPriceData } from '../data/fuelPrices';
+import { evMotorTax, iceMotorTax } from '../model/motorTax';
+import type { ChargingSourceId, EvVehicle, IceVehicle, Scenario, VehicleBase } from '../model/types';
+import { NumField, Section, TextField } from './fields';
+import { fmtDate, fmtEur, fmtEur2, fmtNum } from './format';
+
+type Update = (fn: (draft: Scenario) => void) => void;
+
+const CHARGING_LABELS: Record<ChargingSourceId, { label: string; hint: string }> = {
+  home: { label: 'Zu Hause (Netzstrom)', hint: 'Arbeitspreis inkl. Netz, Abgaben, USt' },
+  homePv: { label: 'Zu Hause (eigene PV)', hint: 'entgangene Einspeisevergütung' },
+  work: { label: 'Beim Arbeitgeber', hint: 'oft 0 € – Sachbezug beachten' },
+  publicAc: { label: 'Öffentlich AC', hint: 'mit Ladekarte meist deutlich unter Ad-hoc-Preis' },
+  publicDc: { label: 'Öffentlich DC (Schnellladen)', hint: '' },
+};
+
+export function Form({ s, update, fuel }: { s: Scenario; update: Update; fuel: FuelPriceData | null }) {
+  const shareSum = s.charging.reduce((a, c) => a + c.sharePct, 0);
+  const fuelStats = fuel?.fuels[s.ice.fuel];
+
+  return (
+    <div class="form">
+      <Section title="Nutzung">
+        <div class="grid">
+          <NumField label="Fahrleistung" unit="km/Jahr" step={1000} value={s.kmPerYear} onChange={(v) => update((d) => void (d.kmPerYear = v))} />
+          <NumField label="Haltedauer" unit="Jahre" min={1} value={s.years} onChange={(v) => update((d) => void (d.years = Math.max(1, Math.round(v))))} />
+          <NumField
+            label="Erstzulassung"
+            unit="Jahr"
+            min={2020}
+            value={s.firstRegistrationYear}
+            onChange={(v) => update((d) => void (d.firstRegistrationYear = Math.round(v)))}
+            hint="bestimmt die Steuerabzüge beim Verbrenner"
+          />
+        </div>
+      </Section>
+
+      <div class="vehicles">
+        <VehicleForm kind="ice" s={s} update={update} />
+        <VehicleForm kind="ev" s={s} update={update} />
+      </div>
+
+      <Section title="Energiepreise">
+        <div class="grid">
+          <NumField
+            label={s.ice.fuel === 'diesel' ? 'Dieselpreis' : 'Benzinpreis (Super)'}
+            unit="€/l"
+            step={0.01}
+            value={s.fuelPricePerLiter}
+            onChange={(v) => update((d) => void (d.fuelPricePerLiter = v))}
+            hint={
+              fuelStats && (
+                <>
+                  Median {fmtEur2(fuelStats.median)} ({fmtDate(fuel!.updatedAt)}){' '}
+                  <button
+                    type="button"
+                    class="link"
+                    onClick={() => update((d) => void (d.fuelPricePerLiter = Math.round(fuelStats.median * 1000) / 1000))}
+                  >
+                    übernehmen
+                  </button>
+                </>
+              )
+            }
+          />
+          <NumField label="Preisänderung Treibstoff" unit="%/Jahr" min={-50} step={0.5} value={s.fuelPriceGrowthPct} onChange={(v) => update((d) => void (d.fuelPriceGrowthPct = v))} />
+          <NumField label="Preisänderung Strom" unit="%/Jahr" min={-50} step={0.5} value={s.electricityPriceGrowthPct} onChange={(v) => update((d) => void (d.electricityPriceGrowthPct = v))} />
+        </div>
+        {fuel && <p class="small muted">{fuel.note}</p>}
+      </Section>
+
+      <Section title="Laden: Wo und zu welchem Preis?">
+        <table class="charging">
+          <thead>
+            <tr>
+              <th>Ladeart</th>
+              <th>Anteil %</th>
+              <th>€/kWh</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.charging.map((c, i) => (
+              <tr key={c.id}>
+                <td>
+                  {CHARGING_LABELS[c.id].label}
+                  {CHARGING_LABELS[c.id].hint && <div class="hint">{CHARGING_LABELS[c.id].hint}</div>}
+                </td>
+                <td>
+                  <NumField label="" value={c.sharePct} onChange={(v) => update((d) => void (d.charging[i]!.sharePct = v))} />
+                </td>
+                <td>
+                  <NumField label="" step={0.01} value={c.pricePerKwh} onChange={(v) => update((d) => void (d.charging[i]!.pricePerKwh = v))} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr class={Math.abs(shareSum - 100) > 0.5 ? 'warn' : ''}>
+              <td>Summe</td>
+              <td>{fmtNum(shareSum, 0)} %</td>
+              <td />
+            </tr>
+          </tfoot>
+        </table>
+        <div class="grid">
+          <NumField label="Wallbox inkl. Installation" unit="€ einmalig" step={100} value={s.wallboxCost} onChange={(v) => update((d) => void (d.wallboxCost = v))} />
+          <NumField label="THG-Prämie" unit="€/Jahr" value={s.thgBonusPerYear} onChange={(v) => update((d) => void (d.thgBonusPerYear = v))} />
+        </div>
+      </Section>
+
+      <Section title="Finanzielles" open={false}>
+        <div class="grid">
+          <NumField
+            label="Kalkulationszins"
+            unit="%"
+            step={0.5}
+            value={s.discountRatePct}
+            onChange={(v) => update((d) => void (d.discountRatePct = v))}
+            hint="Zinsen, die man mit dem Geld sonst bekäme. 0 = einfache Summe"
+          />
+        </div>
+      </Section>
+    </div>
+  );
+}
+
+function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; update: Update }) {
+  const v: IceVehicle | EvVehicle = s[kind];
+  const set = (fn: (d: VehicleBase) => void) => update((d) => fn(d[kind]));
+  const computedTax =
+    v.kind === 'ice' ? iceMotorTax(v.powerKw, v.co2GPerKm, s.firstRegistrationYear) : evMotorTax(v.powerKw, v.curbWeightKg);
+  const computed = v.motorTax.mode === 'computed';
+
+  return (
+    <Section title={kind === 'ice' ? 'Verbrenner' : 'E-Auto'}>
+      <div class={`vehicle vehicle-${kind}`}>
+        <TextField label="Modell" value={v.name} onChange={(t) => set((d) => void (d.name = t))} />
+        {v.kind === 'ice' && (
+          <label class="field">
+            <span class="field-label">Kraftstoff</span>
+            <select value={v.fuel} onChange={(e) => update((d) => void (d.ice.fuel = (e.target as HTMLSelectElement).value as 'diesel' | 'super'))}>
+              <option value="super">Benzin (Super)</option>
+              <option value="diesel">Diesel</option>
+            </select>
+          </label>
+        )}
+        <NumField label="Kaufpreis inkl. NoVA" unit="€" step={100} value={v.purchasePrice} onChange={(x) => set((d) => void (d.purchasePrice = x))} hint="Listenpreis abzüglich Rabatt" />
+        <NumField
+          label="Restwert am Ende"
+          unit="% vom Kaufpreis"
+          value={v.residualValuePct}
+          onChange={(x) => set((d) => void (d.residualValuePct = Math.min(x, 100)))}
+          hint="Größter Unsicherheitsfaktor. 0 = Auto ist am Ende nichts wert"
+        />
+        <NumField
+          label="Verbrauch WLTP"
+          unit={kind === 'ice' ? 'l/100 km' : 'kWh/100 km'}
+          step={0.1}
+          value={v.consumptionWltp}
+          onChange={(x) => set((d) => void (d.consumptionWltp = x))}
+        />
+        <NumField
+          label="Mehrverbrauch real"
+          unit="%"
+          value={v.realWorldSurchargePct}
+          onChange={(x) => set((d) => void (d.realWorldSurchargePct = x))}
+          hint={kind === 'ev' ? 'Winter, Autobahn, Vorklimatisieren' : 'Kurzstrecke, Autobahn, Fahrstil'}
+        />
+        {v.kind === 'ev' && (
+          <NumField
+            label="Zusätzliche Ladeverluste"
+            unit="%"
+            value={v.extraChargingLossPct}
+            onChange={(x) => update((d) => void (d.ev.extraChargingLossPct = x))}
+            hint="WLTP enthält AC-Ladeverluste bereits. Nur bei Bordcomputer-Werten setzen."
+          />
+        )}
+        <NumField label="Wartung/Service" unit="€/Jahr" step={50} value={v.maintenancePerYear} onChange={(x) => set((d) => void (d.maintenancePerYear = x))} />
+        <NumField label="Reifen" unit="€/Jahr" step={50} value={v.tyresPerYear} onChange={(x) => set((d) => void (d.tyresPerYear = x))} />
+        <NumField label="Versicherungsprämie" unit="€/Jahr" step={50} value={v.insurancePerYear} onChange={(x) => set((d) => void (d.insurancePerYear = x))} hint="ohne motorbezogene Versicherungssteuer" />
+
+        <fieldset class="tax">
+          <legend>Motorbezogene Versicherungssteuer</legend>
+          <label class="radio">
+            <input type="radio" checked={computed} onChange={() => set((d) => void (d.motorTax = { mode: 'computed' }))} /> berechnen
+          </label>
+          <label class="radio">
+            <input
+              type="radio"
+              checked={!computed}
+              onChange={() => set((d) => void (d.motorTax = { mode: 'manual', perYear: computedTax.perYear }))}
+            />{' '}
+            manuell
+          </label>
+          {computed ? (
+            <>
+              <NumField
+                label={kind === 'ice' ? 'Leistung Verbrennungsmotor' : 'Nenndauerleistung'}
+                unit="kW"
+                value={v.powerKw}
+                onChange={(x) => set((d) => void (d.powerKw = x))}
+                hint={kind === 'ev' ? 'Zulassungsschein, nicht die Spitzenleistung' : undefined}
+              />
+              {v.kind === 'ice' ? (
+                <NumField label="CO₂ (WLTP)" unit="g/km" value={v.co2GPerKm} onChange={(x) => update((d) => void (d.ice.co2GPerKm = x))} />
+              ) : (
+                <NumField label="Eigengewicht" unit="kg" step={10} value={v.curbWeightKg} onChange={(x) => update((d) => void (d.ev.curbWeightKg = x))} />
+              )}
+              <p class="small">
+                = {fmtEur2(computedTax.perMonth)}/Monat, {fmtEur(computedTax.perYear)}/Jahr
+              </p>
+            </>
+          ) : (
+            <NumField
+              label="Betrag"
+              unit="€/Jahr"
+              value={v.motorTax.mode === 'manual' ? v.motorTax.perYear : 0}
+              onChange={(x) => set((d) => void (d.motorTax = { mode: 'manual', perYear: x }))}
+              hint="0, wenn bereits in der Prämie enthalten"
+            />
+          )}
+        </fieldset>
+      </div>
+    </Section>
+  );
+}

@@ -1,0 +1,28 @@
+{
+  "name": "ev-tco",
+  "version": "0.1.0",
+  "description": "Was kostet ein E-Auto wirklich? Transparenter Gesamtkostenvergleich E-Auto vs. Verbrenner (Österreich)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p .",
+    "data:fuel": "tsx scripts/update-fuel-prices.ts"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "preact": "^11.2.0"
+  },
+  "private": true,
+  "type": "module"
+}
