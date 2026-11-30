@@ -1,8 +1,11 @@
+import { Fragment } from 'preact';
 import type { FuelPriceData } from '../data/fuelPrices';
 import { evMotorTax, iceMotorTax } from '../model/motorTax';
+import { CATALOG } from '../model/presets';
+import { applyVehicle, vehicleName } from '../model/vehicles';
 import type { ChargingSourceId, EvVehicle, IceVehicle, Scenario, VehicleBase } from '../model/types';
 import { NumField, Section, TextField } from './fields';
-import { fmtDate, fmtEur, fmtEur2, fmtNum } from './format';
+import { fmtDate, fmtDay, fmtEur, fmtEur2, fmtNum } from './format';
 
 type Update = (fn: (draft: Scenario) => void) => void;
 
@@ -134,6 +137,7 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
   return (
     <Section title={kind === 'ice' ? 'Verbrenner' : 'E-Auto'}>
       <div class={`vehicle vehicle-${kind}`}>
+        <CatalogPicker kind={kind} name={v.name} update={update} />
         <TextField label="Modell" value={v.name} onChange={(t) => set((d) => void (d.name = t))} />
         {v.kind === 'ice' && (
           <label class="field">
@@ -222,5 +226,49 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
         </fieldset>
       </div>
     </Section>
+  );
+}
+
+/** Modell aus dem Katalog übernehmen – Herstellerdaten ersetzen, Nutzungsannahmen bleiben. */
+function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: string; update: Update }) {
+  const options = CATALOG.vehicles.filter((x) => x.kind === kind).sort((a, b) => vehicleName(a).localeCompare(vehicleName(b), 'de'));
+  const current = options.find((x) => vehicleName(x) === name);
+  return (
+    <label class="field">
+      <span class="field-label">Modell aus Liste</span>
+      <select
+        value={current?.id ?? ''}
+        onChange={(e) => {
+          const x = options.find((o) => o.id === (e.target as HTMLSelectElement).value);
+          if (x) update((d) => Object.assign(d, applyVehicle(d, x)));
+        }}
+      >
+        <option value="">eigene Eingabe …</option>
+        {options.map((x) => (
+          <option key={x.id} value={x.id}>
+            {vehicleName(x)} ({fmtEur(x.priceEur)})
+          </option>
+        ))}
+      </select>
+      <span class="hint">
+        {current ? (
+          <>
+            Herstellerangaben, Mittelwert bei Spannen
+            {current.sources.map((src) => (
+              <Fragment key={src.url}>
+                {' · '}
+                <a href={src.url} target="_blank" rel="noopener">
+                  {src.title}
+                </a>{' '}
+                (Stand {fmtDay(src.date)})
+              </Fragment>
+            ))}
+            {current.note && <> · {current.note}</>}
+          </>
+        ) : (
+          'Übernimmt Preis, WLTP-Verbrauch und Steuerdaten'
+        )}
+      </span>
+    </label>
   );
 }

@@ -8,3 +8,4 @@ export const fmtNum = (x: number, digits = 1) => num(digits).format(x);
 export const fmtSigned = (x: number) => (x > 0 ? '+' : '') + fmtEur(x);
 export const fmtDate = (t: number | string) =>
   new Date(t).toLocaleString('de-AT', { dateStyle: 'short', timeStyle: 'short' });
+export const fmtDay = (t: string) => new Date(t).toLocaleDateString('de-AT', { dateStyle: 'medium' });

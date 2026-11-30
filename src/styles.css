@@ -73,7 +73,8 @@ select { background: var(--surface-1); border: 1px solid var(--border); border-r
 .section { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.75rem; }
 .section > summary { cursor: pointer; padding: 0.7rem 1rem; font-weight: 600; }
 .section-body { padding: 0 1rem 1rem; }
-.vehicles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.vehicles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+.vehicle select { width: 100%; min-width: 0; }
 .vehicles .section { margin-bottom: 0.75rem; }
 @media (max-width: 520px) { .vehicles { grid-template-columns: 1fr; } }
 .vehicles .section > summary::after { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 0.5rem; }

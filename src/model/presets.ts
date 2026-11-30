@@ -1,7 +1,14 @@
+import catalogJson from '../data/vehicles.json';
+import { evMotorTax, iceMotorTax } from './motorTax';
 import type { ChargingSource, Scenario } from './types';
+import { applyVehicle, type Catalog } from './vehicles';
+
+/** Spannen sind im JSON als number[] typisiert; die Form prüft validateCatalog() im Test. */
+export const CATALOG = catalogJson as unknown as Catalog;
 
 export interface Preset {
   id: string;
+  group: 'study' | 'models';
   label: string;
   description: string;
   source?: { title: string; url: string };
@@ -78,9 +85,36 @@ const austriaTech: Scenario = {
   },
 };
 
+/**
+ * Basis für Modellvergleiche: Nutzung, Energiepreise und Lademix wie AustriaTech-Basis,
+ * damit sich die Vergleiche nur im Fahrzeug unterscheiden. Die mot. VersSt wird berechnet;
+ * die Studien-Prämien (inkl. Steuer) werden dafür um die Steuer der Studien-Fahrzeuge
+ * bereinigt (≈ 350 € Verbrenner, 380 € E-Auto). Nicht modellabhängig – bei teureren
+ * Autos ist die Prämie höher.
+ */
+const comparisonBase: Scenario = (() => {
+  const s = structuredClone(austriaTech);
+  const iceTax = iceMotorTax(s.ice.powerKw, s.ice.co2GPerKm, s.firstRegistrationYear).perYear;
+  const evTax = evMotorTax(s.ev.powerKw, s.ev.curbWeightKg).perYear;
+  s.ice.insurancePerYear = Math.round((s.ice.insurancePerYear - iceTax) / 10) * 10;
+  s.ev.insurancePerYear = Math.round((s.ev.insurancePerYear - evTax) / 10) * 10;
+  return s;
+})();
+
+const byId = new Map(CATALOG.vehicles.map((v) => [v.id, v]));
+
+const comparisonPresets: Preset[] = CATALOG.comparisons.map((c) => ({
+  id: `cmp-${c.id}`,
+  group: 'models',
+  label: c.label,
+  description: c.note ?? '',
+  scenario: applyVehicle(applyVehicle(comparisonBase, byId.get(c.ice)!), byId.get(c.ev)!),
+}));
+
 export const PRESETS: Preset[] = [
   {
     id: 'austriatech',
+    group: 'study',
     label: 'AustriaTech-Studie (Basis)',
     description:
       '90 % zu Hause (0,30 €/kWh), 10 % öffentlich (0,60 €/kWh), WLTP-Verbrauch, kein Restwert. Ergebnis laut Artikel: rund 10.000 € Vorteil E-Auto.',
@@ -89,12 +123,14 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'austriatech-public',
+    group: 'study',
     label: 'AustriaTech-Studie (nur öffentlich)',
     description:
       '100 % öffentlich zu 0,60 €/kWh. Laut Artikel rund 4.750 € Vorteil – nachrechenbar nur ohne THG-Prämie; mit Prämie sind es rund 5.760 €.',
     source: ARTICLE,
     scenario: { ...structuredClone(austriaTech), charging: charging({ publicAc: [100, 0.6] }) },
   },
+  ...comparisonPresets,
 ];
 
 export const DEFAULT_SCENARIO: Scenario = structuredClone(austriaTech);

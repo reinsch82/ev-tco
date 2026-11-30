@@ -96,10 +96,19 @@ export function App() {
               }}
             >
               <option value="">Vorlage laden …</option>
-              {PRESETS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.label}
-                </option>
+              {(
+                [
+                  ['study', 'Studien'],
+                  ['models', 'Modellvergleiche (Listenpreise)'],
+                ] as const
+              ).map(([group, title]) => (
+                <optgroup key={group} label={title}>
+                  {PRESETS.filter((p) => p.group === group).map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </label>
@@ -132,7 +141,8 @@ export function App() {
 
       <footer class="muted small">
         <p>
-          Vorlagen: {PRESETS.map((p) => p.description).join(' ')} Motorbezogene Versicherungssteuer nach{' '}
+          Vorlagen: {PRESETS.filter((p) => p.group === 'study').map((p) => p.description).join(' ')} Modellvergleiche: Listenpreise und
+          WLTP-Werte laut Hersteller, übrige Annahmen wie AustriaTech-Basis. Motorbezogene Versicherungssteuer nach{' '}
           <a href="https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html">BMF</a>, Pkw ab
           Erstzulassung 10/2020. Alle Angaben ohne Gewähr. Deine Eingaben bleiben in diesem Browser.
         </p>

@@ -29,7 +29,8 @@ Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“),
 | `tco.ts` | Jahr 0: Kauf (+ Wallbox); Jahr 1..n: laufende Kosten mit Preissteigerung; Jahr n: Restwert als Erlös |
 | `motorTax.ts` | mot. Versicherungssteuer nach VersStG / [BMF](https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html) |
 | `sensitivity.ts` | Tornado (±20 %) und Schwellenwertsuche per Bisektion |
-| `presets.ts` | Vorlagen mit Quellenangabe |
+| `presets.ts` | Vorlagen mit Quellenangabe, Modellvergleiche aus dem Katalog |
+| `vehicles.ts` | Fahrzeugkatalog: Validierung, Übernahme ins Szenario |
 
 Verbrauch: Der WLTP-Wert von E-Autos wird ab Steckdose gemessen und enthält AC-Ladeverluste bereits. Zusätzliche Ladeverluste sind deshalb nur bei Bordcomputer-Werten anzusetzen.
 
@@ -46,12 +47,35 @@ Verbrauch: Der WLTP-Wert von E-Autos wird ab Steckdose gemessen und enthält AC-
 
 Im Szenario „100 % öffentlich“ kommt man auf die im Artikel genannten 4.750 € nur ohne THG-Prämie. Mit Prämie sind es 5.762 €.
 
+## Fahrzeugdaten ergänzen
+
+Modelle und Vergleichspaare stehen in [`src/data/vehicles.json`](src/data/vehicles.json). Jedes Modell lässt sich in der UI einzeln für die Verbrenner- oder E-Auto-Seite wählen. Die Einträge unter `comparisons` erscheinen zusätzlich als fertige Vorlagen.
+
+Ein neues Modell per Pull Request:
+
+| Feld | Inhalt |
+|---|---|
+| `id` | eindeutig, kebab-case, z. B. `bmw-ix1-edrive20` |
+| `kind` | `"ev"` oder `"ice"` (auch Mild-/Vollhybride ohne Stecker) |
+| `brand`, `model`, `variant` | ergibt den Anzeigenamen |
+| `priceEur` | Listenpreis Österreich inkl. NoVA und USt, **keine Aktionspreise** |
+| `consumptionWltp` | WLTP kombiniert, l/100 km bzw. kWh/100 km |
+| `massEuKg` | Masse in fahrbereitem Zustand (EU, inkl. 75 kg Fahrer). Für das Eigengewicht werden 75 kg abgezogen |
+| `fuel`, `powerKw`, `co2GPerKm` | nur Verbrenner: `"super"`/`"diesel"`, Leistung des **Verbrennungsmotors**, CO₂ WLTP |
+| `maxPowerKw`, `ratedPowerKw` | nur E-Auto: Spitzenleistung und **30-Minuten-Leistung** (Basis der mot. VersSt) |
+| `sources` | mindestens eine Quelle mit `title`, `url`, `date` (Stand der Preisliste bzw. Abrufdatum) |
+| `note` | optional: Abweichungen, Unklarheiten |
+
+Gibt der Hersteller eine Spanne an, trägt man sie als `[min, max]` ein. Gerechnet wird mit dem Mittelwert.
+`npm test` prüft den Katalog: eindeutige IDs, gültige Referenzen, plausible Wertebereiche und Quellen.
+
 ## Datenquellen
 
 | Daten | Quelle | Aktualisierung |
 |---|---|---|
 | Spritpreise | [E-Control Spritpreisrechner API](https://api.e-control.at/sprit/1.0/doc/index.html?url=https://api.e-control.at/sprit/1.0/api-docs%3Fgroup%3Dpublic-api) | täglich 13:17 UTC (`update-data.yml`) |
 | mot. Versicherungssteuer | BMF, im Code hinterlegt | manuell |
+| Fahrzeuge (Preis, WLTP, Leistung, Gewicht) | Preislisten und technische Daten der Hersteller (Österreich), je Modell in `vehicles.json` | manuell per PR |
 
 Achtung: Die Spritpreis-API liefert je Region nur die günstigsten Tankstellen mit Preis. Der ausgewiesene Median liegt daher eher unter dem Durchschnitt.
 

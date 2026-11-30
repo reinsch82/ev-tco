@@ -1,0 +1,740 @@
+{
+  "vehicles": [
+    {
+      "id": "bmw-ix1-edrive20",
+      "kind": "ev",
+      "brand": "BMW",
+      "model": "iX1",
+      "variant": "eDrive20",
+      "priceEur": 46248,
+      "consumptionWltp": 15.4,
+      "maxPowerKw": 150,
+      "ratedPowerKw": 68,
+      "massEuKg": 1940,
+      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen. Verbrauch laut dieser Liste; seit Modellpflege 03/2026 laut ADAC 14,3 kWh.",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 01/2025)",
+          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-die-neue-bmw-x1-reihe",
+          "date": "2025-01-01"
+        },
+        {
+          "title": "ADAC Autokatalog iX1 eDrive20",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix1/u11/348796/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "bmw-x1-sdrive18i",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "X1",
+      "variant": "sDrive18i",
+      "fuel": "super",
+      "priceEur": 46190,
+      "consumptionWltp": 6.4,
+      "co2GPerKm": 144,
+      "powerKw": 100,
+      "massEuKg": 1575,
+      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen.",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 01/2025)",
+          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-die-neue-bmw-x1-reihe",
+          "date": "2025-01-01"
+        },
+        {
+          "title": "ADAC Autokatalog X1 sDrive18i",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/340924/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "bmw-x1-sdrive18d",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "X1",
+      "variant": "sDrive18d",
+      "fuel": "diesel",
+      "priceEur": 49646.8,
+      "consumptionWltp": 5.0,
+      "co2GPerKm": 132,
+      "powerKw": 110,
+      "massEuKg": 1650,
+      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen.",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste X1/iX1 (Preisstand 01/2025)",
+          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-die-neue-bmw-x1-reihe",
+          "date": "2025-01-01"
+        },
+        {
+          "title": "ADAC Autokatalog X1 sDrive18d",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/x1/u11/340928/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "bmw-i4-edrive35",
+      "kind": "ev",
+      "brand": "BMW",
+      "model": "i4",
+      "variant": "eDrive35",
+      "priceEur": 52992,
+      "consumptionWltp": 15.4,
+      "maxPowerKw": 210,
+      "ratedPowerKw": 85,
+      "massEuKg": 2070,
+      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen. Verbrauch laut dieser Liste; ab 07/2025 laut ADAC 14,7 kWh.",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste i4 (Preisstand 01/2025)",
+          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-den-bmw-i4",
+          "date": "2025-01-01"
+        },
+        {
+          "title": "ADAC Autokatalog i4 eDrive35",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i4/i04-facelift/340341/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "bmw-420i-gran-coupe",
+      "kind": "ice",
+      "brand": "BMW",
+      "model": "4er Gran Coupé",
+      "variant": "420i",
+      "fuel": "super",
+      "priceEur": 57617.5,
+      "consumptionWltp": 6.6,
+      "co2GPerKm": 151,
+      "powerKw": 135,
+      "massEuKg": 1695,
+      "note": "Listenpreis Preisstand 01/2025 (neuere österreichische Liste nicht abrufbar) – aktuellen Preis auf bmw.at prüfen.",
+      "sources": [
+        {
+          "title": "BMW Austria Preisliste 4er Gran Coupé (Preisstand 01/2025)",
+          "url": "https://newsroom.bmwgroup.com/emea/de-at/die-preise-fuer-die-bmw-4er-reihe",
+          "date": "2025-01-01"
+        },
+        {
+          "title": "ADAC Autokatalog 420i Gran Coupé",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340351/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kona-electric-48",
+      "kind": "ev",
+      "brand": "Hyundai",
+      "model": "Kona Electric",
+      "variant": "48,6 kWh Smart Line",
+      "priceEur": 32490,
+      "consumptionWltp": 14.6,
+      "maxPowerKw": 99,
+      "ratedPowerKw": 33,
+      "massEuKg": [
+        1615,
+        1690
+      ],
+      "note": "Gewicht laut Datenblatt als „Eigengewicht“ ohne Angabe, ob inkl. Fahrer – als EU-Masse behandelt.",
+      "sources": [
+        {
+          "title": "Hyundai Preisliste Kona Electric MY27",
+          "url": "https://hyundai.azureedge.net/media/mmubij4k/hyundai-kona-ev-my27-202607.pdf",
+          "date": "2026-07-01"
+        },
+        {
+          "title": "Hyundai Kona Electric technische Daten",
+          "url": "https://hyundai.azureedge.net/media/v3yltpk5/kona-ev-technische-daten-48-6-kwh-64-8-kwh-202505.pdf",
+          "date": "2025-05-01"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kona-10-tgdi",
+      "kind": "ice",
+      "brand": "Hyundai",
+      "model": "Kona",
+      "variant": "1.0 T-GDI 2WD 6MT Smart Line",
+      "fuel": "super",
+      "priceEur": 28490,
+      "consumptionWltp": [
+        5.8,
+        6.2
+      ],
+      "co2GPerKm": [
+        131,
+        141
+      ],
+      "powerKw": 84.6,
+      "massEuKg": [
+        1295,
+        1435
+      ],
+      "note": "Gewicht laut Datenblatt als „Eigengewicht“ ohne Angabe, ob inkl. Fahrer – als EU-Masse behandelt.",
+      "sources": [
+        {
+          "title": "Hyundai Preisliste Kona MY27",
+          "url": "https://hyundai.azureedge.net/media/51td5lk1/hyundai-kona-my27-202607.pdf",
+          "date": "2026-07-01"
+        },
+        {
+          "title": "Hyundai Kona technische Daten MY26",
+          "url": "https://hyundai.azureedge.net/media/a0oni3xj/hyundai-kona-sx2-my26-technische-daten-202604.pdf",
+          "date": "2026-04-01"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kona-hybrid",
+      "kind": "ice",
+      "brand": "Hyundai",
+      "model": "Kona",
+      "variant": "Hybrid 1.6 GDI HEV 6DCT Smart Line",
+      "fuel": "super",
+      "priceEur": 31490,
+      "consumptionWltp": [
+        4.6,
+        4.8
+      ],
+      "co2GPerKm": [
+        104,
+        109
+      ],
+      "powerKw": 75,
+      "massEuKg": [
+        1410,
+        1525
+      ],
+      "note": "Vollhybrid. Leistung Verbrennungsmotor 75 kW laut technischen Daten (Preisliste: 72 kW).",
+      "sources": [
+        {
+          "title": "Hyundai Preisliste Kona MY27",
+          "url": "https://hyundai.azureedge.net/media/51td5lk1/hyundai-kona-my27-202607.pdf",
+          "date": "2026-07-01"
+        },
+        {
+          "title": "Hyundai Kona technische Daten MY26",
+          "url": "https://hyundai.azureedge.net/media/a0oni3xj/hyundai-kona-sx2-my26-technische-daten-202604.pdf",
+          "date": "2026-04-01"
+        }
+      ]
+    },
+    {
+      "id": "ford-puma-gen-e",
+      "kind": "ev",
+      "brand": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "46,8 kWh",
+      "priceEur": 36890,
+      "consumptionWltp": [
+        13.0,
+        14.6
+      ],
+      "maxPowerKw": 123.5,
+      "ratedPowerKw": 52,
+      "massEuKg": 1563,
+      "sources": [
+        {
+          "title": "Ford Preisliste Puma Gen-E",
+          "url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL-ford_puma_gen_e.pdf",
+          "date": "2026-07-16"
+        },
+        {
+          "title": "Ford Puma Gen-E technische Daten",
+          "url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL-ford-puma_gen_e_technische_daten.pdf",
+          "date": "2026-07-16"
+        }
+      ]
+    },
+    {
+      "id": "ford-puma-10-ecoboost-hybrid",
+      "kind": "ice",
+      "brand": "Ford",
+      "model": "Puma",
+      "variant": "Titanium 1,0 EcoBoost Hybrid 92 kW 6MT",
+      "fuel": "super",
+      "priceEur": 29650,
+      "consumptionWltp": [
+        5.3,
+        6.0
+      ],
+      "co2GPerKm": [
+        120,
+        135
+      ],
+      "powerKw": 92,
+      "massEuKg": 1316,
+      "note": "Mildhybrid (48 V).",
+      "sources": [
+        {
+          "title": "Ford Preisliste Puma",
+          "url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL-ford_Der_neue_ford_puma_AT2024.pdf",
+          "date": "2026-10-05"
+        },
+        {
+          "title": "Ford Puma technische Daten",
+          "url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL-ford-puma_Technische_Daten_des_neuen.pdf",
+          "date": "2026-08-07"
+        }
+      ]
+    },
+    {
+      "id": "volvo-ex40-p5-essential",
+      "kind": "ev",
+      "brand": "Volvo",
+      "model": "EX40",
+      "variant": "P5 Essential (70 kWh)",
+      "priceEur": 44590,
+      "consumptionWltp": [
+        17.2,
+        18.7
+      ],
+      "maxPowerKw": 175,
+      "ratedPowerKw": 101,
+      "massEuKg": 2040,
+      "note": "Heckantrieb (XC40: Frontantrieb). Preisliste ohne Stand-Datum, Abrufdatum angegeben.",
+      "sources": [
+        {
+          "title": "Volvo Preisliste EX40 Österreich",
+          "url": "https://pricelists.volvocars.com/austria/volvo-ex40-electric/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "volvo-xc40-b3-essential",
+      "kind": "ice",
+      "brand": "Volvo",
+      "model": "XC40",
+      "variant": "B3 Mild-Hybrid 7DCT Essential",
+      "fuel": "super",
+      "priceEur": 44181,
+      "consumptionWltp": [
+        6.5,
+        6.9
+      ],
+      "co2GPerKm": [
+        148,
+        156
+      ],
+      "powerKw": 120,
+      "massEuKg": 1688,
+      "note": "Mildhybrid (48 V). Preisliste ohne Stand-Datum, Abrufdatum angegeben.",
+      "sources": [
+        {
+          "title": "Volvo Preisliste XC40 Österreich",
+          "url": "https://pricelists.volvocars.com/austria/volvo-xc40/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "citroen-c3-turbo-100",
+      "kind": "ice",
+      "brand": "Citroën",
+      "model": "C3",
+      "variant": "YOU Turbo 100 6MT",
+      "fuel": "super",
+      "priceEur": 17490,
+      "consumptionWltp": [
+        5.5,
+        5.6
+      ],
+      "co2GPerKm": 125,
+      "powerKw": 73,
+      "massEuKg": 1250,
+      "note": "Leistung laut Preistabelle 73 kW, technische Daten 74 kW.",
+      "sources": [
+        {
+          "title": "Citroën Produktblatt ë-C3/C3 (Stand Juli 2026)",
+          "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "id": "citroen-c3-hybrid-110",
+      "kind": "ice",
+      "brand": "Citroën",
+      "model": "C3",
+      "variant": "PLUS Hybrid 110 e-DCS6",
+      "fuel": "super",
+      "priceEur": 24625,
+      "consumptionWltp": [
+        5.0,
+        5.1
+      ],
+      "co2GPerKm": 114,
+      "powerKw": 73,
+      "massEuKg": 1341,
+      "note": "Mildhybrid (48 V), Systemleistung 81 kW. Nicht in Ausstattung YOU erhältlich.",
+      "sources": [
+        {
+          "title": "Citroën Produktblatt ë-C3/C3 (Stand Juli 2026)",
+          "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "id": "citroen-e-c3-urban-range",
+      "kind": "ev",
+      "brand": "Citroën",
+      "model": "ë-C3",
+      "variant": "YOU Urban Range (30 kWh)",
+      "priceEur": 22890,
+      "consumptionWltp": [
+        16.7,
+        17.3
+      ],
+      "maxPowerKw": 83,
+      "ratedPowerKw": 53,
+      "massEuKg": 1436,
+      "sources": [
+        {
+          "title": "Citroën Produktblatt ë-C3/C3 (Stand Juli 2026)",
+          "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "id": "citroen-e-c3-standard-range",
+      "kind": "ev",
+      "brand": "Citroën",
+      "model": "ë-C3",
+      "variant": "YOU Standard Range (44 kWh)",
+      "priceEur": 25760,
+      "consumptionWltp": [
+        16.5,
+        17.2
+      ],
+      "maxPowerKw": 83,
+      "ratedPowerKw": 53,
+      "massEuKg": 1526,
+      "sources": [
+        {
+          "title": "Citroën Produktblatt ë-C3/C3 (Stand Juli 2026)",
+          "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "id": "citroen-c4-hybrid-110",
+      "kind": "ice",
+      "brand": "Citroën",
+      "model": "C4",
+      "variant": "YOU Hybrid 110 e-DCS6",
+      "fuel": "super",
+      "priceEur": 29130,
+      "consumptionWltp": 4.8,
+      "co2GPerKm": 108,
+      "powerKw": 74,
+      "massEuKg": 1439,
+      "note": "Mildhybrid (48 V), Systemleistung 81 kW.",
+      "sources": [
+        {
+          "title": "Citroën Produktblatt C4 (Stand Juli 2026)",
+          "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/C4_Produktblatt_2026_07.pdf",
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "id": "citroen-e-c4-50",
+      "kind": "ev",
+      "brand": "Citroën",
+      "model": "ë-C4",
+      "variant": "YOU 136 PS (50 kWh)",
+      "priceEur": 34965,
+      "consumptionWltp": [
+        15.3,
+        15.5
+      ],
+      "maxPowerKw": 100,
+      "ratedPowerKw": 57,
+      "massEuKg": 1680,
+      "sources": [
+        {
+          "title": "Citroën Produktblatt C4 (Stand Juli 2026)",
+          "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/C4_Produktblatt_2026_07.pdf",
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "id": "fiat-grande-panda-12",
+      "kind": "ice",
+      "brand": "Fiat",
+      "model": "Grande Panda",
+      "variant": "POP 1.2 T-Gen3 6MT",
+      "fuel": "super",
+      "priceEur": 17400,
+      "consumptionWltp": [
+        5.6,
+        5.7
+      ],
+      "co2GPerKm": [
+        130,
+        131
+      ],
+      "powerKw": 74,
+      "massEuKg": 1145,
+      "note": "Gewicht als „Masse des Fahrzeugs minimal“ ohne Angabe, ob inkl. Fahrer – als EU-Masse behandelt. Neuere Preisliste möglich.",
+      "sources": [
+        {
+          "title": "Fiat Preisliste Grande Panda (Datenstand 16.10.2025)",
+          "url": "https://www.fiat.at/content/dam/fiat2023/at/model-page/grande-panda-elektro/pricelist/oct-25/Preisliste_Fiat_Grande_Panda_2025-10-16.pdf",
+          "date": "2025-10-16"
+        }
+      ]
+    },
+    {
+      "id": "fiat-grande-panda-hybrid",
+      "kind": "ice",
+      "brand": "Fiat",
+      "model": "Grande Panda",
+      "variant": "POP Hybrid 110 eDCT",
+      "fuel": "super",
+      "priceEur": 19400,
+      "consumptionWltp": [
+        5.0,
+        5.1
+      ],
+      "co2GPerKm": [
+        115,
+        117
+      ],
+      "powerKw": 74,
+      "massEuKg": 1240,
+      "note": "Mildhybrid (48 V), Systemleistung 81 kW. Gewicht als „Masse des Fahrzeugs minimal“ ohne Angabe, ob inkl. Fahrer – als EU-Masse behandelt. Neuere Preisliste möglich.",
+      "sources": [
+        {
+          "title": "Fiat Preisliste Grande Panda (Datenstand 16.10.2025)",
+          "url": "https://www.fiat.at/content/dam/fiat2023/at/model-page/grande-panda-elektro/pricelist/oct-25/Preisliste_Fiat_Grande_Panda_2025-10-16.pdf",
+          "date": "2025-10-16"
+        }
+      ]
+    },
+    {
+      "id": "fiat-grande-panda-elektro",
+      "kind": "ev",
+      "brand": "Fiat",
+      "model": "Grande Panda",
+      "variant": "POP Elektro (44 kWh)",
+      "priceEur": 23900,
+      "consumptionWltp": 16.8,
+      "maxPowerKw": 83,
+      "ratedPowerKw": 53,
+      "massEuKg": 1440,
+      "note": "Gewicht als „Masse des Fahrzeugs minimal“ ohne Angabe, ob inkl. Fahrer – als EU-Masse behandelt. Neuere Preisliste möglich.",
+      "sources": [
+        {
+          "title": "Fiat Preisliste Grande Panda (Datenstand 16.10.2025)",
+          "url": "https://www.fiat.at/content/dam/fiat2023/at/model-page/grande-panda-elektro/pricelist/oct-25/Preisliste_Fiat_Grande_Panda_2025-10-16.pdf",
+          "date": "2025-10-16"
+        }
+      ]
+    },
+    {
+      "id": "jeep-avenger-12-turbo",
+      "kind": "ice",
+      "brand": "Jeep",
+      "model": "Avenger",
+      "variant": "Longitude 1.2 Turbo 100 6MT",
+      "fuel": "super",
+      "priceEur": 26400,
+      "consumptionWltp": [
+        5.6,
+        5.8
+      ],
+      "co2GPerKm": 129,
+      "powerKw": 74,
+      "massEuKg": 1180,
+      "note": "Preisliste mit NoVA-Sätzen 2025, aktuelle Preise können abweichen.",
+      "sources": [
+        {
+          "title": "Jeep Preisliste Avenger MY25 (gültig ab 06/2025)",
+          "url": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+          "date": "2025-06-01"
+        }
+      ]
+    },
+    {
+      "id": "jeep-avenger-e-hybrid",
+      "kind": "ice",
+      "brand": "Jeep",
+      "model": "Avenger",
+      "variant": "Longitude 1.2 e-Hybrid e-DCT6",
+      "fuel": "super",
+      "priceEur": 28200,
+      "consumptionWltp": [
+        4.9,
+        5.0
+      ],
+      "co2GPerKm": 111,
+      "powerKw": 74,
+      "massEuKg": 1288,
+      "note": "Mildhybrid (48 V), Systemleistung 81 kW. Preisliste mit NoVA-Sätzen 2025, aktuelle Preise können abweichen.",
+      "sources": [
+        {
+          "title": "Jeep Preisliste Avenger MY25 (gültig ab 06/2025)",
+          "url": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+          "date": "2025-06-01"
+        }
+      ]
+    },
+    {
+      "id": "jeep-avenger-elektro",
+      "kind": "ev",
+      "brand": "Jeep",
+      "model": "Avenger",
+      "variant": "Longitude Elektro (54 kWh)",
+      "priceEur": 36600,
+      "consumptionWltp": [
+        15.4,
+        16.0
+      ],
+      "maxPowerKw": 115,
+      "ratedPowerKw": 62,
+      "massEuKg": 1520,
+      "note": "Nenndauerleistung nicht in der Preisliste; 62 kW laut ADAC („Nennleistung“). Preisliste mit NoVA-Sätzen 2025, aktuelle Preise können abweichen.",
+      "sources": [
+        {
+          "title": "Jeep Preisliste Avenger MY25 (gültig ab 06/2025)",
+          "url": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+          "date": "2025-06-01"
+        },
+        {
+          "title": "ADAC Autokatalog Avenger Elektro Longitude",
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jeep/avenger/1generation-facelift/351110/",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "jeep-compass-e-hybrid",
+      "kind": "ice",
+      "brand": "Jeep",
+      "model": "Compass",
+      "variant": "Altitude 1.2 e-Hybrid 145 PS FWD",
+      "fuel": "super",
+      "priceEur": 38200,
+      "consumptionWltp": 5.84,
+      "co2GPerKm": [
+        127,
+        133
+      ],
+      "powerKw": 100,
+      "massEuKg": 1667,
+      "note": "Mildhybrid (48 V). Preisliste mit NoVA-Sätzen 2025, aktuelle Preise können abweichen.",
+      "sources": [
+        {
+          "title": "Jeep Preisliste Compass MY26 (gültig ab 10/2025)",
+          "url": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Compass_MY26.pdf",
+          "date": "2025-10-01"
+        }
+      ]
+    },
+    {
+      "id": "jeep-compass-elektro-74",
+      "kind": "ev",
+      "brand": "Jeep",
+      "model": "Compass",
+      "variant": "Altitude Elektro 213 PS FWD (74 kWh)",
+      "priceEur": 47300,
+      "consumptionWltp": 17.5,
+      "maxPowerKw": 157,
+      "ratedPowerKw": 105,
+      "massEuKg": 2198,
+      "note": "Leistung 105 kW als „Nennleistung“ angegeben, vermutlich 30-Minuten-Leistung. Preisliste mit NoVA-Sätzen 2025, aktuelle Preise können abweichen.",
+      "sources": [
+        {
+          "title": "Jeep Preisliste Compass MY26 (gültig ab 10/2025)",
+          "url": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Compass_MY26.pdf",
+          "date": "2025-10-01"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "bmw-x1",
+      "label": "BMW X1: iX1 eDrive20 vs. sDrive18i",
+      "ice": "bmw-x1-sdrive18i",
+      "ev": "bmw-ix1-edrive20",
+      "note": "Gleiche Karosserie, beide Frontantrieb, nahezu gleicher Listenpreis. Preisstand 01/2025."
+    },
+    {
+      "id": "bmw-4er-gran-coupe",
+      "label": "BMW 4er Gran Coupé: i4 eDrive35 vs. 420i",
+      "ice": "bmw-420i-gran-coupe",
+      "ev": "bmw-i4-edrive35",
+      "note": "Gleiche Karosserie, Heckantrieb. Preisstand 01/2025."
+    },
+    {
+      "id": "hyundai-kona",
+      "label": "Hyundai Kona: Electric 48,6 kWh vs. 1.0 T-GDI",
+      "ice": "hyundai-kona-10-tgdi",
+      "ev": "hyundai-kona-electric-48",
+      "note": "Gleiche Karosserie, Frontantrieb, gleiche Ausstattungslinie."
+    },
+    {
+      "id": "ford-puma",
+      "label": "Ford Puma: Gen-E vs. 1,0 EcoBoost Hybrid",
+      "ice": "ford-puma-10-ecoboost-hybrid",
+      "ev": "ford-puma-gen-e",
+      "note": "Gleiche Plattform, Frontantrieb."
+    },
+    {
+      "id": "volvo-40",
+      "label": "Volvo EX40 P5 vs. XC40 B3",
+      "ice": "volvo-xc40-b3-essential",
+      "ev": "volvo-ex40-p5-essential",
+      "note": "Gleiche Karosserie und Ausstattung, nahezu gleicher Listenpreis."
+    },
+    {
+      "id": "citroen-c3",
+      "label": "Citroën C3: ë-C3 44 kWh vs. Turbo 100",
+      "ice": "citroen-c3-turbo-100",
+      "ev": "citroen-e-c3-standard-range",
+      "note": "Gleiche Karosserie und Ausstattung (YOU)."
+    },
+    {
+      "id": "citroen-c4",
+      "label": "Citroën C4: ë-C4 50 kWh vs. Hybrid 110",
+      "ice": "citroen-c4-hybrid-110",
+      "ev": "citroen-e-c4-50",
+      "note": "Gleiche Karosserie und Ausstattung (YOU)."
+    },
+    {
+      "id": "fiat-grande-panda",
+      "label": "Fiat Grande Panda: Elektro vs. 1.2",
+      "ice": "fiat-grande-panda-12",
+      "ev": "fiat-grande-panda-elektro",
+      "note": "Gleiche Karosserie und Ausstattung (POP). Preisliste 10/2025."
+    },
+    {
+      "id": "jeep-avenger",
+      "label": "Jeep Avenger: Elektro vs. 1.2 Turbo",
+      "ice": "jeep-avenger-12-turbo",
+      "ev": "jeep-avenger-elektro",
+      "note": "Gleiche Karosserie und Ausstattung (Longitude). Preisliste 06/2025."
+    },
+    {
+      "id": "jeep-compass",
+      "label": "Jeep Compass: Elektro 74 kWh vs. e-Hybrid",
+      "ice": "jeep-compass-e-hybrid",
+      "ev": "jeep-compass-elektro-74",
+      "note": "Gleiche Karosserie, aber E-Auto mit deutlich mehr Leistung und großer Batterie – kein Basis-gegen-Basis-Vergleich. Preisliste 10/2025."
+    }
+  ]
+}
