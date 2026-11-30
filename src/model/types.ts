@@ -15,7 +15,7 @@ export interface VehicleBase {
   name: string;
   /** Listenpreis inkl. NoVA und USt, abzüglich Rabatte */
   purchasePrice: number;
-  /** Wiederverkaufswert am Ende der Haltedauer in % des Kaufpreises */
+  /** Wiederverkaufswert am Ende der Haltedauer in % des Kaufpreises (nur bei residual.mode = manual) */
   residualValuePct: number;
   maintenancePerYear: number;
   tyresPerYear: number;
@@ -59,6 +59,15 @@ export interface ChargingSource {
   pricePerKwh: number;
 }
 
+/** Aussicht für den E-Auto-Restwert (Verbrenner hat eine Kurve) – siehe residual.ts */
+export type EvResidualOutlook = 'pessimistic' | 'base' | 'optimistic';
+
+export interface ResidualSettings {
+  /** computed: aus Haltedauer und km je Antrieb; manual: residualValuePct je Fahrzeug */
+  mode: 'computed' | 'manual';
+  evOutlook: EvResidualOutlook;
+}
+
 export interface Scenario {
   /** Schema-Version für localStorage/URL-Migration */
   version: 1;
@@ -77,6 +86,7 @@ export interface Scenario {
   thgBonusPerYear: number;
   /** Kalkulationszins für Barwert in %; 0 = nominale Summe */
   discountRatePct: number;
+  residual: ResidualSettings;
   ice: IceVehicle;
   ev: EvVehicle;
 }

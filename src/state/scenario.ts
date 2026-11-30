@@ -35,6 +35,8 @@ export function normalizeScenario(raw: unknown): Scenario | null {
   s.ice.kind = 'ice';
   s.ev.kind = 'ev';
   if (s.ice.fuel !== 'diesel' && s.ice.fuel !== 'super') s.ice.fuel = 'super';
+  if (s.residual.mode !== 'computed' && s.residual.mode !== 'manual') s.residual.mode = DEFAULT_SCENARIO.residual.mode;
+  if (!['pessimistic', 'base', 'optimistic'].includes(s.residual.evOutlook)) s.residual.evOutlook = DEFAULT_SCENARIO.residual.evOutlook;
 
   // charging: Array mit fixen IDs
   const rawCharging = Array.isArray(raw.charging) ? raw.charging : [];

@@ -1,3 +1,4 @@
+import { effectiveResidualPct } from './residual';
 import { computeTco } from './tco';
 import type { ChargingSourceId, Scenario } from './types';
 
@@ -65,6 +66,28 @@ const simple = (
   range,
 });
 
+/**
+ * Restwert: variiert wird der Wert, mit dem gerechnet wird. Im Modus „berechnen“ wird dafür
+ * auf „manuell“ umgestellt und die andere Seite auf ihrem berechneten Wert festgehalten.
+ */
+const residual = (kind: 'ice' | 'ev', label: string): Parameter => ({
+  id: `${kind}.residual`,
+  label,
+  unit: '%',
+  get: (s) => effectiveResidualPct(s, kind),
+  set: (s, v) => {
+    const n = clone(s);
+    if (n.residual.mode === 'computed') {
+      n.ice.residualValuePct = effectiveResidualPct(s, 'ice');
+      n.ev.residualValuePct = effectiveResidualPct(s, 'ev');
+      n.residual.mode = 'manual';
+    }
+    n[kind].residualValuePct = v;
+    return n;
+  },
+  range: () => [0, 100],
+});
+
 const at = <T extends object>(obj: T, key: keyof T & string) => ({ obj: obj as Record<string, unknown>, key });
 
 export const PARAMETERS: Parameter[] = [
@@ -76,8 +99,8 @@ export const PARAMETERS: Parameter[] = [
   chargingPrice('home', 'Preis Laden zu Hause'),
   simple('ice.purchase', 'Kaufpreis Verbrenner', '€', (s) => at(s.ice, 'purchasePrice'), (s) => [0, s.ice.purchasePrice * 4]),
   simple('ev.purchase', 'Kaufpreis E-Auto', '€', (s) => at(s.ev, 'purchasePrice'), (s) => [0, s.ev.purchasePrice * 4]),
-  simple('ice.residual', 'Restwert Verbrenner', '%', (s) => at(s.ice, 'residualValuePct'), () => [0, 100]),
-  simple('ev.residual', 'Restwert E-Auto', '%', (s) => at(s.ev, 'residualValuePct'), () => [0, 100]),
+  residual('ice', 'Restwert Verbrenner'),
+  residual('ev', 'Restwert E-Auto'),
   simple('ice.consumption', 'Verbrauch Verbrenner (WLTP)', 'l/100 km', (s) => at(s.ice, 'consumptionWltp'), () => [0, 30]),
   simple('ev.consumption', 'Verbrauch E-Auto (WLTP)', 'kWh/100 km', (s) => at(s.ev, 'consumptionWltp'), () => [0, 60]),
   simple('ice.maintenance', 'Wartung Verbrenner', '€/Jahr', (s) => at(s.ice, 'maintenancePerYear'), () => [0, 5000]),

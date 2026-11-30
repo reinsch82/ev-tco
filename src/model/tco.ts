@@ -1,4 +1,5 @@
 import { evMotorTax, iceMotorTax } from './motorTax';
+import { effectiveResidualPct, MAX_DATA_YEARS } from './residual';
 import type { CostBreakdown, EvVehicle, IceVehicle, Scenario, TcoResult, VehicleResult, YearRow } from './types';
 
 const emptyBreakdown = (): CostBreakdown => ({
@@ -51,7 +52,7 @@ function motorTaxPerYear(s: Scenario, v: IceVehicle | EvVehicle, warnings: strin
  * Modell:
  *  - Jahr 0: Kaufpreis (+ Wallbox beim E-Auto)
  *  - Jahr 1..n: Energie, Wartung, Reifen, Versicherung, mot. VersSt, THG-Prämie
- *  - Jahr n: Restwert als Erlös
+ *  - Jahr n: Restwert als Erlös (berechnet aus Alter/km oder manuell, siehe residual.ts)
  *  - Energiepreise wachsen jährlich mit der angegebenen Rate (Jahr 1 = Ausgangspreis)
  *  - optional Abzinsung mit Kalkulationszins (Barwert)
  */
@@ -74,6 +75,11 @@ export function computeTco(s: Scenario): TcoResult {
   const electricity = blendedElectricityPrice(s);
   const iceTax = motorTaxPerYear(s, s.ice, warnings);
   const evTax = motorTaxPerYear(s, s.ev, warnings);
+  const iceResidualPct = effectiveResidualPct(s, 'ice');
+  const evResidualPct = effectiveResidualPct(s, 'ev');
+  if (s.residual.mode === 'computed' && years > MAX_DATA_YEARS) {
+    warnings.push(`Restwert nach ${years} Jahren ist fortgeschrieben – Marktdaten gibt es nur bis ${MAX_DATA_YEARS} Jahre.`);
+  }
 
   const rows: YearRow[] = [];
   const iceTotal = emptyBreakdown();
@@ -106,8 +112,8 @@ export function computeTco(s: Scenario): TcoResult {
       ev.thgBonus = -s.thgBonusPerYear * d;
 
       if (y === years) {
-        ice.residual = -s.ice.purchasePrice * (s.ice.residualValuePct / 100) * d;
-        ev.residual = -s.ev.purchasePrice * (s.ev.residualValuePct / 100) * d;
+        ice.residual = -s.ice.purchasePrice * (iceResidualPct / 100) * d;
+        ev.residual = -s.ev.purchasePrice * (evResidualPct / 100) * d;
       }
     }
     addInto(iceTotal, ice);

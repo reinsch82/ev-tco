@@ -20,6 +20,15 @@ describe('normalizeScenario', () => {
     expect(normalizeScenario('kaputt')).toBeNull();
   });
 
+  it('alte Szenarien ohne Restwert-Modus bleiben manuell, ungültige Werte werden ersetzt', () => {
+    expect(normalizeScenario({ version: 1, ev: { residualValuePct: 30 } })!.residual).toEqual({ mode: 'manual', evOutlook: 'base' });
+    expect(normalizeScenario({ version: 1, residual: { mode: 'raten', evOutlook: 'super' } })!.residual).toEqual({ mode: 'manual', evOutlook: 'base' });
+    expect(normalizeScenario({ version: 1, residual: { mode: 'computed', evOutlook: 'optimistic' } })!.residual).toEqual({
+      mode: 'computed',
+      evOutlook: 'optimistic',
+    });
+  });
+
   it('füllt fehlende Felder auf und verwirft falsche Typen', () => {
     const s = normalizeScenario({ version: 1, kmPerYear: 20000, years: 'zehn', ev: { purchasePrice: 35000 } })!;
     expect(s.kmPerYear).toBe(20000);

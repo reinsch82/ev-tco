@@ -53,6 +53,8 @@ const austriaTech: Scenario = {
   wallboxCost: 0,
   thgBonusPerYear: 100,
   discountRatePct: 0,
+  // Studie rechnet ohne Restwert
+  residual: { mode: 'manual', evOutlook: 'base' },
   ice: {
     kind: 'ice',
     name: 'Kleinwagen Benzin (Clio/Polo)',
@@ -87,7 +89,8 @@ const austriaTech: Scenario = {
 
 /**
  * Basis für Modellvergleiche: Nutzung, Energiepreise und Lademix wie AustriaTech-Basis,
- * damit sich die Vergleiche nur im Fahrzeug unterscheiden. Die mot. VersSt wird berechnet;
+ * damit sich die Vergleiche nur im Fahrzeug unterscheiden. Restwert aus Alter und km
+ * (residual.ts, mittlere Aussicht). Die mot. VersSt wird berechnet;
  * die Studien-Prämien (inkl. Steuer) werden dafür um die Steuer der Studien-Fahrzeuge
  * bereinigt (≈ 350 € Verbrenner, 380 € E-Auto). Nicht modellabhängig – bei teureren
  * Autos ist die Prämie höher.
@@ -98,6 +101,7 @@ const comparisonBase: Scenario = (() => {
   const evTax = evMotorTax(s.ev.powerKw, s.ev.curbWeightKg).perYear;
   s.ice.insurancePerYear = Math.round((s.ice.insurancePerYear - iceTax) / 10) * 10;
   s.ev.insurancePerYear = Math.round((s.ev.insurancePerYear - evTax) / 10) * 10;
+  s.residual = { mode: 'computed', evOutlook: 'base' };
   return s;
 })();
 

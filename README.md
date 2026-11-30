@@ -16,7 +16,8 @@ Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“),
 - Vorlagen, darunter die Annahmen der AustriaTech-Studie (Der Standard, 30.11.2026), nachgerechnet und als Test hinterlegt
 - Motorbezogene Versicherungssteuer wird aus kW, CO₂ bzw. Eigengewicht berechnet (Pkw ab Erstzulassung 10/2020, E-Autos seit 4/2025)
 - Lademix aus fünf Ladearten mit eigenen Preisen
-- Restwert, Preissteigerungen, optionaler Kalkulationszins (Barwert)
+- Restwert aus Haltedauer und Fahrleistung berechnet (mit Quellen, drei Aussichten fürs E-Auto) oder je Fahrzeug eingegeben
+- Preissteigerungen, optionaler Kalkulationszins (Barwert)
 - Verlauf im `localStorage`: Jede Änderung wird nach 2 Sekunden Pause als Snapshot gespeichert (max. 50, angeheftete Einträge bleiben)
 - Teilbarer Link: das gesamte Szenario steckt im URL-Fragment, es wird nichts an einen Server geschickt
 - Tägliche Spritpreise aus dem E-Control-Spritpreisrechner per GitHub Action
@@ -31,6 +32,7 @@ Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“),
 | `types.ts` | Eingaben (`Scenario`) und Ergebnisse |
 | `tco.ts` | Jahr 0: Kauf (+ Wallbox); Jahr 1..n: laufende Kosten mit Preissteigerung; Jahr n: Restwert als Erlös |
 | `motorTax.ts` | mot. Versicherungssteuer nach VersStG / [BMF](https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html) |
+| `residual.ts` | Restwert = b · e^(−k·Jahre) · e^(−m·km/10.000), kalibriert auf ÖAMTC/Eurotax (AT, 5 Jahre), drei Aussichten fürs E-Auto |
 | `sensitivity.ts` | Tornado (±20 %) und Schwellenwertsuche per Bisektion |
 | `presets.ts` | Vorlagen mit Quellenangabe, Modellvergleiche aus dem Katalog |
 | `vehicles.ts` | Fahrzeugkatalog: Validierung, Übernahme ins Szenario |
@@ -77,6 +79,21 @@ Hilfen zum Laden und Auswerten der Preislisten-PDFs: `npm run vehicle:fetch | ve
 
 Gibt der Hersteller eine Spanne an, trägt man sie als `[min, max]` ein. Gerechnet wird mit dem Mittelwert.
 `npm test` prüft den Katalog: eindeutige IDs, gültige Referenzen, plausible Wertebereiche und Quellen.
+
+### Restwert
+
+Es gibt keine offenen Gebrauchtwagendaten, an die man rechtlich sauber ein eigenes Modell anpassen könnte (Börsen verbieten Scraping, Eurotax ist kostenpflichtig). Deshalb übernimmt `residual.ts` eine in Studien übliche Form und kalibriert sie auf veröffentlichte Zahlen:
+
+| Parameter | Wert | Quelle |
+|---|---|---|
+| Abschlag bei Zulassung b | 0,85 | Roberson et al. 2024 (ERL), Argonne 2021: 0,80–0,90 |
+| km-Einfluss m | 2,5 % je 10.000 km | Roberson et al. 2024 |
+| Jahresrate Verbrenner k | 0,118 | ÖAMTC-TCO-Berechnung 2026 (Eurotax-Prognose, 5 J./75.000 km): Ø 39 % |
+| E-Auto mittel | 0,164 | dieselbe Quelle: Ø 31 % |
+| E-Auto pessimistisch | 0,23 | Autovista Österreich 10/2025, 3 J./60.000 km: 36,7 % |
+| E-Auto optimistisch | 0,135 | T&E 2026: bereinigt nur 2,6 Prozentpunkte Abstand zum Benziner |
+
+Über 5 Jahre ist das eine Fortschreibung ohne Marktdaten; der Rechner weist darauf hin.
 
 ## Datenquellen
 

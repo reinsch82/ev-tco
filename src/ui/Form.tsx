@@ -3,9 +3,10 @@ import { useState } from 'preact/hooks';
 import { useEvTypes } from '../data/evTypes';
 import type { FuelPriceData } from '../data/fuelPrices';
 import { evMotorTax, iceMotorTax } from '../model/motorTax';
+import { effectiveResidualPct, EV_OUTLOOK_LABELS, MAX_DATA_YEARS } from '../model/residual';
 import { CATALOG } from '../model/presets';
 import { applyEvType, applyVehicle, evTypeName, mid, vehicleName } from '../model/vehicles';
-import type { ChargingSourceId, EvVehicle, IceVehicle, Scenario, VehicleBase } from '../model/types';
+import type { ChargingSourceId, EvResidualOutlook, EvVehicle, IceVehicle, Scenario, VehicleBase } from '../model/types';
 import { NumField, Section, TextField } from './fields';
 import { REPO_URL } from './links';
 import { fmtDate, fmtDay, fmtEur, fmtEur2, fmtNum } from './format';
@@ -45,6 +46,8 @@ export function Form({ s, update, fuel }: { s: Scenario; update: Update; fuel: F
         <VehicleForm kind="ice" s={s} update={update} />
         <VehicleForm kind="ev" s={s} update={update} />
       </div>
+
+      <ResidualSection s={s} update={update} />
 
       <Section title="Energiepreise">
         <div class="grid">
@@ -153,13 +156,23 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
           </label>
         )}
         <NumField label="Kaufpreis inkl. NoVA" unit="€" step={100} value={v.purchasePrice} onChange={(x) => set((d) => void (d.purchasePrice = x))} hint="Listenpreis abzüglich Rabatt" />
-        <NumField
-          label="Restwert am Ende"
-          unit="% vom Kaufpreis"
-          value={v.residualValuePct}
-          onChange={(x) => set((d) => void (d.residualValuePct = Math.min(x, 100)))}
-          hint="Größter Unsicherheitsfaktor. 0 = Auto ist am Ende nichts wert"
-        />
+        {s.residual.mode === 'manual' ? (
+          <NumField
+            label="Restwert am Ende"
+            unit="% vom Kaufpreis"
+            value={v.residualValuePct}
+            onChange={(x) => set((d) => void (d.residualValuePct = Math.min(x, 100)))}
+            hint="Größter Unsicherheitsfaktor. 0 = Auto ist am Ende nichts wert"
+          />
+        ) : (
+          <div class="field">
+            <span class="field-label">Restwert am Ende</span>
+            <span class="computed">
+              {fmtNum(effectiveResidualPct(s, kind), 0)} % = {fmtEur((v.purchasePrice * effectiveResidualPct(s, kind)) / 100)}
+            </span>
+            <span class="hint">berechnet, siehe Abschnitt „Restwert“</span>
+          </div>
+        )}
         <NumField
           label="Verbrauch WLTP"
           unit={kind === 'ice' ? 'l/100 km' : 'kWh/100 km'}
@@ -342,5 +355,67 @@ function EvTypePicker({ name, update }: { name: string; update: Update }) {
         )}
       </span>
     </label>
+  );
+}
+
+/** Restwert für beide Antriebe gemeinsam: aus Alter/km berechnen (residual.ts) oder je Fahrzeug eingeben. */
+function ResidualSection({ s, update }: { s: Scenario; update: Update }) {
+  const computed = s.residual.mode === 'computed';
+  const years = Math.max(1, Math.round(s.years));
+  return (
+    <Section title="Restwert">
+      <div class="residual">
+        <label class="radio">
+          <input type="radio" checked={computed} onChange={() => update((d) => void (d.residual.mode = 'computed'))} /> aus Haltedauer und km
+          berechnen
+        </label>
+        <label class="radio">
+          <input
+            type="radio"
+            checked={!computed}
+            onChange={() =>
+              update((d) => {
+                // aktuelle Werte übernehmen, damit der Wechsel nichts verändert
+                d.ice.residualValuePct = Math.round(effectiveResidualPct(d, 'ice'));
+                d.ev.residualValuePct = Math.round(effectiveResidualPct(d, 'ev'));
+                d.residual.mode = 'manual';
+              })
+            }
+          />{' '}
+          je Fahrzeug eingeben
+        </label>
+        {computed && (
+          <>
+            <label class="field">
+              <span class="field-label">Aussicht E-Auto</span>
+              <select
+                value={s.residual.evOutlook}
+                onChange={(e) => update((d) => void (d.residual.evOutlook = (e.target as HTMLSelectElement).value as EvResidualOutlook))}
+              >
+                {(Object.keys(EV_OUTLOOK_LABELS) as EvResidualOutlook[]).map((o) => (
+                  <option key={o} value={o}>
+                    {EV_OUTLOOK_LABELS[o]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p class="small">
+              Nach {years} Jahren und {fmtNum(s.kmPerYear * years, 0)} km: Verbrenner {fmtNum(effectiveResidualPct(s, 'ice'), 0)} %, E-Auto{' '}
+              {fmtNum(effectiveResidualPct(s, 'ev'), 0)} % des Kaufpreises.
+              {years > MAX_DATA_YEARS && <strong> Über {MAX_DATA_YEARS} Jahre gibt es keine Marktdaten – das ist eine Fortschreibung.</strong>}
+            </p>
+            <p class="small muted">
+              Kurve kalibriert auf die Eurotax-Prognose im{' '}
+              <a href="https://www.oeamtc.at/TCO+Berechnung.pdf/86.399.418" target="_blank" rel="noopener">
+                ÖAMTC-Kostenvergleich
+              </a>{' '}
+              (5 Jahre, 75.000 km), Einfluss der km nach Roberson et al. 2024. Beim E-Auto gehen die Daten weit auseinander: Ein Teil des
+              Abstands kommt von sinkenden Neupreisen und Förderungen, nicht vom Verschleiß. Händler zahlen beim Ankauf weniger, privat
+              verkauft man meist besser.
+            </p>
+          </>
+        )}
+      </div>
+    </Section>
   );
 }

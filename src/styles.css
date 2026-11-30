@@ -93,6 +93,8 @@ select { background: var(--surface-1); border: 1px solid var(--border); border-r
 .hint { font-size: 0.75rem; color: var(--text-secondary); }
 fieldset.tax { border: 1px dashed var(--border); border-radius: 8px; padding: 0.5rem 0.75rem 0.75rem; display: grid; gap: 0.5rem; }
 fieldset.tax legend { font-size: 0.82rem; color: var(--text-secondary); padding: 0 0.25rem; }
+.residual { display: grid; gap: 0.5rem; }
+.computed { font-variant-numeric: tabular-nums; font-weight: 600; padding: 0.35rem 0; }
 .radio { display: inline-flex; gap: 0.3rem; align-items: center; margin-right: 1rem; font-size: 0.9rem; }
 
 table { border-collapse: collapse; width: 100%; }
