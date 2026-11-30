@@ -156,3 +156,52 @@ export function validateCatalog(c: Catalog): string[] {
   }
   return errors;
 }
+
+/**
+ * E-Auto-Typ aus der Schweizer Typengenehmigung (ASTRA), erzeugt von
+ * scripts/update-ev-types.ts nach public/data/ev-types.json. Ohne Preis.
+ */
+export interface EvType {
+  id: string;
+  make: string;
+  name: string;
+  /** Spitzenleistung, nur zur Information */
+  maxPowerKw: number;
+  /** 30-Minuten-Leistung */
+  ratedPowerKw: number;
+  /** true, wenn die 30-Minuten-Leistung aus Einzelmotoren summiert wurde */
+  ratedSummed: boolean;
+  /** Masse in fahrbereitem Zustand inkl. Fahrer, Spanne über alle Genehmigungen */
+  massEuKg: [number, number];
+  /**
+   * WLTP kWh/100 km laut Typengenehmigung, Spanne; null, wenn nicht angegeben.
+   * Liegt meist 5–20 % über der Herstellerangabe (Wert einer bestimmten, oft schweren
+   * Ausführung) – wird deshalb nicht automatisch übernommen.
+   */
+  consumptionWltp: [number, number] | null;
+  /** Typengenehmigungsnummern (CH) */
+  approvals: string[];
+}
+
+export interface EvTypeData {
+  updatedAt: string;
+  source: { title: string; url: string };
+  note: string;
+  types: EvType[];
+}
+
+export const evTypeName = (t: EvType): string => `${t.make} ${t.name} (${t.maxPowerKw} kW)`;
+
+/**
+ * Steuerdaten eines Typs übernehmen (30-Minuten-Leistung, Eigengewicht). Kaufpreis,
+ * Verbrauch und Nutzungsannahmen bleiben – der Verbrauch nur auf ausdrücklichen Wunsch.
+ */
+export function applyEvType(s: Scenario, t: EvType, withConsumption = false): Scenario {
+  const out = structuredClone(s);
+  out.ev.name = evTypeName(t);
+  out.ev.powerKw = t.ratedPowerKw;
+  out.ev.curbWeightKg = Math.round(mid(t.massEuKg) - DRIVER_KG);
+  if (withConsumption && t.consumptionWltp) out.ev.consumptionWltp = round(mid(t.consumptionWltp), 1);
+  out.ev.motorTax = { mode: 'computed' };
+  return out;
+}

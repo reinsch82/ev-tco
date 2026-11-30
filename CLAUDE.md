@@ -27,6 +27,9 @@ Grundsätze:
 - `scripts/`: Datenupdates für GitHub Actions. Reine Logik in eigener Datei mit Tests (`fuelPrices.ts`), Netzwerk-Code dünn halten.
   Bei unplausiblen Ergebnissen abbrechen statt alte Daten zu überschreiben.
 - `public/data/`: von Actions erzeugte Daten (JSON + CSV-Historie). Nicht von Hand editieren.
+  - `ev-types.json`: alle E-Pkw aus ASTRA-Typengenehmigungen seit 2021 (samstags, `update-ev-types.ts`). Wird in der UI erst bei Fokus
+    geladen. Übernimmt nur 30-min-Leistung und Gewicht; der ASTRA-WLTP-Verbrauch liegt meist 5–20 % über der Herstellerangabe
+    (Wert einer bestimmten Ausführung) und wird nur auf Klick übernommen – sonst wäre der Vergleich nicht symmetrisch.
 
 ## Befehle
 
@@ -37,6 +40,7 @@ npm test
 npm run typecheck
 npm run build
 npm run data:fuel   # braucht Zugriff auf api.e-control.at
+npm run data:ev     # E-Auto-Typen aus ASTRA (~450 MB Download; -- --local nimmt .vehicle-data/)
 ```
 
 Vor jedem Commit müssen `npm run typecheck && npm test` grün sein.
@@ -99,6 +103,8 @@ npm run vehicle:astra -- BMW "^iX1"            # ASTRA: kW max, 30-min-Leistung,
 - Erster echter Lauf von `update-data.yml` steht aus: Format der E-Control-Sprit-API ist nur aus Fremd-Doku übernommen
   (`/regions?includeCities=false`, `/search/gas-stations/by-region?code=&type=PB&fuelType=DIE|SUP`).
 - Artikel-Szenario „100 % öffentlich“: 4.750 € laut Artikel, nachrechenbar nur ohne THG-Prämie (sonst 5.762 €).
+- ASTRA-Daten: Nutzungsbedingungen von opendata.astra.admin.ch nicht gefunden (Quelle wird in der UI genannt) – bei
+  fahrzeugdaten.analyse@astra.admin.ch klären. Mehrmotorige E-Autos ohne Gesamtangabe: 30-min-Leistungen summiert (`ratedSummed`).
 - Fahrzeugkatalog: iX5 fehlt (keine 30-Minuten-Leistung), Fiat-/Jeep-Preise aus Listen von 2025, Abweichung iX1 Website vs. Preisliste ungeklärt.
   30-min-Leistung widersprüchlich: i7 50 xDrive (ADAC 172 kW, ASTRA eDrive50 125/xDrive60 135), Kona 48,6 kWh (Preisliste 33, ASTRA 26,3), i4 eDrive35 (ADAC 85, ASTRA 80).
   Versicherung/Wartung/Restwert in den Modellvergleichen sind nicht modellabhängig (AustriaTech-Basis).

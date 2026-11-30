@@ -1,8 +1,10 @@
 import { Fragment } from 'preact';
+import { useState } from 'preact/hooks';
+import { useEvTypes } from '../data/evTypes';
 import type { FuelPriceData } from '../data/fuelPrices';
 import { evMotorTax, iceMotorTax } from '../model/motorTax';
 import { CATALOG } from '../model/presets';
-import { applyVehicle, vehicleName } from '../model/vehicles';
+import { applyEvType, applyVehicle, evTypeName, mid, vehicleName } from '../model/vehicles';
 import type { ChargingSourceId, EvVehicle, IceVehicle, Scenario, VehicleBase } from '../model/types';
 import { NumField, Section, TextField } from './fields';
 import { fmtDate, fmtDay, fmtEur, fmtEur2, fmtNum } from './format';
@@ -138,6 +140,7 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
     <Section title={kind === 'ice' ? 'Verbrenner' : 'E-Auto'}>
       <div class={`vehicle vehicle-${kind}`}>
         <CatalogPicker kind={kind} name={v.name} update={update} />
+        {kind === 'ev' && <EvTypePicker name={v.name} update={update} />}
         <TextField label="Modell" value={v.name} onChange={(t) => set((d) => void (d.name = t))} />
         {v.kind === 'ice' && (
           <label class="field">
@@ -267,6 +270,69 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
           </>
         ) : (
           'Übernimmt Preis, WLTP-Verbrauch und Steuerdaten'
+        )}
+      </span>
+    </label>
+  );
+}
+
+/**
+ * Suche in allen E-Autos der Schweizer Typengenehmigung: übernimmt 30-Minuten-Leistung
+ * und Eigengewicht für die Steuer. Preis und Verbrauch muss man selbst eintragen.
+ */
+function EvTypePicker({ name, update }: { name: string; update: Update }) {
+  const [active, setActive] = useState(false);
+  const [query, setQuery] = useState('');
+  const data = useEvTypes(active);
+  const types = data && data !== 'error' ? data.types : [];
+  const current = types.find((t) => evTypeName(t) === name);
+  const pick = (label: string) => {
+    const t = types.find((x) => evTypeName(x) === label);
+    if (!t) return false;
+    update((d) => Object.assign(d, applyEvType(d, t)));
+    setQuery('');
+    return true;
+  };
+
+  return (
+    <label class="field">
+      <span class="field-label">… oder Typengenehmigung (ohne Preis)</span>
+      <input
+        list="ev-types"
+        placeholder={data === 'error' ? 'Liste nicht verfügbar' : 'Marke oder Modell tippen …'}
+        value={query}
+        onFocus={() => setActive(true)}
+        onInput={(e) => {
+          const t = (e.target as HTMLInputElement).value;
+          if (!pick(t)) setQuery(t);
+        }}
+      />
+      <datalist id="ev-types">
+        {types.map((t) => (
+          <option key={t.id} value={evTypeName(t)} />
+        ))}
+      </datalist>
+      <span class="hint">
+        {current && data && data !== 'error' ? (
+          <>
+            30-Minuten-Leistung {fmtNum(current.ratedPowerKw)} kW{current.ratedSummed && ' (Summe der Motoren)'}, Masse{' '}
+            {fmtNum(current.massEuKg[0], 0)}–{fmtNum(current.massEuKg[1], 0)} kg inkl. Fahrer laut{' '}
+            <a href={data.source.url} target="_blank" rel="noopener">
+              {data.source.title}
+            </a>{' '}
+            (Stand {fmtDay(data.updatedAt)}). <strong>Kaufpreis und WLTP-Verbrauch laut Hersteller selbst eintragen.</strong>
+            {current.consumptionWltp && (
+              <>
+                {' '}
+                Verbrauch laut Typengenehmigung {fmtNum(mid(current.consumptionWltp))} kWh/100 km, meist über der Herstellerangabe:{' '}
+                <button type="button" class="link" onClick={() => update((d) => Object.assign(d, applyEvType(d, current, true)))}>
+                  trotzdem übernehmen
+                </button>
+              </>
+            )}
+          </>
+        ) : (
+          'Alle E-Autos mit Schweizer Typengenehmigung seit 2021: übernimmt die Steuerdaten (30-Minuten-Leistung, Gewicht)'
         )}
       </span>
     </label>

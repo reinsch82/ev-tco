@@ -2,8 +2,10 @@ name: Daten aktualisieren
 
 on:
   schedule:
-    # täglich 13:17 UTC – nach der in Österreich nur mittags erlaubten Preiserhöhung
-    - cron: '17 13 * * *'
+    # täglich 13:17 UTC – nach der in Österreich nur mittags erlaubten Preiserhöhung;
+    # samstags eigener Eintrag, weil dann zusätzlich die E-Auto-Typen laufen
+    - cron: '17 13 * * 0-5'
+    - cron: '17 13 * * 6'
   workflow_dispatch:
 
 permissions:
@@ -29,8 +31,13 @@ jobs:
       - run: npm ci
       - name: Spritpreise (E-Control)
         run: npm run data:fuel
+      # ASTRA aktualisiert freitags; samstags oder bei manuellem Start (~450 MB Download)
+      - name: E-Auto-Typen (ASTRA Typengenehmigungen)
+        if: (success() || failure()) && (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 13 * * 6')
+        run: npm run data:ev
       - id: commit
         name: Commit, falls sich etwas geändert hat
+        if: success() || failure()
         run: |
           if git diff --quiet -- public/data; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -39,12 +46,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data
-          git commit -m "Daten: Spritpreise $(date -u +%F)"
+          git commit -m "Daten: Aktualisierung $(date -u +%F)"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
   # Pushes mit GITHUB_TOKEN lösen keine anderen Workflows aus – daher Deploy direkt aufrufen
   deploy:
     needs: update
-    if: needs.update.outputs.changed == 'true'
+    # auch wenn ein Datenschritt fehlschlug, der andere aber neue Daten committet hat
+    if: always() && needs.update.outputs.changed == 'true'
     uses: ./.github/workflows/deploy.yml

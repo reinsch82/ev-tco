@@ -13,7 +13,8 @@
     "vehicle:fetch": "tsx scripts/vehicle-data/fetch.ts",
     "vehicle:text": "tsx scripts/vehicle-data/text.ts",
     "vehicle:render": "tsx scripts/vehicle-data/render.ts",
-    "vehicle:astra": "tsx scripts/vehicle-data/astra-search.ts"
+    "vehicle:astra": "tsx scripts/vehicle-data/astra-search.ts",
+    "data:ev": "tsx scripts/update-ev-types.ts"
   },
   "license": "MIT",
   "devDependencies": {

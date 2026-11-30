@@ -18,6 +18,7 @@ Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“),
 - Verlauf im `localStorage`: Jede Änderung wird nach 2 Sekunden Pause als Snapshot gespeichert (max. 50, angeheftete Einträge bleiben)
 - Teilbarer Link: das gesamte Szenario steckt im URL-Fragment, es wird nichts an einen Server geschickt
 - Tägliche Spritpreise aus dem E-Control-Spritpreisrechner per GitHub Action
+- Fahrzeugkatalog mit Listenpreisen sowie Suche in allen E-Autos der Schweizer Typengenehmigung (30-Minuten-Leistung und Gewicht für die Steuer)
 
 ## Rechenmodell
 
@@ -77,6 +78,7 @@ Gibt der Hersteller eine Spanne an, trägt man sie als `[min, max]` ein. Gerechn
 |---|---|---|
 | Spritpreise | [E-Control Spritpreisrechner API](https://api.e-control.at/sprit/1.0/doc/index.html?url=https://api.e-control.at/sprit/1.0/api-docs%3Fgroup%3Dpublic-api) | täglich 13:17 UTC (`update-data.yml`) |
 | mot. Versicherungssteuer | BMF, im Code hinterlegt | manuell |
+| E-Auto-Typen (30-min-Leistung, Masse) | [ASTRA Typengenehmigungen](https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/), Schweiz, Open Data | samstags (`update-data.yml`) |
 | Fahrzeuge (Preis, WLTP, Leistung, Gewicht) | Preislisten und technische Daten der Hersteller (Österreich), je Modell in `vehicles.json` | manuell per PR |
 
 Achtung: Die Spritpreis-API liefert je Region nur die günstigsten Tankstellen mit Preis. Der ausgewiesene Median liegt daher eher unter dem Durchschnitt.

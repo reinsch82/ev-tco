@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evMotorTax } from './motorTax';
 import { CATALOG, DEFAULT_SCENARIO, PRESETS } from './presets';
 import { computeTco } from './tco';
-import { applyVehicle, type Catalog, type CatalogEv, type CatalogIce, DRIVER_KG, mid, validateCatalog } from './vehicles';
+import { applyEvType, applyVehicle, type Catalog, type CatalogEv, type CatalogIce, DRIVER_KG, type EvType, mid, validateCatalog } from './vehicles';
 
 const ev: CatalogEv = {
   id: 'test-ev',
@@ -104,5 +104,33 @@ describe('applyVehicle', () => {
     expect(s.ev.insurancePerYear).toBe(base.ev.insurancePerYear);
     expect(s.ice).toEqual(base.ice);
     expect(base.ev.name).not.toBe(s.ev.name);
+  });
+});
+
+describe('applyEvType (ASTRA)', () => {
+  const t: EvType = {
+    id: 'bmw-ix1-edrive20-150-68',
+    make: 'BMW',
+    name: 'iX1 eDrive20',
+    maxPowerKw: 150,
+    ratedPowerKw: 68,
+    ratedSummed: false,
+    massEuKg: [1940, 2080],
+    consumptionWltp: [17.3, 17.5],
+    approvals: ['ABC559'],
+  };
+
+  it('übernimmt 30-min-Leistung und Eigengewicht, Preis und Verbrauch bleiben', () => {
+    const s = applyEvType(DEFAULT_SCENARIO, t);
+    expect(s.ev.name).toBe('BMW iX1 eDrive20 (150 kW)');
+    expect(s.ev.powerKw).toBe(68);
+    expect(s.ev.curbWeightKg).toBe(2010 - DRIVER_KG);
+    expect(s.ev.motorTax).toEqual({ mode: 'computed' });
+    expect(s.ev.purchasePrice).toBe(DEFAULT_SCENARIO.ev.purchasePrice);
+    expect(s.ev.consumptionWltp).toBe(DEFAULT_SCENARIO.ev.consumptionWltp);
+  });
+
+  it('Verbrauch nur auf Wunsch', () => {
+    expect(applyEvType(DEFAULT_SCENARIO, t, true).ev.consumptionWltp).toBe(17.4);
   });
 });
