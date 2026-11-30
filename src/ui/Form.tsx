@@ -5,7 +5,7 @@ import { effectiveInsurance, EV_LIABILITY, ICE_LIABILITY, INSURANCE_SOURCES, KAS
 import { evMotorTax, iceMotorTax } from '../model/motorTax';
 import { effectiveResidualPct, EV_OUTLOOK_LABELS, FIRST_DROP, KM_RATE, MAX_DATA_YEARS, RESIDUAL_SOURCES, YEAR_RATE } from '../model/residual';
 import { CATALOG } from '../model/presets';
-import { applyEvType, applyVehicle, evTypeName, mid, vehicleName } from '../model/vehicles';
+import { applyEvType, applyVehicle, evTypeName, mid, PRICE_MAX_AGE_MONTHS, priceAgeMonths, vehicleName } from '../model/vehicles';
 import type { ChargingSourceId, EvResidualOutlook, EvVehicle, IceVehicle, KaskoType, Scenario, VehicleBase } from '../model/types';
 import { Info, NumField, Section, TextField } from './fields';
 import { REPO_URL } from './links';
@@ -337,6 +337,11 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
       <span class="hint">
         {current ? (
           <>
+            {priceAgeMonths(current, new Date()) >= PRICE_MAX_AGE_MONTHS && (
+              <strong class="stale">
+                Preis möglicherweise veraltet: Preisliste {priceAgeMonths(current, new Date())} Monate alt.{' '}
+              </strong>
+            )}
             Herstellerangaben, Mittelwert bei Spannen
             {current.sources.map((src) => (
               <Fragment key={src.url}>

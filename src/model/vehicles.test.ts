@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evMotorTax } from './motorTax';
 import { CATALOG, DEFAULT_SCENARIO, PRESETS } from './presets';
 import { computeTco } from './tco';
-import { applyEvType, applyVehicle, type Catalog, type CatalogEv, type CatalogIce, DRIVER_KG, type EvType, mid, validateCatalog } from './vehicles';
+import { applyEvType, applyVehicle, priceAgeMonths, type Catalog, type CatalogEv, type CatalogIce, DRIVER_KG, type EvType, mid, validateCatalog } from './vehicles';
 
 const ev: CatalogEv = {
   id: 'test-ev',
@@ -132,5 +132,13 @@ describe('applyEvType (ASTRA)', () => {
 
   it('Verbrauch nur auf Wunsch', () => {
     expect(applyEvType(DEFAULT_SCENARIO, t, true).ev.consumptionWltp).toBe(17.4);
+  });
+});
+
+describe('priceAgeMonths', () => {
+  it('zählt Monate seit dem Stand der ersten Quelle', () => {
+    expect(priceAgeMonths(ev, new Date('2026-11-30'))).toBe(0);
+    expect(priceAgeMonths(ev, new Date('2027-05-02'))).toBe(6);
+    expect(priceAgeMonths({ ...ev, sources: [{ ...ev.sources[0]!, date: '2025-01-01' }] }, new Date('2026-11-30'))).toBe(22);
   });
 });

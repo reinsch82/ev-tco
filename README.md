@@ -73,7 +73,7 @@ Ein neues Modell per Pull Request:
 | `massEuKg` | Masse in fahrbereitem Zustand (EU, inkl. 75 kg Fahrer). Für das Eigengewicht werden 75 kg abgezogen |
 | `fuel`, `powerKw`, `co2GPerKm` | nur Verbrenner: `"super"`/`"diesel"`, Leistung des **Verbrennungsmotors**, CO₂ WLTP |
 | `maxPowerKw`, `ratedPowerKw` | nur E-Auto: Spitzenleistung und **30-Minuten-Leistung** (Basis der mot. VersSt) |
-| `sources` | mindestens eine Quelle mit `title`, `url`, `date` (Stand der Preisliste bzw. Abrufdatum) |
+| `sources` | mindestens eine Quelle mit `title`, `url`, `date` (Stand der Preisliste bzw. Abrufdatum). **Die erste Quelle ist die Preisliste**: Ist sie älter als 6 Monate, zeigt der Rechner „Preis möglicherweise veraltet“ |
 | `note` | optional: Abweichungen, Unklarheiten |
 
 Hilfen zum Laden und Auswerten der Preislisten-PDFs: `npm run vehicle:fetch | vehicle:text | vehicle:render`, siehe `scripts/vehicle-data/`.

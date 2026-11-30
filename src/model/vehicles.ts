@@ -72,6 +72,15 @@ const round = (x: number, digits: number) => Math.round(x * 10 ** digits) / 10 *
 
 export const vehicleName = (v: CatalogVehicle): string => `${v.brand} ${v.model} ${v.variant}`;
 
+/** Ab diesem Alter gilt ein Listenpreis als möglicherweise veraltet (Preislisten ändern sich mehrmals im Jahr). */
+export const PRICE_MAX_AGE_MONTHS = 6;
+
+/** Stand der Preisliste = Datum der ersten Quelle (Konvention: erste Quelle ist die Preisliste). */
+export function priceAgeMonths(v: CatalogVehicle, today: Date): number {
+  const d = new Date(v.sources[0]!.date);
+  return (today.getFullYear() - d.getFullYear()) * 12 + (today.getMonth() - d.getMonth());
+}
+
 /**
  * Herstellerdaten eines Katalogmodells in die passende Seite des Szenarios übernehmen.
  * Nutzungsannahmen (Restwert, Wartung, Versicherung, Realaufschlag) bleiben unverändert,
