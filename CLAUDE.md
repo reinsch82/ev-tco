@@ -59,9 +59,12 @@ Stand der Erfahrungen vom 30.11.2026.
 - Spannen als `[min, max]` eintragen. In der Preistabelle steht oft nur der günstigste Wert, die Spanne steht im Technik-Teil.
 - **Verbrenner-kW = Verbrennungsmotor**, nicht die Systemleistung. Bei Mildhybriden zeigt die Preistabelle teils die Systemleistung,
   z. B. 520i 153 kW. Maßgeblich ist „Nennleistung“ unter „Verbrennungsmotor“ im Technik-Teil, beim 520i 140 kW.
-- **E-Auto: 30-Minuten-Leistung** steht bei Stellantis, Hyundai, Ford und Volvo in der österreichischen Preisliste, bei BMW nicht.
-  Fallback ist der ADAC-Autokatalog, Feld „Nennleistung in kW“, unter `adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/<marke>/…`.
-  Fehlt sie überall (z. B. iX5: BMW nennt „425/–“), das Modell weglassen statt die Spitzenleistung einzutragen.
+- **E-Auto: 30-Minuten-Leistung.** Beste Quelle ist der ASTRA-Typengenehmigungsdatensatz (Schweiz, Open Data):
+  `npm run vehicle:astra -- <Marke> <Modell-Regex>`. Der Wert steht dort nicht in `maximumContinuousRatedPower` (fast immer leer),
+  sondern als Freitext in `chRemarks` unter „28)“ („Dreissig-Minuten-Leistung …“), das parst `scripts/vehicle-data/astra.ts`.
+  `maximumNetPower` ist bei E-Autos die Spitzenleistung. Ganz neue Modelle fehlen dort oft (Stand 11/2026: i3/iX3 Neue Klasse, iX5, Puma Gen-E).
+  Danach: österreichische Preisliste (Stellantis, Hyundai, Ford, Volvo; BMW nicht), dann ADAC-Autokatalog, Feld „Nennleistung in kW“.
+  Weichen Quellen ab, in `note` vermerken. Fehlt sie überall (iX5: BMW nennt „425/–“), Modell weglassen statt Spitzenleistung einzutragen.
 - Gewicht: „Leergewicht EG/EU“ enthält 75 kg Fahrer. Ist das unklar (Hyundai „Eigengewicht“, Fiat „Masse minimal“), in `note` vermerken.
 
 **Werkzeuge** (`scripts/vehicle-data/`, Ablage in `.vehicle-data/`, gitignored; braucht installiertes Google Chrome):
@@ -71,6 +74,7 @@ npm run vehicle:fetch -- --bmw X1 i4           # BMW_X1.pdf, BMW_i4.pdf laden
 npm run vehicle:fetch -- <pdf-url> [datei]     # beliebige PDF über Chrome laden
 npm run vehicle:text -- <datei.pdf> > x.txt    # Text zeilenweise, mit „--- Seite n“ und Preisstand
 npm run vehicle:render -- <datei.pdf> <seite>  # Seite als PNG zum Ansehen
+npm run vehicle:astra -- BMW "^iX1"            # ASTRA: kW max, 30-min-Leistung, Masse (lädt ~350 MB beim ersten Mal)
 ```
 
 **Abruf: was funktioniert hat**
@@ -96,6 +100,7 @@ npm run vehicle:render -- <datei.pdf> <seite>  # Seite als PNG zum Ansehen
   (`/regions?includeCities=false`, `/search/gas-stations/by-region?code=&type=PB&fuelType=DIE|SUP`).
 - Artikel-Szenario „100 % öffentlich“: 4.750 € laut Artikel, nachrechenbar nur ohne THG-Prämie (sonst 5.762 €).
 - Fahrzeugkatalog: iX5 fehlt (keine 30-Minuten-Leistung), Fiat-/Jeep-Preise aus Listen von 2025, Abweichung iX1 Website vs. Preisliste ungeklärt.
+  30-min-Leistung widersprüchlich: i7 50 xDrive (ADAC 172 kW, ASTRA eDrive50 125/xDrive60 135), Kona 48,6 kWh (Preisliste 33, ASTRA 26,3), i4 eDrive35 (ADAC 85, ASTRA 80).
   Versicherung/Wartung/Restwert in den Modellvergleichen sind nicht modellabhängig (AustriaTech-Basis).
 - Nicht modelliert: Plug-in-Hybride, Erstzulassung vor 10/2020, Finanzierung/Leasing, NoVA-Berechnung (Kaufpreis wird inkl. NoVA eingegeben).
 

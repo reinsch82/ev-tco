@@ -12,7 +12,8 @@
     "data:fuel": "tsx scripts/update-fuel-prices.ts",
     "vehicle:fetch": "tsx scripts/vehicle-data/fetch.ts",
     "vehicle:text": "tsx scripts/vehicle-data/text.ts",
-    "vehicle:render": "tsx scripts/vehicle-data/render.ts"
+    "vehicle:render": "tsx scripts/vehicle-data/render.ts",
+    "vehicle:astra": "tsx scripts/vehicle-data/astra-search.ts"
   },
   "license": "MIT",
   "devDependencies": {
