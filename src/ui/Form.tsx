@@ -343,37 +343,44 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
  * und Eigengewicht für die Steuer. Preis und Verbrauch muss man selbst eintragen.
  */
 function EvTypePicker({ name, update }: { name: string; update: Update }) {
-  const [active, setActive] = useState(false);
-  const [query, setQuery] = useState('');
-  const data = useEvTypes(active);
+  const data = useEvTypes();
   const types = data && data !== 'error' ? data.types : [];
   const current = types.find((t) => evTypeName(t) === name);
-  const pick = (label: string) => {
-    const t = types.find((x) => evTypeName(x) === label);
-    if (!t) return false;
-    update((d) => Object.assign(d, applyEvType(d, t)));
-    setQuery('');
-    return true;
-  };
+  const [make, setMake] = useState('');
+  const shownMake = make || current?.make || '';
+  const makes = [...new Set(types.map((t) => t.make))];
+  const models = types.filter((t) => t.make === shownMake);
+  const status = data === 'error' ? 'Liste nicht verfügbar' : data ? null : 'Liste wird geladen …';
 
   return (
-    <label class="field">
-      <span class="field-label">… oder Typengenehmigung (ohne Preis)</span>
-      <input
-        list="ev-types"
-        placeholder={data === 'error' ? 'Liste nicht verfügbar' : 'Marke oder Modell tippen …'}
-        value={query}
-        onFocus={() => setActive(true)}
-        onInput={(e) => {
-          const t = (e.target as HTMLInputElement).value;
-          if (!pick(t)) setQuery(t);
-        }}
-      />
-      <datalist id="ev-types">
-        {types.map((t) => (
-          <option key={t.id} value={evTypeName(t)} />
-        ))}
-      </datalist>
+    <div class="field">
+      <span class="field-label">… oder aus der Typengenehmigung (ohne Preis)</span>
+      <div class="pair">
+        <select aria-label="Marke" value={shownMake} disabled={!!status} onChange={(e) => setMake((e.target as HTMLSelectElement).value)}>
+          <option value="">{status ?? `Marke (${makes.length}) …`}</option>
+          {makes.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Modell"
+          value={current?.id ?? ''}
+          disabled={!shownMake}
+          onChange={(e) => {
+            const t = types.find((x) => x.id === (e.target as HTMLSelectElement).value);
+            if (t) update((d) => Object.assign(d, applyEvType(d, t)));
+          }}
+        >
+          <option value="">{shownMake ? `Modell (${models.length}) …` : 'zuerst Marke'}</option>
+          {models.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.name} – {fmtNum(t.maxPowerKw)} kW
+            </option>
+          ))}
+        </select>
+      </div>
       <span class="hint">
         {current && data && data !== 'error' ? (
           <>
@@ -397,7 +404,7 @@ function EvTypePicker({ name, update }: { name: string; update: Update }) {
           'Alle E-Autos mit Schweizer Typengenehmigung seit 2021: übernimmt die Steuerdaten (30-Minuten-Leistung, Gewicht)'
         )}
       </span>
-    </label>
+    </div>
   );
 }
 
