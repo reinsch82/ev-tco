@@ -2,11 +2,12 @@ import { Fragment } from 'preact';
 import { useState } from 'preact/hooks';
 import { useEvTypes } from '../data/evTypes';
 import type { FuelPriceData } from '../data/fuelPrices';
+import { effectiveInsurance, EV_LIABILITY, ICE_LIABILITY, INSURANCE_SOURCES, KASKO_LABELS, KASKO_PCT_OF_PRICE } from '../model/insurance';
 import { evMotorTax, iceMotorTax } from '../model/motorTax';
 import { effectiveResidualPct, EV_OUTLOOK_LABELS, FIRST_DROP, KM_RATE, MAX_DATA_YEARS, RESIDUAL_SOURCES, YEAR_RATE } from '../model/residual';
 import { CATALOG } from '../model/presets';
 import { applyEvType, applyVehicle, evTypeName, mid, vehicleName } from '../model/vehicles';
-import type { ChargingSourceId, EvResidualOutlook, EvVehicle, IceVehicle, Scenario, VehicleBase } from '../model/types';
+import type { ChargingSourceId, EvResidualOutlook, EvVehicle, IceVehicle, KaskoType, Scenario, VehicleBase } from '../model/types';
 import { Info, NumField, Section, TextField } from './fields';
 import { REPO_URL } from './links';
 import { fmtDate, fmtDay, fmtEur, fmtEur2, fmtNum } from './format';
@@ -48,6 +49,7 @@ export function Form({ s, update, fuel }: { s: Scenario; update: Update; fuel: F
       </div>
 
       <ResidualSection s={s} update={update} />
+      <InsuranceSection s={s} update={update} />
 
       <Section title="Energiepreise">
         <div class="grid">
@@ -210,7 +212,36 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
         )}
         <NumField label="Wartung/Service" unit="€/Jahr" step={50} value={v.maintenancePerYear} onChange={(x) => set((d) => void (d.maintenancePerYear = x))} />
         <NumField label="Reifen" unit="€/Jahr" step={50} value={v.tyresPerYear} onChange={(x) => set((d) => void (d.tyresPerYear = x))} />
-        <NumField label="Versicherungsprämie" unit="€/Jahr" step={50} value={v.insurancePerYear} onChange={(x) => set((d) => void (d.insurancePerYear = x))} hint="ohne motorbezogene Versicherungssteuer" />
+        {s.insurance.mode === 'manual' ? (
+          <NumField
+            label={
+              <>
+                Versicherungsprämie
+                <Info title="Versicherung">
+                  <InsuranceExplainer />
+                </Info>
+              </>
+            }
+            unit="€/Jahr"
+            step={50}
+            value={v.insurancePerYear}
+            onChange={(x) => set((d) => void (d.insurancePerYear = x))}
+            hint="ohne motorbezogene Versicherungssteuer"
+          />
+        ) : (
+          <div class="field">
+            <span class="field-label">
+              Versicherungsprämie
+              <Info title="So wird die Prämie geschätzt">
+                <InsuranceExplainer />
+              </Info>
+            </span>
+            <span class="computed">{fmtEur(effectiveInsurance(s, kind))}/Jahr</span>
+            <span class="hint">
+              typischer Wert, {KASKO_LABELS[s.insurance.kasko]}, siehe Abschnitt „Versicherung“
+            </span>
+          </div>
+        )}
 
         <fieldset class="tax">
           <legend>Motorbezogene Versicherungssteuer</legend>
@@ -492,6 +523,103 @@ function ResidualExplainer() {
       <a href={`${REPO_URL}#restwert`} target="_blank" rel="noopener">
         Details
       </a>
+    </>
+  );
+}
+
+/** Versicherung für beide Antriebe gemeinsam: typische Prämie schätzen (insurance.ts) oder je Fahrzeug eingeben. */
+function InsuranceSection({ s, update }: { s: Scenario; update: Update }) {
+  const computed = s.insurance.mode === 'computed';
+  return (
+    <Section title="Versicherung">
+      <div class="residual">
+        <label class="radio">
+          <input type="radio" checked={computed} onChange={() => update((d) => void (d.insurance.mode = 'computed'))} /> typische Prämie schätzen
+        </label>
+        <label class="radio">
+          <input
+            type="radio"
+            checked={!computed}
+            onChange={() =>
+              update((d) => {
+                d.ice.insurancePerYear = Math.round(effectiveInsurance(d, 'ice'));
+                d.ev.insurancePerYear = Math.round(effectiveInsurance(d, 'ev'));
+                d.insurance.mode = 'manual';
+              })
+            }
+          />{' '}
+          eigenes Angebot eingeben
+        </label>
+        {computed && (
+          <>
+            <label class="field">
+              <span class="field-label">Umfang</span>
+              <select value={s.insurance.kasko} onChange={(e) => update((d) => void (d.insurance.kasko = (e.target as HTMLSelectElement).value as KaskoType))}>
+                {(Object.keys(KASKO_LABELS) as KaskoType[]).map((k) => (
+                  <option key={k} value={k}>
+                    {KASKO_LABELS[k]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p class="small">
+              Verbrenner {fmtEur(effectiveInsurance(s, 'ice'))}, E-Auto {fmtEur(effectiveInsurance(s, 'ev'))} pro Jahr, ohne motorbezogene
+              Steuer. Die eigene Prämie hängt stark von Bonus-Malus, Wohnort und Versicherer ab – ein Angebot einzuholen lohnt sich.
+            </p>
+            <p class="small muted">
+              Wie wird geschätzt?
+              <Info title="So wird die Prämie geschätzt">
+                <InsuranceExplainer />
+              </Info>
+            </p>
+          </>
+        )}
+      </div>
+    </Section>
+  );
+}
+
+/** Erklärung zur Prämienschätzung; Zahlen kommen direkt aus insurance.ts. */
+function InsuranceExplainer() {
+  return (
+    <>
+      <strong>Typische Jahresprämie für einen Neuwagen</strong> mit niedriger Bonus-Malus-Stufe, inkl. 11 % Versicherungssteuer, ohne
+      motorbezogene Versicherungssteuer (die wird separat berechnet).
+      <table>
+        <tbody>
+          <tr>
+            <td>Haftpflicht Verbrenner</td>
+            <td>
+              {fmtEur(ICE_LIABILITY.base)} × (1 + {fmtNum(ICE_LIABILITY.perKwAbove100 * 100, 1)} % je kW über 100), −
+              {fmtNum(ICE_LIABILITY.ecoDiscount * 100, 0)} % unter {ICE_LIABILITY.ecoCo2Below} g CO₂/km; begrenzt auf {fmtEur(ICE_LIABILITY.clamp[0])}–
+              {fmtEur(ICE_LIABILITY.clamp[1])}
+            </td>
+          </tr>
+          <tr>
+            <td>Haftpflicht E-Auto</td>
+            <td>
+              {fmtEur(EV_LIABILITY.base)} + {fmtEur2(EV_LIABILITY.perKgAbove1500)} je kg Eigengewicht über 1.500 kg; begrenzt auf{' '}
+              {fmtEur(EV_LIABILITY.clamp[0])}–{fmtEur(EV_LIABILITY.clamp[1])}. E-Autos werden nach Gewicht eingestuft, nicht nach kW.
+            </td>
+          </tr>
+          <tr>
+            <td>Vollkasko</td>
+            <td>{fmtNum(KASKO_PCT_OF_PRICE.full, 1)} % des Kaufpreises pro Jahr, für beide Antriebe gleich</td>
+          </tr>
+          <tr>
+            <td>Teilkasko</td>
+            <td>{fmtNum(KASKO_PCT_OF_PRICE.partial, 2)} % des Kaufpreises pro Jahr (grob)</td>
+          </tr>
+        </tbody>
+      </table>
+      <strong>Quellen:</strong> Haftpflicht kalibriert auf acht Modelle im <SourceLink src={INSURANCE_SOURCES.oeamtcTco} /> (Generali-Tarif,
+      Steuer herausgerechnet), Einstufung nach <SourceLink src={INSURANCE_SOURCES.oeamtcTariff} />, Gegenprobe Ø 293 € je Fahrzeug laut{' '}
+      <SourceLink src={INSURANCE_SOURCES.vvo} />. Kasko nach <SourceLink src={INSURANCE_SOURCES.vki} />: Ø der fünf günstigsten Angebote 2,2–3,3 %
+      des Listenpreises.
+      <br />
+      <strong>Grenzen:</strong> Die E-Auto-Formel stützt sich auf nur vier Modelle. Zwischen Versicherern liegt beim selben Auto oft mehr als
+      Faktor 3; mit Bonus-Malus und Wohnort streut die eigene Prämie etwa zwischen 60 % und 200 % dieses Werts. Ob E-Autos in der Kasko
+      teurer sind, ist mangels Daten offen.
     </>
   );
 }

@@ -1,5 +1,4 @@
 import catalogJson from '../data/vehicles.json';
-import { evMotorTax, iceMotorTax } from './motorTax';
 import type { ChargingSource, Scenario } from './types';
 import { applyVehicle, type Catalog } from './vehicles';
 
@@ -55,6 +54,8 @@ const austriaTech: Scenario = {
   discountRatePct: 0,
   // Studie rechnet ohne Restwert
   residual: { mode: 'manual', evOutlook: 'base' },
+  // Studie: Versicherung pauschal inkl. Steuer
+  insurance: { mode: 'manual', kasko: 'none' },
   ice: {
     kind: 'ice',
     name: 'Kleinwagen Benzin (Clio/Polo)',
@@ -90,18 +91,13 @@ const austriaTech: Scenario = {
 /**
  * Basis für Modellvergleiche: Nutzung, Energiepreise und Lademix wie AustriaTech-Basis,
  * damit sich die Vergleiche nur im Fahrzeug unterscheiden. Restwert aus Alter und km
- * (residual.ts, mittlere Aussicht). Die mot. VersSt wird berechnet;
- * die Studien-Prämien (inkl. Steuer) werden dafür um die Steuer der Studien-Fahrzeuge
- * bereinigt (≈ 350 € Verbrenner, 380 € E-Auto). Nicht modellabhängig – bei teureren
- * Autos ist die Prämie höher.
+ * (residual.ts, mittlere Aussicht). Mot. VersSt und Haftpflichtprämie (insurance.ts) werden
+ * aus den Fahrzeugdaten berechnet; Kasko ist nicht enthalten.
  */
 const comparisonBase: Scenario = (() => {
   const s = structuredClone(austriaTech);
-  const iceTax = iceMotorTax(s.ice.powerKw, s.ice.co2GPerKm, s.firstRegistrationYear).perYear;
-  const evTax = evMotorTax(s.ev.powerKw, s.ev.curbWeightKg).perYear;
-  s.ice.insurancePerYear = Math.round((s.ice.insurancePerYear - iceTax) / 10) * 10;
-  s.ev.insurancePerYear = Math.round((s.ev.insurancePerYear - evTax) / 10) * 10;
   s.residual = { mode: 'computed', evOutlook: 'base' };
+  s.insurance = { mode: 'computed', kasko: 'none' };
   return s;
 })();
 

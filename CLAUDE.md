@@ -20,6 +20,7 @@ Grundsätze:
   - `motorTax.ts`: mot. VersSt nach BMF. Abzugstabelle Verbrenner nur 2020–2027 hinterlegt, spätere Jahre werden mit Warnung geklemmt
   - `residual.ts`: Restwert = b·e^(−k·J)·e^(−m·km/10.000), Parameter mit Quellen im Kommentar. Default-Szenario (AustriaTech) bleibt `manual` mit 0 %,
     Modellvergleiche `computed`. Sensitivität stellt beim Variieren auf `manual` um und hält die andere Seite fest
+  - `insurance.ts`: typische Prämie (Haftpflicht + optional Kasko), gleiches Muster wie `residual.ts`: Default `manual`, Modellvergleiche `computed`
   - `vehicles.ts`: Katalog aus `src/data/vehicles.json` (von Hand gepflegt, per PR erweiterbar). Spannen → Mittelwert, EV-Eigengewicht = EU-Masse − 75 kg, Steuer auf „berechnen“
   - `sensitivity.ts`: Tornado ±20 % und Schwellenwert per Bisektion (setzt Monotonie im `range()` voraus)
 - `src/state/`: localStorage-Historie und URL-Hash (`#s=` base64url-JSON). `normalizeScenario` ist die einzige Eintrittsstelle für fremde Daten. Neue Felder bekommen dort automatisch Defaults.

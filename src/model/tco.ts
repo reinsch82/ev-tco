@@ -1,4 +1,5 @@
 import { evMotorTax, iceMotorTax } from './motorTax';
+import { effectiveInsurance } from './insurance';
 import { effectiveResidualPct, MAX_DATA_YEARS } from './residual';
 import type { CostBreakdown, EvVehicle, IceVehicle, Scenario, TcoResult, VehicleResult, YearRow } from './types';
 
@@ -75,6 +76,8 @@ export function computeTco(s: Scenario): TcoResult {
   const electricity = blendedElectricityPrice(s);
   const iceTax = motorTaxPerYear(s, s.ice, warnings);
   const evTax = motorTaxPerYear(s, s.ev, warnings);
+  const iceInsurance = effectiveInsurance(s, 'ice');
+  const evInsurance = effectiveInsurance(s, 'ev');
   const iceResidualPct = effectiveResidualPct(s, 'ice');
   const evResidualPct = effectiveResidualPct(s, 'ev');
   if (s.residual.mode === 'computed' && years > MAX_DATA_YEARS) {
@@ -101,13 +104,13 @@ export function computeTco(s: Scenario): TcoResult {
       ice.energy = hundreds * iceConsumption * fuelPrice * d;
       ice.maintenance = s.ice.maintenancePerYear * d;
       ice.tyres = s.ice.tyresPerYear * d;
-      ice.insurance = s.ice.insurancePerYear * d;
+      ice.insurance = iceInsurance * d;
       ice.motorTax = iceTax * d;
 
       ev.energy = hundreds * evConsumption * elPrice * d;
       ev.maintenance = s.ev.maintenancePerYear * d;
       ev.tyres = s.ev.tyresPerYear * d;
-      ev.insurance = s.ev.insurancePerYear * d;
+      ev.insurance = evInsurance * d;
       ev.motorTax = evTax * d;
       ev.thgBonus = -s.thgBonusPerYear * d;
 

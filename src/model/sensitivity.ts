@@ -1,3 +1,4 @@
+import { effectiveInsurance } from './insurance';
 import { effectiveResidualPct } from './residual';
 import { computeTco } from './tco';
 import type { ChargingSourceId, Scenario } from './types';
@@ -88,6 +89,25 @@ const residual = (kind: 'ice' | 'ev', label: string): Parameter => ({
   range: () => [0, 100],
 });
 
+/** Versicherung: wie Restwert – im Modus „berechnen“ auf „manuell“ umstellen, andere Seite festhalten. */
+const insurance = (kind: 'ice' | 'ev', label: string): Parameter => ({
+  id: `${kind}.insurance`,
+  label,
+  unit: '€/Jahr',
+  get: (s) => effectiveInsurance(s, kind),
+  set: (s, v) => {
+    const n = clone(s);
+    if (n.insurance.mode === 'computed') {
+      n.ice.insurancePerYear = effectiveInsurance(s, 'ice');
+      n.ev.insurancePerYear = effectiveInsurance(s, 'ev');
+      n.insurance.mode = 'manual';
+    }
+    n[kind].insurancePerYear = v;
+    return n;
+  },
+  range: () => [0, 10000],
+});
+
 const at = <T extends object>(obj: T, key: keyof T & string) => ({ obj: obj as Record<string, unknown>, key });
 
 export const PARAMETERS: Parameter[] = [
@@ -105,8 +125,8 @@ export const PARAMETERS: Parameter[] = [
   simple('ev.consumption', 'Verbrauch E-Auto (WLTP)', 'kWh/100 km', (s) => at(s.ev, 'consumptionWltp'), () => [0, 60]),
   simple('ice.maintenance', 'Wartung Verbrenner', '€/Jahr', (s) => at(s.ice, 'maintenancePerYear'), () => [0, 5000]),
   simple('ev.maintenance', 'Wartung E-Auto', '€/Jahr', (s) => at(s.ev, 'maintenancePerYear'), () => [0, 5000]),
-  simple('ice.insurance', 'Versicherung Verbrenner', '€/Jahr', (s) => at(s.ice, 'insurancePerYear'), () => [0, 10000]),
-  simple('ev.insurance', 'Versicherung E-Auto', '€/Jahr', (s) => at(s.ev, 'insurancePerYear'), () => [0, 10000]),
+  insurance('ice', 'Versicherung Verbrenner'),
+  insurance('ev', 'Versicherung E-Auto'),
   simple('years', 'Haltedauer', 'Jahre', (s) => at(s, 'years'), () => [1, 30]),
 ];
 

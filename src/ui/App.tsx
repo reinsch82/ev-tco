@@ -143,7 +143,7 @@ export function App() {
       <footer class="muted small">
         <p>
           Vorlagen: {PRESETS.filter((p) => p.group === 'study').map((p) => p.description).join(' ')} Modellvergleiche: Listenpreise und
-          WLTP-Werte laut Hersteller, Restwert aus Haltedauer und km berechnet, übrige Annahmen wie AustriaTech-Basis. Motorbezogene Versicherungssteuer nach{' '}
+          WLTP-Werte laut Hersteller, Restwert und Haftpflichtprämie geschätzt (ohne Kasko), übrige Annahmen wie AustriaTech-Basis. Motorbezogene Versicherungssteuer nach{' '}
           <a href="https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html">BMF</a>, Pkw ab
           Erstzulassung 10/2020. Alle Angaben ohne Gewähr. Deine Eingaben bleiben in diesem Browser.
         </p>

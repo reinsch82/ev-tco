@@ -33,6 +33,7 @@ Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“),
 | `tco.ts` | Jahr 0: Kauf (+ Wallbox); Jahr 1..n: laufende Kosten mit Preissteigerung; Jahr n: Restwert als Erlös |
 | `motorTax.ts` | mot. Versicherungssteuer nach VersStG / [BMF](https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html) |
 | `residual.ts` | Restwert = b · e^(−k·Jahre) · e^(−m·km/10.000), kalibriert auf ÖAMTC/Eurotax (AT, 5 Jahre), drei Aussichten fürs E-Auto |
+| `insurance.ts` | typische Prämie: Haftpflicht nach kW (Verbrenner) bzw. Eigengewicht (E-Auto), optional Kasko in % des Kaufpreises |
 | `sensitivity.ts` | Tornado (±20 %) und Schwellenwertsuche per Bisektion |
 | `presets.ts` | Vorlagen mit Quellenangabe, Modellvergleiche aus dem Katalog |
 | `vehicles.ts` | Fahrzeugkatalog: Validierung, Übernahme ins Szenario |
@@ -94,6 +95,19 @@ Es gibt keine offenen Gebrauchtwagendaten, an die man rechtlich sauber ein eigen
 | E-Auto optimistisch | 0,135 | T&E 2026: bereinigt nur 2,6 Prozentpunkte Abstand zum Benziner |
 
 Über 5 Jahre ist das eine Fortschreibung ohne Marktdaten; der Rechner weist darauf hin.
+
+### Versicherung
+
+Typische Jahresprämie für einen Neuwagen (inkl. 11 % Versicherungssteuer, ohne motorbezogene Steuer), `insurance.ts`:
+
+| Teil | Formel | Quelle |
+|---|---|---|
+| Haftpflicht Verbrenner | 300 € × (1 + 0,4 % je kW über 100), −10 % unter 121 g CO₂/km | kalibriert auf 4 Verbrenner im ÖAMTC-TCO-Vergleich 2026 (Generali-Tarif), Einstufung nach kW laut ÖAMTC-Folder 03/2026 |
+| Haftpflicht E-Auto | 250 € + 0,20 € je kg Eigengewicht über 1.500 kg | 4 E-Autos aus derselben Quelle; ÖAMTC/Generali stuft E-Autos nach Eigengewicht ein |
+| Vollkasko | 2,5 % des Kaufpreises pro Jahr | VKI/durchblicker 2024: Ø der 5 günstigsten Angebote 2,2–3,3 % |
+| Teilkasko | ≈ 0,9 % des Kaufpreises | grob aus Ab-Preisen |
+
+Gegenprobe: VVO 2025 Ø 293 € Haftpflicht je Fahrzeug. Die eigene Prämie streut stark (Bonus-Malus, Wohnort, Versicherer).
 
 ## Datenquellen
 

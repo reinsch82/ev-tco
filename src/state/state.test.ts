@@ -29,6 +29,11 @@ describe('normalizeScenario', () => {
     });
   });
 
+  it('alte Szenarien ohne Versicherungs-Modus bleiben manuell', () => {
+    expect(normalizeScenario({ version: 1 })!.insurance).toEqual({ mode: 'manual', kasko: 'none' });
+    expect(normalizeScenario({ version: 1, insurance: { mode: 'computed', kasko: 'gold' } })!.insurance).toEqual({ mode: 'computed', kasko: 'none' });
+  });
+
   it('füllt fehlende Felder auf und verwirft falsche Typen', () => {
     const s = normalizeScenario({ version: 1, kmPerYear: 20000, years: 'zehn', ev: { purchasePrice: 35000 } })!;
     expect(s.kmPerYear).toBe(20000);

@@ -19,7 +19,7 @@ export interface VehicleBase {
   residualValuePct: number;
   maintenancePerYear: number;
   tyresPerYear: number;
-  /** Haftpflicht/Kasko-Prämie ohne motorbezogene Versicherungssteuer */
+  /** Haftpflicht/Kasko-Prämie ohne motorbezogene Versicherungssteuer (nur bei insurance.mode = manual) */
   insurancePerYear: number;
   motorTax: MotorTaxInput;
   /** Verbrenner: Leistung des Verbrennungsmotors; E-Auto: Nenndauerleistung (30-min) laut Zulassungsschein */
@@ -68,6 +68,14 @@ export interface ResidualSettings {
   evOutlook: EvResidualOutlook;
 }
 
+export type KaskoType = 'none' | 'partial' | 'full';
+
+export interface InsuranceSettings {
+  /** computed: typische Prämie aus kW bzw. Gewicht und Preis (insurance.ts); manual: insurancePerYear je Fahrzeug */
+  mode: 'computed' | 'manual';
+  kasko: KaskoType;
+}
+
 export interface Scenario {
   /** Schema-Version für localStorage/URL-Migration */
   version: 1;
@@ -87,6 +95,7 @@ export interface Scenario {
   /** Kalkulationszins für Barwert in %; 0 = nominale Summe */
   discountRatePct: number;
   residual: ResidualSettings;
+  insurance: InsuranceSettings;
   ice: IceVehicle;
   ev: EvVehicle;
 }
