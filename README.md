@@ -66,6 +66,8 @@ Ein neues Modell per Pull Request:
 | `sources` | mindestens eine Quelle mit `title`, `url`, `date` (Stand der Preisliste bzw. Abrufdatum) |
 | `note` | optional: Abweichungen, Unklarheiten |
 
+Hilfen zum Laden und Auswerten der Preislisten-PDFs: `npm run vehicle:fetch | vehicle:text | vehicle:render`, siehe `scripts/vehicle-data/`.
+
 Gibt der Hersteller eine Spanne an, trägt man sie als `[min, max]` ein. Gerechnet wird mit dem Mittelwert.
 `npm test` prüft den Katalog: eindeutige IDs, gültige Referenzen, plausible Wertebereiche und Quellen.
 

@@ -46,7 +46,7 @@ Vor jedem Commit müssen `npm run typecheck && npm test` grün sein.
 - UI-Texte und Code-Kommentare auf Deutsch (österreichisch: „Jänner“, „heuer“ ok), Bezeichner auf Englisch.
 - Beträge in Euro brutto, Prozent als Zahl (20 = 20 %).
 - Zahlen in der UI über `src/ui/format.ts` (de-AT).
-- Keine zusätzlichen Runtime-Dependencies ohne guten Grund (Bundle derzeit ~17 kB gzip).
+- Keine zusätzlichen Runtime-Dependencies ohne guten Grund (Bundle derzeit ~22 kB gzip, davon Fahrzeugkatalog ~4 kB).
 
 ## Fahrzeugdaten beschaffen (`src/data/vehicles.json`)
 
@@ -64,11 +64,19 @@ Stand der Erfahrungen vom 30.11.2026.
   Fehlt sie überall (z. B. iX5: BMW nennt „425/–“), das Modell weglassen statt die Spitzenleistung einzutragen.
 - Gewicht: „Leergewicht EG/EU“ enthält 75 kg Fahrer. Ist das unklar (Hyundai „Eigengewicht“, Fiat „Masse minimal“), in `note` vermerken.
 
+**Werkzeuge** (`scripts/vehicle-data/`, Ablage in `.vehicle-data/`, gitignored; braucht installiertes Google Chrome):
+```sh
+npm run vehicle:fetch -- --bmw                 # aktuelle BMW-Preislisten auflisten
+npm run vehicle:fetch -- --bmw X1 i4           # BMW_X1.pdf, BMW_i4.pdf laden
+npm run vehicle:fetch -- <pdf-url> [datei]     # beliebige PDF über Chrome laden
+npm run vehicle:text -- <datei.pdf> > x.txt    # Text zeilenweise, mit „--- Seite n“ und Preisstand
+npm run vehicle:render -- <datei.pdf> <seite>  # Seite als PNG zum Ansehen
+```
+
 **Abruf: was funktioniert hat**
 - **curl/WebFetch werden blockiert** bei bmw.at (Timeout), citroen.at, fiat.at, peugeot.at, opel.at und jeep.at (403).
-- **bmw.at klappt mit echtem Chrome im Headless-Modus:** `playwright-core` (nur im Scratchpad installieren, keine Projekt-Dependency) mit
-  `chromium.launch({ channel: 'chrome' })`. Zuerst die Seite laden, dann `context.request.get(pdfUrl)`.
-  Die aktuellen PDF-Links mit Asset-Suffix stehen auf https://www.bmw.at/de/topics/details/pricelist-brochure-download.html
+- **bmw.at klappt mit echtem Chrome im Headless-Modus** (`vehicle:fetch`): Zuerst eine Seite der Domain laden, dann
+  `context.request.get(pdfUrl)`. Die aktuellen PDF-Links mit Asset-Suffix stehen auf https://www.bmw.at/de/topics/details/pricelist-brochure-download.html
   (`a[href*="pricelists"]`). Die URLs ändern sich mit jeder Preisliste.
 - **Stellantis-Marken:** Preislisten-PDFs über die Wayback Machine (`web.archive.org/web/<timestamp>/<original-url>`).
   Sie sind oft Monate alt. Im Zweifel den Nutzer bitten, die aktuelle PDF-URL aus dem Browser zu kopieren.
@@ -77,9 +85,9 @@ Stand der Erfahrungen vom 30.11.2026.
 - Nicht gefunden: aktuelle AT-Preise für Peugeot 208, Opel Corsa, Fiat 500, Mercedes (403), Kia Niro (keine Liste).
 
 **PDFs auswerten**
-- Kein poppler/pypdf vorhanden. Text mit `pdfjs-dist` (legacy build) in Node extrahieren und Textstücke nach y-Koordinate zu Zeilen gruppieren.
-- Manche BMW-Preistabellen (i4, X5, iX4) nutzen eine Symbolschrift, die Zahlen kommen als Müll heraus. Dann die Seite mit pdf.js in Chrome
-  auf ein Canvas rendern, einen Screenshot machen und das Bild lesen. Mehrspaltige Technik-Tabellen immer gegen die Spaltenköpfe prüfen.
+- `vehicle:text` (pdf.js, Zeilen nach y-Koordinate gruppiert, Logik getestet in `pdfRows.ts`).
+- Manche BMW-Preistabellen (i4, X5, iX4) nutzen eine Symbolschrift, die Zahlen kommen als Müll heraus. Dann die Seite mit
+  `vehicle:render` als Bild ausgeben und lesen. Mehrspaltige Technik-Tabellen immer gegen die Spaltenköpfe prüfen.
 - Nach dem Eintragen die Steuer für ein Modell von Hand nachrechnen und alle Vergleiche auf Plausibilität durchsehen (Vorteil, Break-even).
 
 ## Offene Punkte / bekannte Lücken
