@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evMotorTax, iceMotorTax } from './motorTax';
 import { PRESETS } from './presets';
 import { PARAMETERS, threshold, tornado } from './sensitivity';
-import { blendedElectricityPrice, computeTco } from './tco';
+import { blendedElectricityPrice, computeTco, sumBreakdown } from './tco';
 import type { Scenario } from './types';
 
 const preset = (id: string): Scenario => structuredClone(PRESETS.find((p) => p.id === id)!.scenario);
@@ -90,12 +90,22 @@ describe('TCO', () => {
     expect(base.advantageEv - computeTco(s).advantageEv).toBeCloseTo(396, 6);
   });
 
-  it('Abzinsung verringert künftige Kosten', () => {
+  it('entgangene Zinsen: Summe = Endwert der Zahlungen, Reihung wie beim Barwert', () => {
+    const plain = computeTco(preset('austriatech'));
     const s = preset('austriatech');
     s.discountRatePct = 3;
     const r = computeTco(s);
-    expect(r.ice.total).toBeLessThan(50_622);
-    expect(r.rows[0]!.ice.purchase).toBe(23_050);
+    const n = plain.rows.length - 1;
+    const endValue = (k: 'ice' | 'ev') =>
+      plain.rows.reduce((a, row) => a + sumBreakdown(row[k]) * Math.pow(1.03, n - row.year), 0);
+    expect(r.ice.total).toBeGreaterThan(plain.ice.total);
+    expect(r.ice.total).toBeCloseTo(endValue('ice'), 6);
+    expect(r.ev.total).toBeCloseTo(endValue('ev'), 6);
+    expect(r.ice.breakdown.interest).toBeCloseTo(r.ice.total - plain.ice.total, 6);
+    expect(r.rows[1]!.ev.interest).toBeCloseTo(0.03 * (s.ev.purchasePrice + s.wallboxCost), 6);
+    // E-Auto ist vorne teurer → Break-even später, Vorteil in heutigem Geld kleiner
+    expect(r.breakEvenYear!).toBeGreaterThan(plain.breakEvenYear!);
+    expect(r.advantageEv / Math.pow(1.03, n)).toBeLessThan(plain.advantageEv);
   });
 
   it('berechnete mot. VersSt wird jährlich angesetzt', () => {

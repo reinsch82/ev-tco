@@ -17,7 +17,7 @@ Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“),
 - Motorbezogene Versicherungssteuer wird aus kW, CO₂ bzw. Eigengewicht berechnet (Pkw ab Erstzulassung 10/2020, E-Autos seit 4/2025)
 - Lademix aus fünf Ladearten mit eigenen Preisen
 - Restwert aus Haltedauer und Fahrleistung berechnet (mit Quellen, drei Aussichten fürs E-Auto) oder je Fahrzeug eingegeben
-- Preissteigerungen, optionaler Kalkulationszins (Barwert)
+- Preissteigerungen, optional entgangene Zinsen auf das gebundene Geld (Opportunitätskosten)
 - Verlauf im `localStorage`: Jede Änderung wird nach 2 Sekunden Pause als Snapshot gespeichert (max. 50, angeheftete Einträge bleiben)
 - Teilbarer Link: das gesamte Szenario steckt im URL-Fragment, es wird nichts an einen Server geschickt
 - Tägliche Spritpreise aus dem E-Control-Spritpreisrechner per GitHub Action

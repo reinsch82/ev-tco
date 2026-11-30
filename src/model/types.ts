@@ -92,7 +92,7 @@ export interface Scenario {
   wallboxCost: number;
   /** THG-Prämie pro Jahr (nur E-Auto) */
   thgBonusPerYear: number;
-  /** Kalkulationszins für Barwert in %; 0 = nominale Summe */
+  /** Zinssatz für entgangene Zinsen (Opportunitätskosten) in %; 0 = einfache Summe. Name aus Kompatibilität mit gespeicherten Szenarien */
   discountRatePct: number;
   residual: ResidualSettings;
   insurance: InsuranceSettings;
@@ -111,6 +111,8 @@ export interface CostBreakdown {
   wallbox: number;
   /** negativer Betrag: Erlös aus Wiederverkauf */
   residual: number;
+  /** entgangene Zinsen auf das gebundene Geld (Opportunitätskosten) */
+  interest: number;
 }
 
 export type CostCategory = keyof CostBreakdown;

@@ -121,16 +121,43 @@ export function Form({ s, update, fuel }: { s: Scenario; update: Update; fuel: F
       <Section title="Finanzielles" open={false}>
         <div class="grid">
           <NumField
-            label="Kalkulationszins"
-            unit="%"
+            label={
+              <>
+                Zinssatz (entgangene Zinsen)
+                <Info title="Warum Zinsen?">
+                  <InterestExplainer />
+                </Info>
+              </>
+            }
+            unit="% pro Jahr"
             step={0.5}
             value={s.discountRatePct}
             onChange={(v) => update((d) => void (d.discountRatePct = v))}
-            hint="Zinsen, die man mit dem Geld sonst bekäme. 0 = einfache Summe"
+            hint="Sparzins, erwartete Rendite oder Kreditzins. 0 = einfache Summe ohne Zinsen"
           />
         </div>
       </Section>
     </div>
+  );
+}
+
+function InterestExplainer() {
+  return (
+    <>
+      <p>
+        E-Auto und Verbrenner kosten ihr Geld zu verschiedenen Zeitpunkten: Das E-Auto meist mehr beim Kauf, dafür weniger im Betrieb.
+        Geld, das im Auto steckt, bringt keine Zinsen – oder kostet Kreditzinsen, wenn man finanziert.
+      </p>
+      <p>
+        Gerechnet wird jedes Jahr der Zinssatz auf alles, was bis dahin für das Auto ausgegeben wurde (Kaufpreis plus laufende Kosten),
+        als Kostenzeile „Entgangene Zinsen“. Die Summe ist also das, was am Ende der Haltedauer auf dem Konto fehlt.
+      </p>
+      <p>
+        Umgekehrt tragen auch die jährlichen Ersparnisse Zinsen. Unterm Strich verschiebt ein höherer Zinssatz den Break-even des Autos,
+        das beim Kauf teurer ist, nach hinten. Der Vorteil in Euro am Ende kann trotzdem wachsen, weil alle Beträge Euro am Ende der
+        Haltedauer sind, nicht heutige.
+      </p>
+    </>
   );
 }
 

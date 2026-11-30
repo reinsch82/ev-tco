@@ -13,10 +13,11 @@ const emptyBreakdown = (): CostBreakdown => ({
   thgBonus: 0,
   wallbox: 0,
   residual: 0,
+  interest: 0,
 });
 
 export const sumBreakdown = (b: CostBreakdown): number =>
-  b.purchase + b.energy + b.maintenance + b.tyres + b.insurance + b.motorTax + b.thgBonus + b.wallbox + b.residual;
+  b.purchase + b.energy + b.maintenance + b.tyres + b.insurance + b.motorTax + b.thgBonus + b.wallbox + b.residual + b.interest;
 
 function addInto(target: CostBreakdown, add: CostBreakdown): void {
   for (const k of Object.keys(target) as (keyof CostBreakdown)[]) target[k] += add[k];
@@ -55,12 +56,14 @@ function motorTaxPerYear(s: Scenario, v: IceVehicle | EvVehicle, warnings: strin
  *  - Jahr 1..n: Energie, Wartung, Reifen, Versicherung, mot. VersSt, THG-Prämie
  *  - Jahr n: Restwert als Erlös (berechnet aus Alter/km oder manuell, siehe residual.ts)
  *  - Energiepreise wachsen jährlich mit der angegebenen Rate (Jahr 1 = Ausgangspreis)
- *  - optional Abzinsung mit Kalkulationszins (Barwert)
+ *  - optional entgangene Zinsen (Opportunitätskosten): Jedes Jahr wird der Zins auf das bis dahin
+ *    gebundene Geld (kumulierte Kosten) als eigene Kostenzeile angesetzt. Die Summe ist damit der
+ *    Endwert am Ende der Haltedauer (= Barwert · (1+r)^n); Reihung und Break-even wie beim Barwert.
  */
 export function computeTco(s: Scenario): TcoResult {
   const warnings: string[] = [];
   const years = Math.max(1, Math.round(s.years));
-  const discount = (y: number) => 1 / Math.pow(1 + s.discountRatePct / 100, y);
+  const rate = s.discountRatePct / 100;
 
   const shareSum = s.charging.reduce((a, c) => a + c.sharePct, 0);
   if (Math.abs(shareSum - 100) > 0.5) {
@@ -91,7 +94,7 @@ export function computeTco(s: Scenario): TcoResult {
   for (let y = 0; y <= years; y++) {
     const ice = emptyBreakdown();
     const ev = emptyBreakdown();
-    const d = discount(y);
+    const prev = rows[rows.length - 1];
     if (y === 0) {
       ice.purchase = s.ice.purchasePrice;
       ev.purchase = s.ev.purchasePrice;
@@ -101,27 +104,28 @@ export function computeTco(s: Scenario): TcoResult {
       const elPrice = electricity * Math.pow(1 + s.electricityPriceGrowthPct / 100, y - 1);
       const hundreds = s.kmPerYear / 100;
 
-      ice.energy = hundreds * iceConsumption * fuelPrice * d;
-      ice.maintenance = s.ice.maintenancePerYear * d;
-      ice.tyres = s.ice.tyresPerYear * d;
-      ice.insurance = iceInsurance * d;
-      ice.motorTax = iceTax * d;
+      ice.energy = hundreds * iceConsumption * fuelPrice;
+      ice.maintenance = s.ice.maintenancePerYear;
+      ice.tyres = s.ice.tyresPerYear;
+      ice.insurance = iceInsurance;
+      ice.motorTax = iceTax;
 
-      ev.energy = hundreds * evConsumption * elPrice * d;
-      ev.maintenance = s.ev.maintenancePerYear * d;
-      ev.tyres = s.ev.tyresPerYear * d;
-      ev.insurance = evInsurance * d;
-      ev.motorTax = evTax * d;
-      ev.thgBonus = -s.thgBonusPerYear * d;
+      ev.energy = hundreds * evConsumption * elPrice;
+      ev.maintenance = s.ev.maintenancePerYear;
+      ev.tyres = s.ev.tyresPerYear;
+      ev.insurance = evInsurance;
+      ev.motorTax = evTax;
+      ev.thgBonus = -s.thgBonusPerYear;
 
       if (y === years) {
-        ice.residual = -s.ice.purchasePrice * (iceResidualPct / 100) * d;
-        ev.residual = -s.ev.purchasePrice * (evResidualPct / 100) * d;
+        ice.residual = -s.ice.purchasePrice * (iceResidualPct / 100);
+        ev.residual = -s.ev.purchasePrice * (evResidualPct / 100);
       }
+      ice.interest = rate * prev!.iceCumulative;
+      ev.interest = rate * prev!.evCumulative;
     }
     addInto(iceTotal, ice);
     addInto(evTotal, ev);
-    const prev = rows[rows.length - 1];
     rows.push({
       year: y,
       ice,

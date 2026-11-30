@@ -14,6 +14,7 @@ const CATEGORY_LABELS: [CostCategory, string][] = [
   ['motorTax', 'Mot. Versicherungssteuer'],
   ['wallbox', 'Wallbox'],
   ['thgBonus', 'THG-Prämie'],
+  ['interest', 'Entgangene Zinsen'],
 ];
 
 const TORNADO_DELTA = 0.2;
@@ -32,7 +33,7 @@ export function Results({ s, r }: { s: Scenario; r: TcoResult }) {
           <div class="hero-value">{fmtEur(Math.abs(r.advantageEv))}</div>
           <div class="muted">
             über {s.years} Jahre und {fmtNum(km, 0)} km
-            {s.discountRatePct > 0 && ` (Barwert, ${fmtNum(s.discountRatePct, 1)} %)`}
+            {s.discountRatePct > 0 && `, inkl. ${fmtNum(s.discountRatePct, 1)} % entgangener Zinsen`}
           </div>
         </div>
         <div class="stat">
