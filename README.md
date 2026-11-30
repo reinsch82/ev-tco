@@ -2,6 +2,8 @@
 
 Ein transparenter Gesamtkostenvergleich (TCO) von **Neuwagen**: E-Auto vs. Verbrenner, für Österreich.
 
+**➜ Zum Rechner: https://reinsch82.github.io/ev-tco/**
+
 Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“), deren Annahmen man kaum nachprüfen kann. Dieses Projekt macht es umgekehrt:
 
 - **Alle Annahmen sind Eingaben.** Kaufpreis, Restwert, Realverbrauch, Lademix, Versicherung, Steuer.
@@ -51,6 +53,10 @@ Im Szenario „100 % öffentlich“ kommt man auf die im Artikel genannten 4.750
 ## Fahrzeugdaten ergänzen
 
 Modelle und Vergleichspaare stehen in [`src/data/vehicles.json`](src/data/vehicles.json). Jedes Modell lässt sich in der UI einzeln für die Verbrenner- oder E-Auto-Seite wählen. Die Einträge unter `comparisons` erscheinen zusätzlich als fertige Vorlagen.
+
+Anregungen und Fehlermeldungen gerne als [Issue](https://github.com/reinsch82/ev-tco/issues), fehlende Modelle am liebsten als Pull Request.
+Modelle **mit Preis** brauchen eine nachprüfbare Quelle: die österreichische Preisliste des Herstellers mit Stand-Datum (keine Aktionspreise).
+Wer nur die Steuerdaten eines E-Autos braucht, findet sie meist schon in der Typengenehmigungs-Suche des Rechners.
 
 Ein neues Modell per Pull Request:
 

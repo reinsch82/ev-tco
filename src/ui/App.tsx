@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useFuelPrices } from '../data/fuelPrices';
 import { DEFAULT_SCENARIO, PRESETS } from '../model/presets';
+import { REPO_URL } from './links';
 import { computeTco } from '../model/tco';
 import type { Scenario } from '../model/types';
 import { addSnapshot, type HistoryEntry, loadCurrent, loadHistory, saveCurrent, saveHistory } from '../state/history';
@@ -145,6 +146,11 @@ export function App() {
           WLTP-Werte laut Hersteller, übrige Annahmen wie AustriaTech-Basis. Motorbezogene Versicherungssteuer nach{' '}
           <a href="https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html">BMF</a>, Pkw ab
           Erstzulassung 10/2020. Alle Angaben ohne Gewähr. Deine Eingaben bleiben in diesem Browser.
+        </p>
+        <p>
+          Quellcode und Daten auf <a href={REPO_URL}>GitHub</a>. Anregungen, Fehlermeldungen und Pull Requests sind willkommen, besonders für
+          fehlende Modelle. Modelle mit Preis bitte immer mit Quelle (Preisliste des Herstellers mit Stand),{' '}
+          <a href={`${REPO_URL}#fahrzeugdaten-ergänzen`}>so geht's</a>.
         </p>
       </footer>
     </div>

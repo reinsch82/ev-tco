@@ -7,6 +7,7 @@ import { CATALOG } from '../model/presets';
 import { applyEvType, applyVehicle, evTypeName, mid, vehicleName } from '../model/vehicles';
 import type { ChargingSourceId, EvVehicle, IceVehicle, Scenario, VehicleBase } from '../model/types';
 import { NumField, Section, TextField } from './fields';
+import { REPO_URL } from './links';
 import { fmtDate, fmtDay, fmtEur, fmtEur2, fmtNum } from './format';
 
 type Update = (fn: (draft: Scenario) => void) => void;
@@ -269,7 +270,12 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
             {current.note && <> · {current.note}</>}
           </>
         ) : (
-          'Übernimmt Preis, WLTP-Verbrauch und Steuerdaten'
+          <>
+            Übernimmt Preis, WLTP-Verbrauch und Steuerdaten. Modell fehlt?{' '}
+            <a href={`${REPO_URL}#fahrzeugdaten-ergänzen`} target="_blank" rel="noopener">
+              Auf GitHub ergänzen
+            </a>
+          </>
         )}
       </span>
     </label>
