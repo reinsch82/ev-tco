@@ -167,7 +167,7 @@ export function validateCatalog(c: Catalog): string[] {
 }
 
 /**
- * E-Auto-Typ aus der Schweizer Typengenehmigung (ASTRA), erzeugt von
+ * E-Auto-Typ aus den niederländischen Zulassungsdaten (RDW), erzeugt von
  * scripts/update-ev-types.ts nach public/data/ev-types.json. Ohne Preis.
  */
 export interface EvType {
@@ -180,16 +180,20 @@ export interface EvType {
   ratedPowerKw: number;
   /** true, wenn die 30-Minuten-Leistung aus Einzelmotoren summiert wurde */
   ratedSummed: boolean;
-  /** Masse in fahrbereitem Zustand inkl. Fahrer, Spanne über alle Genehmigungen */
+  /** Masse in fahrbereitem Zustand inkl. Fahrer, Spanne über alle Ausführungen */
   massEuKg: [number, number];
   /**
-   * WLTP kWh/100 km laut Typengenehmigung, Spanne; null, wenn nicht angegeben.
-   * Liegt meist 5–20 % über der Herstellerangabe (Wert einer bestimmten, oft schweren
-   * Ausführung) – wird deshalb nicht automatisch übernommen.
+   * WLTP kWh/100 km der zugelassenen Fahrzeuge, Spanne; null, wenn nicht angegeben.
+   * Liegt oft über der Herstellerangabe (Wert einer bestimmten Ausführung mit Extras)
+   * – wird deshalb nicht automatisch übernommen.
    */
   consumptionWltp: [number, number] | null;
-  /** Typengenehmigungsnummern (CH) */
+  /** EU-Typgenehmigungsnummern ohne Nachtrag */
   approvals: string[];
+  /** Anzahl zugelassener Fahrzeuge (NL) */
+  registrations?: number;
+  /** erste und letzte Erstzulassung, JJJJ-MM */
+  registered?: [string, string];
 }
 
 export interface EvTypeData {
@@ -199,7 +203,7 @@ export interface EvTypeData {
   types: EvType[];
 }
 
-export const evTypeName = (t: EvType): string => `${t.make} ${t.name} (${t.maxPowerKw} kW)`;
+export const evTypeName = (t: EvType): string => `${t.make} ${t.name} (${t.maxPowerKw} kW, 30 min ${t.ratedPowerKw} kW)`;
 
 /**
  * Steuerdaten eines Typs übernehmen (30-Minuten-Leistung, Eigengewicht). Kaufpreis,

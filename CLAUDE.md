@@ -30,8 +30,10 @@ Grundsätze:
 - `scripts/`: Datenupdates für GitHub Actions. Reine Logik in eigener Datei mit Tests (`fuelPrices.ts`), Netzwerk-Code dünn halten.
   Bei unplausiblen Ergebnissen abbrechen statt alte Daten zu überschreiben.
 - `public/data/`: von Actions erzeugte Daten (JSON + CSV-Historie). Nicht von Hand editieren.
-  - `ev-types.json`: alle E-Pkw aus ASTRA-Typengenehmigungen seit 2021 (samstags, `update-ev-types.ts`). Wird nach dem ersten Rendern im
-    Hintergrund geladen und erscheint beim E-Auto in „Modell aus Liste“ (je Marke eine Gruppe, ohne Preis). Übernimmt nur 30-min-Leistung und Gewicht; der ASTRA-WLTP-Verbrauch liegt meist 5–20 % über der Herstellerangabe
+  - `ev-types.json`: alle seit 2021 in NL zugelassenen E-Pkw aus RDW Open Data (samstags, `update-ev-types.ts`, ~30 API-Anfragen: eine gruppierte
+    Abfrage je Ausführung, dann Leistung je Beispielkennzeichen; Logik in `scripts/vehicle-data/rdw.ts`). Typ = Marke + Handelsname + Spitzen- + 30-min-Leistung,
+    mit Zulassungszeitraum, ab 3 Fahrzeugen. Wird nach dem ersten Rendern im
+    Hintergrund geladen und erscheint beim E-Auto in „Modell aus Liste“ (je Marke eine Gruppe, ohne Preis). Übernimmt nur 30-min-Leistung und Gewicht; der WLTP-Verbrauch der zugelassenen Fahrzeuge liegt oft über der Herstellerangabe
     (Wert einer bestimmten Ausführung) und wird nur auf Klick übernommen – sonst wäre der Vergleich nicht symmetrisch.
 
 ## Befehle
@@ -43,7 +45,7 @@ npm test
 npm run typecheck
 npm run build
 npm run data:fuel   # braucht Zugriff auf api.e-control.at
-npm run data:ev     # E-Auto-Typen aus ASTRA (~450 MB Download; -- --local nimmt .vehicle-data/)
+npm run data:ev     # E-Auto-Typen aus RDW (~1 min; speichert Antworten in .vehicle-data/, -- --local nimmt diese)
 ```
 
 Vor jedem Commit müssen `npm run typecheck && npm test` grün sein.
@@ -66,14 +68,15 @@ Stand der Erfahrungen vom 30.11.2026.
 - Spannen als `[min, max]` eintragen. In der Preistabelle steht oft nur der günstigste Wert, die Spanne steht im Technik-Teil.
 - **Verbrenner-kW = Verbrennungsmotor**, nicht die Systemleistung. Bei Mildhybriden zeigt die Preistabelle teils die Systemleistung,
   z. B. 520i 153 kW. Maßgeblich ist „Nennleistung“ unter „Verbrennungsmotor“ im Technik-Teil, beim 520i 140 kW.
-- **E-Auto: 30-Minuten-Leistung.** Beste Quelle ist der ASTRA-Typengenehmigungsdatensatz (Schweiz, Open Data):
-  `npm run vehicle:astra -- <Marke> <Modell-Regex>`. Der Wert steht dort nicht in `maximumContinuousRatedPower` (fast immer leer),
+- **E-Auto: 30-Minuten-Leistung.** Beste Quelle sind die RDW-Zulassungsdaten (NL, CC0, EU-Typgenehmigungen wie in AT):
+  in `public/data/ev-types.json` nachsehen (je Typ mit Zulassungszeitraum), oder direkt per API
+  `opendata.rdw.nl/resource/8ys7-d773.json?kenteken=…` (Feld `nominaal_continu_maximumvermogen`; Kennzeichen über `m9d7-ebf2.json?merk=…&handelsbenaming=…`).
+  Gleicher Handelsname hat oft mehrere 30-min-Werte je Baujahr/Batterie (Model Y RWD: 88 kW bis 2025, 114 kW ab 2025) – Zeitraum beachten.
+  Zweite Quelle ASTRA (Schweiz): `npm run vehicle:astra -- <Marke> <Modell-Regex>`. Der Wert steht dort nicht in `maximumContinuousRatedPower` (fast immer leer),
   sondern als Freitext in `chRemarks` unter „28)“ („Dreissig-Minuten-Leistung …“), das parst `scripts/vehicle-data/astra.ts`.
   `maximumNetPower` ist bei E-Autos die Spitzenleistung. Ganz neue Modelle fehlen dort oft (Stand 11/2026: i3/iX3 Neue Klasse, iX5, Puma Gen-E).
   Danach: österreichische Preisliste (Stellantis, Hyundai, Ford, Volvo; BMW nicht), dann ADAC-Autokatalog, Feld „Nennleistung in kW“.
-  ASTRA enthält nur die in der Schweiz genehmigten Ausführungen: Bei gleichem Handelsnamen und gleicher Spitzenleistung kann die
-  30-min-Leistung in AT abweichen (z. B. Model Y RWD: ASTRA 88 kW, ein Nutzer hat ~80 kW im Zulassungsschein; ÖAMTC nennt für
-  „Standard“ 2026 114 kW). In der UI deshalb immer auf den Zulassungsschein verweisen.
+  ASTRA enthält nur die in der Schweiz genehmigten Ausführungen und hinkt bei neuen Baujahren nach. In der UI immer auf den Zulassungsschein verweisen.
   Weichen Quellen ab, in `note` vermerken. Fehlt sie überall (iX5: BMW nennt „425/–“), Modell weglassen statt Spitzenleistung einzutragen.
 - Gewicht: „Leergewicht EG/EU“ enthält 75 kg Fahrer. Ist das unklar (Hyundai „Eigengewicht“, Fiat „Masse minimal“), in `note` vermerken.
 
@@ -103,7 +106,7 @@ npm run vehicle:astra -- BMW "^iX1"            # ASTRA: kW max, 30-min-Leistung,
   **BYD:** Preislisten auf bydauto.at (Listenpreis vor Boni, zzgl. „Ö-Paket“ 690 €); **Leapmotor:** leapmotor.net/de-at.
 - **Tesla:** keine Preisliste, tesla.com/de_at blockt auch Chrome (Akamai) – nicht umgehen, den Nutzer bitten, Preise im Browser nachzusehen.
 - **Gewicht prüfen:** Mehrere Preislisten (Opel, Kia, Hyundai i20/Inster, Renault Clio) nennen das Gewicht *ohne* Fahrer, teils trotz
-  „inkl. Fahrer“. Immer gegen ASTRA „Masse fahrbereit“ (`vehicle:astra`) prüfen; liegt die Liste genau 75 kg darunter, ASTRA nehmen.
+  „inkl. Fahrer“. Immer gegen RDW `massa_rijklaar` oder ASTRA „Masse fahrbereit“ prüfen (beide inkl. Fahrer); liegt die Liste genau 75 kg darunter, diese nehmen.
 - **Direkt abrufbar:** Hyundai (`hyundai.azureedge.net/media/...pdf`), Ford (`ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/...pdf`),
   Volvo (`pricelists.volvocars.com/austria/<modell>/`).
 - Nicht gefunden: aktuelle AT-Preise für Peugeot 208, Fiat 500, Mercedes (403), Kia Niro (keine Liste), Tesla (siehe oben).
@@ -119,10 +122,11 @@ npm run vehicle:astra -- BMW "^iX1"            # ASTRA: kW max, 30-min-Leistung,
 - Erster echter Lauf von `update-data.yml` steht aus: Format der E-Control-Sprit-API ist nur aus Fremd-Doku übernommen
   (`/regions?includeCities=false`, `/search/gas-stations/by-region?code=&type=PB&fuelType=DIE|SUP`).
 - Artikel-Szenario „100 % öffentlich“: 4.750 € laut Artikel, nachrechenbar nur ohne THG-Prämie (sonst 5.762 €).
-- ASTRA-Daten: Nutzungsbedingungen von opendata.astra.admin.ch nicht gefunden (Quelle wird in der UI genannt) – bei
-  fahrzeugdaten.analyse@astra.admin.ch klären. Mehrmotorige E-Autos ohne Gesamtangabe: 30-min-Leistungen summiert (`ratedSummed`).
+- RDW-Typenliste: Leistung kommt von einem Beispielkennzeichen je Ausführung; Masse ist der eingetragene Wert der Fahrzeuge (oft nur die
+  Basisausführung, Spanne kleiner als in der Typgenehmigung). Handelsnamen so, wie die Händler sie erfassen (teils mit Leistung im Namen).
+  ASTRA nur noch für `vehicle:astra` (Nutzungsbedingungen ungeklärt, für die Website nicht mehr verwendet).
 - Fahrzeugkatalog: iX5 fehlt (keine 30-Minuten-Leistung), Fiat-/Jeep-Preise aus Listen von 2025, Abweichung iX1 Website vs. Preisliste ungeklärt.
-  30-min-Leistung widersprüchlich: i7 50 xDrive (ADAC 172 kW, ASTRA eDrive50 125/xDrive60 135), Kona 48,6 kWh (Preisliste 33, ASTRA 26,3), i4 eDrive35 (ADAC 85, ASTRA 80).
+  Laut RDW geklärt: i7 50 xDrive 172 kW, i4 eDrive35 85 kW ab 2025 (vorher 80), Kona 48,6 kWh 33 kW ab 2025 (vorher 26,3) – im Katalog noch nachziehen.
   Versicherung/Wartung/Restwert in den Modellvergleichen sind nicht modellabhängig (AustriaTech-Basis).
 - Nicht modelliert: Plug-in-Hybride, Erstzulassung vor 10/2020, Finanzierung/Leasing, NoVA-Berechnung (Kaufpreis wird inkl. NoVA eingegeben).
 

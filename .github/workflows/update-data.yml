@@ -31,8 +31,8 @@ jobs:
       - run: npm ci
       - name: Spritpreise (E-Control)
         run: npm run data:fuel
-      # ASTRA aktualisiert freitags; samstags oder bei manuellem Start (~450 MB Download)
-      - name: E-Auto-Typen (ASTRA Typengenehmigungen)
+      # wöchentlich (samstags) oder bei manuellem Start; ~30 Anfragen an die RDW-API, ~1 Minute
+      - name: E-Auto-Typen (RDW Zulassungsdaten)
         if: (success() || failure()) && (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 13 * * 6')
         run: npm run data:ev
       - id: commit

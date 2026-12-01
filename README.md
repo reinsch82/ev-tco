@@ -22,7 +22,7 @@ Die meisten Vergleiche liefern eine einzelne Zahl („10.000 € günstiger“),
 - Teilbarer Link: das gesamte Szenario steckt im URL-Fragment, es wird nichts an einen Server geschickt
 - Tägliche Spritpreise aus dem E-Control-Spritpreisrechner per GitHub Action
 - Besucherzähler im Fuß der Seite mit [GoatCounter](https://ev-tco.goatcounter.com): ohne Cookies, erfasst nur den Pfad (nicht das Szenario im `#`-Fragment)
-- Fahrzeugkatalog mit Listenpreisen; beim E-Auto zusätzlich alle Modelle der Schweizer Typengenehmigung (30-Minuten-Leistung und Gewicht für die Steuer, Preis selbst eintragen)
+- Fahrzeugkatalog mit Listenpreisen; beim E-Auto zusätzlich alle seit 2021 in den Niederlanden zugelassenen Modelle (RDW, EU-Typgenehmigung: 30-Minuten-Leistung und Gewicht für die Steuer, Preis selbst eintragen)
 
 ## Rechenmodell
 
@@ -60,7 +60,7 @@ Modelle und Vergleichspaare stehen in [`src/data/vehicles.json`](src/data/vehicl
 
 Anregungen und Fehlermeldungen gerne als [Issue](https://github.com/reinsch82/ev-tco/issues), fehlende Modelle am liebsten als Pull Request.
 Modelle **mit Preis** brauchen eine nachprüfbare Quelle: die österreichische Preisliste des Herstellers mit Stand-Datum (keine Aktionspreise).
-Wer nur die Steuerdaten eines E-Autos braucht, findet sie meist schon in der Typengenehmigungs-Suche des Rechners.
+Wer nur die Steuerdaten eines E-Autos braucht, findet sie meist schon unter „Modell aus Liste“ (Zulassungsdaten, ohne Preis).
 
 Ein neues Modell per Pull Request:
 
@@ -116,7 +116,7 @@ Gegenprobe: VVO 2025 Ø 293 € Haftpflicht je Fahrzeug. Die eigene Prämie stre
 |---|---|---|
 | Spritpreise | [E-Control Spritpreisrechner API](https://api.e-control.at/sprit/1.0/doc/index.html?url=https://api.e-control.at/sprit/1.0/api-docs%3Fgroup%3Dpublic-api) | täglich 13:17 UTC (`update-data.yml`) |
 | mot. Versicherungssteuer | BMF, im Code hinterlegt | manuell |
-| E-Auto-Typen (30-min-Leistung, Masse) | [ASTRA Typengenehmigungen](https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/), Schweiz, Open Data | samstags (`update-data.yml`) |
+| E-Auto-Typen (30-min-Leistung, Masse) | [RDW Open Data](https://opendata.rdw.nl/) (Zulassungen Niederlande, EU-Typgenehmigung, CC0): `nominaal_continu_maximumvermogen`, `massa_rijklaar` | samstags (`update-data.yml`) |
 | Fahrzeuge (Preis, WLTP, Leistung, Gewicht) | Preislisten und technische Daten der Hersteller (Österreich), je Modell in `vehicles.json` | manuell per PR |
 
 Achtung: Die Spritpreis-API liefert je Region nur die günstigsten Tankstellen mit Preis. Der ausgewiesene Median liegt daher eher unter dem Durchschnitt.

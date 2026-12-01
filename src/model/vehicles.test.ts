@@ -107,7 +107,7 @@ describe('applyVehicle', () => {
   });
 });
 
-describe('applyEvType (ASTRA)', () => {
+describe('applyEvType (Typenliste)', () => {
   const t: EvType = {
     id: 'bmw-ix1-edrive20-150-68',
     make: 'BMW',
@@ -122,7 +122,7 @@ describe('applyEvType (ASTRA)', () => {
 
   it('übernimmt 30-min-Leistung und Eigengewicht, Preis und Verbrauch bleiben', () => {
     const s = applyEvType(DEFAULT_SCENARIO, t);
-    expect(s.ev.name).toBe('BMW iX1 eDrive20 (150 kW)');
+    expect(s.ev.name).toBe('BMW iX1 eDrive20 (150 kW, 30 min 68 kW)');
     expect(s.ev.powerKw).toBe(68);
     expect(s.ev.curbWeightKg).toBe(2010 - DRIVER_KG);
     expect(s.ev.motorTax).toEqual({ mode: 'computed' });

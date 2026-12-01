@@ -315,9 +315,12 @@ function VehicleForm({ kind, s, update }: { kind: 'ice' | 'ev'; s: Scenario; upd
 }
 
 /**
- * Modell wählen: Katalog mit Listenpreis (Herstellerdaten) und – beim E-Auto – alle Typen aus der
- * Schweizer Typengenehmigung (nur Steuerdaten, Preis und Verbrauch selbst eintragen).
+ * Modell wählen: Katalog mit Listenpreis (Herstellerdaten) und – beim E-Auto – alle Typen aus den
+ * niederländischen Zulassungsdaten (nur Steuerdaten, Preis und Verbrauch selbst eintragen).
  */
+/** Zulassungszeitraum „2022–2025“ bzw. „2026“ */
+const years = ([from, to]: [string, string]) => (from.slice(0, 4) === to.slice(0, 4) ? from.slice(0, 4) : `${from.slice(0, 4)}–${to.slice(0, 4)}`);
+
 function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: string; update: Update }) {
   const options = CATALOG.vehicles.filter((x) => x.kind === kind).sort((a, b) => vehicleName(a).localeCompare(vehicleName(b), 'de'));
   const current = options.find((x) => vehicleName(x) === name);
@@ -331,12 +334,12 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
     <label class="field">
       <span class="field-label">Modell aus Liste</span>
       <select
-        value={current?.id ?? (currentType ? `astra:${currentType.id}` : '')}
+        value={current?.id ?? (currentType ? `type:${currentType.id}` : '')}
         onChange={(e) => {
           const value = (e.target as HTMLSelectElement).value;
           const x = options.find((o) => o.id === value);
           if (x) return update((d) => Object.assign(d, applyVehicle(d, x)));
-          const t = evTypes.find((o) => `astra:${o.id}` === value);
+          const t = evTypes.find((o) => `type:${o.id}` === value);
           if (t) update((d) => Object.assign(d, applyEvType(d, t)));
         }}
       >
@@ -348,14 +351,14 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
             </option>
           ))}
         </optgroup>
-        {kind === 'ev' && !evData && <option disabled>Typengenehmigungen werden geladen …</option>}
+        {kind === 'ev' && !evData && <option disabled>Weitere E-Autos werden geladen …</option>}
         {makes.map((m) => (
-          <optgroup key={m} label={`${m} – Typengenehmigung, ohne Preis`}>
+          <optgroup key={m} label={`${m} – Zulassungsdaten, ohne Preis`}>
             {evTypes
               .filter((t) => t.make === m)
               .map((t) => (
-                <option key={t.id} value={`astra:${t.id}`}>
-                  {m} {t.name} – {fmtNum(t.maxPowerKw)} kW, 30 min {fmtNum(t.ratedPowerKw)} kW
+                <option key={t.id} value={`type:${t.id}`}>
+                  {m} {t.name} – {fmtNum(t.maxPowerKw)} kW, 30 min {fmtNum(t.ratedPowerKw)} kW{t.registered && ` (${years(t.registered)})`}
                 </option>
               ))}
           </optgroup>
@@ -388,13 +391,18 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
             <a href={evData.source.url} target="_blank" rel="noopener">
               {evData.source.title}
             </a>{' '}
-            (Stand {fmtDay(evData.updatedAt)}, {currentType.approvals.length} Genehmigung{currentType.approvals.length === 1 ? '' : 'en'}). Ausführungen mit
-            gleichem Namen können abweichen (Werk, Batterie, Motor) – maßgeblich ist die Nenndauerleistung im Zulassungsschein.{' '}
+            (Stand {fmtDay(evData.updatedAt)}
+            {currentType.registrations && currentType.registered && (
+              <>
+                , {fmtNum(currentType.registrations, 0)} Fahrzeuge zugelassen {years(currentType.registered)}
+              </>
+            )}
+            ). Ausführungen mit gleichem Namen können abweichen (Baujahr, Batterie, Motor) – maßgeblich ist die Nenndauerleistung im Zulassungsschein.{' '}
             <strong>Kaufpreis und WLTP-Verbrauch laut Hersteller selbst eintragen.</strong>
             {currentType.consumptionWltp && (
               <>
                 {' '}
-                Verbrauch laut Typengenehmigung {fmtNum(mid(currentType.consumptionWltp))} kWh/100 km, meist über der Herstellerangabe:{' '}
+                WLTP-Verbrauch der zugelassenen Fahrzeuge {fmtNum(mid(currentType.consumptionWltp))} kWh/100 km, oft über der Herstellerangabe:{' '}
                 <button type="button" class="link" onClick={() => update((d) => Object.assign(d, applyEvType(d, currentType, true)))}>
                   trotzdem übernehmen
                 </button>
@@ -404,7 +412,7 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
         ) : (
           <>
             {kind === 'ev'
-              ? `${options.length} Modelle mit Listenpreis, dazu ${evTypes.length || 'alle'} E-Autos aus der Schweizer Typengenehmigung (nur Steuerdaten).`
+              ? `${options.length} Modelle mit Listenpreis, dazu ${evTypes.length || 'alle'} E-Autos aus den niederländischen Zulassungsdaten (nur Steuerdaten).`
               : 'Übernimmt Preis, WLTP-Verbrauch und Steuerdaten.'}{' '}
             Modell fehlt?{' '}
             <a href={`${REPO_URL}#fahrzeugdaten-ergänzen`} target="_blank" rel="noopener">

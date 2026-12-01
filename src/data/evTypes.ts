@@ -2,8 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import type { EvTypeData } from '../model/vehicles';
 
 /**
- * E-Auto-Typen aus der Schweizer Typengenehmigung (public/data/ev-types.json, erzeugt
- * von scripts/update-ev-types.ts, ~25 kB gzip). Wird nach dem ersten Rendern im Hintergrund
+ * E-Auto-Typen aus den niederländischen Zulassungsdaten (public/data/ev-types.json, erzeugt
+ * von scripts/update-ev-types.ts, ~33 kB gzip). Wird nach dem ersten Rendern im Hintergrund
  * geladen – so blockiert es den Seitenaufbau nicht und die Auswahl ist gefüllt, bevor man sie öffnet.
  */
 let cache: Promise<EvTypeData | 'error'> | null = null;
