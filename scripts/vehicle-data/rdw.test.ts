@@ -81,7 +81,6 @@ describe('buildEvTypesRdw', () => {
       massEuKg: [1953, 2003],
       consumptionWltp: [12.7, 14.8],
       approvals: ['e4*2018/858*00135'],
-      registrations: 200,
       registered: ['2025-01', '2026-12'],
     });
   });

@@ -190,8 +190,6 @@ export interface EvType {
   consumptionWltp: [number, number] | null;
   /** EU-Typgenehmigungsnummern ohne Nachtrag */
   approvals: string[];
-  /** Anzahl zugelassener Fahrzeuge (NL) */
-  registrations?: number;
   /** erste und letzte Erstzulassung, JJJJ-MM */
   registered?: [string, string];
 }

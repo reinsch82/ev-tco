@@ -391,13 +391,7 @@ function CatalogPicker({ kind, name, update }: { kind: 'ice' | 'ev'; name: strin
             <a href={evData.source.url} target="_blank" rel="noopener">
               {evData.source.title}
             </a>{' '}
-            (Stand {fmtDay(evData.updatedAt)}
-            {currentType.registrations && currentType.registered && (
-              <>
-                , {fmtNum(currentType.registrations, 0)} Fahrzeuge zugelassen {years(currentType.registered)}
-              </>
-            )}
-            ). Ausführungen mit gleichem Namen können abweichen (Baujahr, Batterie, Motor) – maßgeblich ist die Nenndauerleistung im Zulassungsschein.{' '}
+            (Stand {fmtDay(evData.updatedAt)}). Ausführungen mit gleichem Namen können abweichen (Baujahr, Batterie, Motor) – maßgeblich ist die Nenndauerleistung im Zulassungsschein.{' '}
             <strong>Kaufpreis und WLTP-Verbrauch laut Hersteller selbst eintragen.</strong>
             {currentType.consumptionWltp && (
               <>

@@ -126,7 +126,7 @@ npm run vehicle:astra -- BMW "^iX1"            # ASTRA: kW max, 30-min-Leistung,
   Basisausführung, Spanne kleiner als in der Typgenehmigung). Handelsnamen so, wie die Händler sie erfassen (teils mit Leistung im Namen).
   ASTRA nur noch für `vehicle:astra` (Nutzungsbedingungen ungeklärt, für die Website nicht mehr verwendet).
 - Fahrzeugkatalog: iX5 fehlt (keine 30-Minuten-Leistung), Fiat-/Jeep-Preise aus Listen von 2025, Abweichung iX1 Website vs. Preisliste ungeklärt.
-  Laut RDW geklärt: i7 50 xDrive 172 kW, i4 eDrive35 85 kW ab 2025 (vorher 80), Kona 48,6 kWh 33 kW ab 2025 (vorher 26,3) – im Katalog noch nachziehen.
+  Laut RDW bestätigt (Katalogwerte stimmen): i7 50 xDrive 172 kW, i4 eDrive35 85 kW ab 2025 (vorher 80), Kona 48,6 kWh 33 kW ab 2025 (vorher 26,3).
   Versicherung/Wartung/Restwert in den Modellvergleichen sind nicht modellabhängig (AustriaTech-Basis).
 - Nicht modelliert: Plug-in-Hybride, Erstzulassung vor 10/2020, Finanzierung/Leasing, NoVA-Berechnung (Kaufpreis wird inkl. NoVA eingegeben).
 

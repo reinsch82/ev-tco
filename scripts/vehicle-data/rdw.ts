@@ -118,6 +118,8 @@ function bevFuel(rows: RdwFuel[] | undefined): RdwFuel | null {
  */
 export function buildEvTypesRdw(groups: Iterable<RdwGroup>, fuelByPlate: Map<string, RdwFuel[]>, minRegistrations = MIN_REGISTRATIONS): EvType[] {
   const types = new Map<string, EvType>();
+  // Anzahl Fahrzeuge je Typ, nur für den Filter
+  const counts = new Map<string, number>();
   for (const g of groups) {
     const f = bevFuel(fuelByPlate.get(g.k));
     if (!f || !g.handelsbenaming?.trim()) continue;
@@ -141,13 +143,12 @@ export function buildEvTypesRdw(groups: Iterable<RdwGroup>, fuelByPlate: Map<str
         massEuKg: [mMin, mMax],
         consumptionWltp: null,
         approvals: [],
-        registrations: 0,
         registered: [month(g.d0), month(g.d1)],
       };
       types.set(id, t);
     }
     t.massEuKg = [Math.min(t.massEuKg[0], mMin), Math.max(t.massEuKg[1], mMax)];
-    t.registrations! += Number(g.n) || 0;
+    counts.set(id, (counts.get(id) ?? 0) + (Number(g.n) || 0));
     t.registered = [month(g.d0) < t.registered![0] ? month(g.d0) : t.registered![0], month(g.d1) > t.registered![1] ? month(g.d1) : t.registered![1]];
     // Genehmigungsnummer ohne Nachtragsnummer: e4*2018/858*00168*02 → e4*2018/858*00168
     const tg = g.typegoedkeuringsnummer?.trim().replace(/\*\d+$/, '');
@@ -160,6 +161,6 @@ export function buildEvTypesRdw(groups: Iterable<RdwGroup>, fuelByPlate: Map<str
     }
   }
   return [...types.values()]
-    .filter((t) => t.registrations! >= minRegistrations)
+    .filter((t) => counts.get(t.id)! >= minRegistrations)
     .sort((a, b) => a.make.localeCompare(b.make, 'de') || a.name.localeCompare(b.name, 'de') || a.maxPowerKw - b.maxPowerKw || a.ratedPowerKw - b.ratedPowerKw);
 }
