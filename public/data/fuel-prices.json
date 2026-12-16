@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T06:36:45.834Z",
+  "updatedAt": "2026-12-16T21:47:13.469Z",
   "source": {
     "title": "E-Control Spritpreisrechner",
     "url": "https://www.spritpreisrechner.at/"
@@ -8,17 +8,17 @@
   "fuels": {
     "diesel": {
       "median": 1.859,
-      "mean": 1.864,
-      "p25": 1.829,
-      "p75": 1.884,
-      "stations": 696
+      "mean": 1.863,
+      "p25": 1.832,
+      "p75": 1.878,
+      "stations": 634
     },
     "super": {
-      "median": 1.605,
-      "mean": 1.612,
-      "p25": 1.589,
-      "p75": 1.629,
-      "stations": 656
+      "median": 1.609,
+      "mean": 1.613,
+      "p25": 1.584,
+      "p75": 1.639,
+      "stations": 632
     }
   }
 }
