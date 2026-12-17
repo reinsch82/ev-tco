@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:47:13.469Z",
+  "updatedAt": "2026-12-17T18:29:02.676Z",
   "source": {
     "title": "E-Control Spritpreisrechner",
     "url": "https://www.spritpreisrechner.at/"
@@ -7,18 +7,18 @@
   "note": "Median der Preise, die der E-Control-Spritpreisrechner je Bezirk ausweist. Dort werden nur die günstigsten Tankstellen je Region mit Preis gelistet – der Wert liegt daher eher unter dem österreichweiten Durchschnitt.",
   "fuels": {
     "diesel": {
-      "median": 1.859,
-      "mean": 1.863,
-      "p25": 1.832,
-      "p75": 1.878,
-      "stations": 634
+      "median": 1.869,
+      "mean": 1.875,
+      "p25": 1.844,
+      "p75": 1.89,
+      "stations": 633
     },
     "super": {
-      "median": 1.609,
-      "mean": 1.613,
-      "p25": 1.584,
-      "p75": 1.639,
-      "stations": 632
+      "median": 1.613,
+      "mean": 1.621,
+      "p25": 1.594,
+      "p75": 1.649,
+      "stations": 626
     }
   }
 }
